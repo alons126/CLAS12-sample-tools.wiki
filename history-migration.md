@@ -2,7 +2,7 @@
 
 # Migration and compatibility options
 
-The imported sources are retained under [`legacy/`](https://github.com/alons126/CLAS12-sample-generator/tree/dev/legacy). Use the root build and supported CLIs; historical launch scripts perform site-specific operations and may clean/reset repositories. Detailed provenance is in the [launch-chain reference](history-legacy-workflows).
+The imported sources are retained under [`legacy/`](https://github.com/alons126/CLAS12-sample-generator/tree/dev/legacy) and recorded by the public [`legacy-v1.0.0` GitHub release tag](https://github.com/alons126/CLAS12-sample-generator/releases/tag/legacy-v1.0.0). Use the root build and supported CLIs; historical launch scripts perform site-specific operations and may clean/reset repositories. Detailed provenance is in the [launch-chain reference](history-legacy-workflows).
 
 ## Entry points
 
