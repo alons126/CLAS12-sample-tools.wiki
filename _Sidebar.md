@@ -46,7 +46,6 @@
 - [Source and API reference](development-source-reference)
 - [Validation and legacy parity](development-validation)
 - [run.json - build and execution defaults](Launcher-Settings)
-- [CMakePresets.json — configuration, build and test entry points](CMake-Presets)
 
 ## HISTORY
 
