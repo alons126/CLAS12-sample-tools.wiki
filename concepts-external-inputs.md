@@ -1,4 +1,4 @@
-> This page is generated from [docs/external-inputs.md](https://github.com/alons126/CLAS12-sample-generator/blob/dev/docs/external-inputs.md). Edit the repository source; automated publishing replaces direct wiki edits.
+> This page is generated from [docs/concepts/external-inputs.md](https://github.com/alons126/CLAS12-sample-generator/blob/dev/docs/concepts/external-inputs.md). Edit the repository source; automated publishing replaces direct wiki edits.
 
 # External geometry and detector inputs
 
@@ -22,7 +22,7 @@ The replacement-geometry test compiles the production adapter with a modified he
 
 ## LUND format
 
-We produce LUND files following the [GEMC LUND format documentation](https://gemc.jlab.org/gemc/html/documentation/generator/lund.html): an event header followed by fourteen-field particle records, with momentum in GeV/c, energy in GeV, mass in GeV/c², and vertices in cm. The [data contract](data-contracts) specifies the exact columns and the historical application meanings used in user-defined header fields. In particular, the GENIE process tag is not a physical cross-section weight. The maintained writer always uses the established precision, whitespace, and numbering conventions.
+We produce LUND files following the [GEMC LUND format documentation](https://gemc.jlab.org/gemc/html/documentation/generator/lund.html): an event header followed by fourteen-field particle records, with momentum in GeV/c, energy in GeV, mass in GeV/c², and vertices in cm. The [data contract](concepts-lund-data-contract) specifies the exact columns and the historical application meanings used in user-defined header fields. In particular, the GENIE process tag is not a physical cross-section weight. The maintained writer always uses the established precision, whitespace, and numbering conventions.
 
 ## Gcard provenance and field settings
 
@@ -52,4 +52,4 @@ For 4 and 6 GeV:
 
 The checked-in gcards contain these scales. The sourced submission settings select torus `0.5` at 2 GeV and `-1.0` at 4/6 GeV; the protected payload applies the chosen torus scale and fixed solenoid `-1.0` on the GEMC command line. Review these explicit settings together with the selected card, YAML and GEMC module. No detector settings are inferred from a LUND filename.
 
-The [unified external GEMC payload](gemc-payload) documents `src/slurm-submission/external/submit_GEMC_sample.sh`, its retained monitoring fields, generator-independent inputs, installation and the boundary with Python setup and its sourced shell bridge.
+The [unified external GEMC payload](submit-simulation-worker-reference) documents `src/slurm-submission/external/submit_GEMC_sample.sh`, its retained monitoring fields, generator-independent inputs, installation and the boundary with Python setup and its sourced shell bridge.

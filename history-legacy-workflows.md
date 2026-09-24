@@ -1,4 +1,4 @@
-> This page is generated from [docs/legacy-workflows.md](https://github.com/alons126/CLAS12-sample-generator/blob/dev/docs/legacy-workflows.md). Edit the repository source; automated publishing replaces direct wiki edits.
+> This page is generated from [docs/history/legacy-workflows.md](https://github.com/alons126/CLAS12-sample-generator/blob/dev/docs/history/legacy-workflows.md). Edit the repository source; automated publishing replaces direct wiki edits.
 
 # Legacy launch chains and current equivalents
 
@@ -138,4 +138,4 @@ The current archived selection is uniform submission. Its active loop is **en at
 | Simulation output reset | Recreate `mchipo`/`reconhipo` for either source; preserve LUND |
 | Repository update | Guarded disposable-clone refresh in `run.csh` |
 
-`source run.csh --workflow submit` sources the unified setup directly. Select completed samples with `--lund-dir`; supply optional config/CLI overrides. Full archived setup stdout and exported Slurm settings are compared in isolated tests; see the [submission guide](gemc-reconstruction-batch-submission). Server detector software and RNG state remain necessary external conditions for detector-level reproducibility.
+`source run.csh --workflow submit` sources the unified setup directly. Select completed samples with `--lund-dir`; supply optional config/CLI overrides. Full archived setup stdout and exported Slurm settings are compared in isolated tests; see the [submission guide](submit-simulation-guide). Server detector software and RNG state remain necessary external conditions for detector-level reproducibility.

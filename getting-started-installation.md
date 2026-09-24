@@ -1,4 +1,4 @@
-> This page is generated from [docs/building.md](https://github.com/alons126/CLAS12-sample-generator/blob/dev/docs/building.md). Edit the repository source; automated publishing replaces direct wiki edits.
+> This page is generated from [docs/getting-started/installation.md](https://github.com/alons126/CLAS12-sample-generator/blob/dev/docs/getting-started/installation.md). Edit the repository source; automated publishing replaces direct wiki edits.
 
 # Building and testing
 
@@ -71,10 +71,10 @@ The LUND executables and protected `submit_GEMC_sample.sh` payload are installed
 
 CTest generates small temporary samples and checks LUND header/particle counts, mass-shell energies, target vertices, channel prescriptions, deterministic seeds, configuration rejection, overwrite protection, and GENIE process selection/file splitting. A synthetic GST fixture exercises all retained species and a skipped process. Simulation tests use executable stubs to verify argument handling, exact per-file counts, dry runs, and stopping after GEMC failure.
 
-Independent adapters also execute external reference kernels/conversion. They compare LUND bytes and original histogram bins with explicitly matched settings and compare legacy job-command arguments. Distribution tests separately compare the maintained 1e and charged-hadron mixtures, uniform neutron momentum, and flat-theta angles to their analytic CDFs. See the [validation matrix](validation).
+Independent adapters also execute external reference kernels/conversion. They compare LUND bytes and original histogram bins with explicitly matched settings and compare legacy job-command arguments. Distribution tests separately compare the maintained 1e and charged-hadron mixtures, uniform neutron momentum, and flat-theta angles to their analytic CDFs. See the [validation matrix](development-validation).
 
 These are local software checks. They do not establish detector-card suitability or replace running GEMC/reconstruction and validating acceptance maps at JLab.
 
-The supported checkout entry point is `source run.csh` in csh/tcsh; see [SSH execution](ssh-workflow). Geometry source, LUND format, gcard provenance and the required energy-dependent field settings are documented in [external inputs](external-inputs).
+The supported checkout entry point is `source run.csh` in csh/tcsh; see [SSH execution](submit-simulation-ifarm-environment). Geometry source, LUND format, gcard provenance and the required energy-dependent field settings are documented in [external inputs](concepts-external-inputs).
 
-The [unified external GEMC payload](gemc-payload) documents `src/slurm-submission/external/submit_GEMC_sample.sh`, its retained monitoring fields, generator-independent inputs, installation and the boundary with Python setup and its sourced shell bridge.
+The [unified external GEMC payload](submit-simulation-worker-reference) documents `src/slurm-submission/external/submit_GEMC_sample.sh`, its retained monitoring fields, generator-independent inputs, installation and the boundary with Python setup and its sourced shell bridge.

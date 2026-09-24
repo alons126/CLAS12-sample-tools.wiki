@@ -1,4 +1,4 @@
-> This page is generated from [docs/configuration.md](https://github.com/alons126/CLAS12-sample-generator/blob/dev/docs/configuration.md). Edit the repository source; automated publishing replaces direct wiki edits.
+> This page is generated from [docs/create-lund/configuration.md](https://github.com/alons126/CLAS12-sample-generator/blob/dev/docs/create-lund/configuration.md). Edit the repository source; automated publishing replaces direct wiki edits.
 
 # Configuration reference
 
@@ -58,7 +58,7 @@ Every event samples exactly one vertex from the selected target geometry and sha
 
 ## Target geometry
 
-The authoritative source is the replaceable [`src/lund-generation/external/targets.h`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/lund-generation/external/targets.h); see [external inputs](external-inputs) for provenance and replacement instructions. The table describes the checked-in snapshot and must be reviewed after updates.
+The authoritative source is the replaceable [`src/lund-generation/external/targets.h`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/lund-generation/external/targets.h); see [external inputs](concepts-external-inputs) for provenance and replacement instructions. The table describes the checked-in snapshot and must be reviewed after updates.
 
 All positions below are in cm in the imported GEMC coordinate convention. Target-sampled x and y are independent Gaussians with mean 0 and sigma 0.04 cm.
 
@@ -96,8 +96,8 @@ The maintained catalog centralizes the same kind of selection that the legacy su
 
 Schema version 1 contains `workflow`, project `version`, configure-time Git `revision` (including a dirty marker when applicable), `root_version`, the compiled header hash `targets_sha256`, resolved string-valued `config`, `scanned_events`, `written_events`, and `files` objects with relative `path` and integer `events`.
 
-It is a completion record and pipeline input, not a content-addressed archive: retain the source checkout and original GST files for full provenance. Rounded masses and all LUND fields/precision are defined in the [data contract](data-contracts). ROOT monitoring files may contain timestamps; reproducibility checks compare LUND output.
+It is a completion record and pipeline input, not a content-addressed archive: retain the source checkout and original GST files for full provenance. Rounded masses and all LUND fields/precision are defined in the [data contract](concepts-lund-data-contract). ROOT monitoring files may contain timestamps; reproducibility checks compare LUND output.
 
 ## Detector and submission settings
 
-Supply `--lund-dir RUN/lundfiles` to infer settings from its manifest, with optional `--config` and CLI overrides. GEMC falls back to 5.14. It selects GCARD/YAML resources explicitly and uses the protected payload’s scheduler defaults. There are no site JSON files. See the [submission guide](gemc-reconstruction-batch-submission).
+Supply `--lund-dir RUN/lundfiles` to infer settings from its manifest, with optional `--config` and CLI overrides. GEMC falls back to 5.14. It selects GCARD/YAML resources explicitly and uses the protected payload’s scheduler defaults. There are no site JSON files. See the [submission guide](submit-simulation-guide).

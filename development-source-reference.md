@@ -1,4 +1,4 @@
-> This page is generated from [docs/code-reference.md](https://github.com/alons126/CLAS12-sample-generator/blob/dev/docs/code-reference.md). Edit the repository source; automated publishing replaces direct wiki edits.
+> This page is generated from [docs/development/source-reference.md](https://github.com/alons126/CLAS12-sample-generator/blob/dev/docs/development/source-reference.md). Edit the repository source; automated publishing replaces direct wiki edits.
 
 # Source and API reference
 
@@ -29,7 +29,7 @@ The shared LUND pipeline is organized by responsibility inside `src/lund-generat
 
 [RunConfig.h](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/lund-generation/core/config/RunConfig.h) declares the shared, read-only handoff from each C++ command-line entry point to its generator/converter and writer. [RunConfig.cpp](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/lund-generation/core/config/RunConfig.cpp) implements the accepted common and source-specific key sets, strict `--key value` and `key = value` parsing, precedence, RG-M target lookup, automatic sampling/provenance settings, output naming, path normalization, and validation. Typed readers expose checked values and `values` supplies the exact resolved strings for manifest provenance.
 
-Configuration is parsed once; `UniformConfig` converts frequently used settings to typed values before the event loop. `RunConfig` does not inspect event data, own RNGs, mutate output directories, serialize LUND, monitor events, or submit simulation. Unknown/duplicate keys and invalid ranges fail before those operations can begin. Config syntax and defaults are in [configuration](configuration).
+Configuration is parsed once; `UniformConfig` converts frequently used settings to typed values before the event loop. `RunConfig` does not inspect event data, own RNGs, mutate output directories, serialize LUND, monitor events, or submit simulation. Unknown/duplicate keys and invalid ranges fail before those operations can begin. Config syntax and defaults are in [configuration](create-lund-configuration).
 
 ### LUND records and serialization (`src/lund-generation/core/lund/`)
 
@@ -55,7 +55,7 @@ Configuration is parsed once; `UniformConfig` converts frequently used settings 
 
 [UniformMonitoring.h](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/lund-generation/clas12-uniform/UniformMonitoring.h) / [UniformMonitoring.cpp](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/lund-generation/clas12-uniform/UniformMonitoring.cpp) own the complete uniform-only monitoring contract. The implementation preserves the legacy organization, titles, correlations, axis text settings and canvas layout, widens every vertex-z axis to −7.5–5 cm for the maintained target catalog, and generalizes hadron tokens to `pFD`, `pCD`, `nFD`, `nCD`, `pipFD`, `pipCD`, `pimFD`, and `pimCD`. `save` writes all histograms once to `<prefix>_monitoring_plots.root` and always renders those same objects into `MonitoringPlotsPath`.
 
-The 1e electron and charged-hadron branches alternate uniform-p and uniform-1/p components using the run-global index. Neutrons use uniform momentum unless their optional fixed mode is selected. Hadron species and FD/CD region resolve the documented angular and threshold defaults. Mathematical definitions are in [sampling models](sampling-models).
+The 1e electron and charged-hadron branches alternate uniform-p and uniform-1/p components using the run-global index. Neutrons use uniform momentum unless their optional fixed mode is selected. Hadron species and FD/CD region resolve the documented angular and threshold defaults. Mathematical definitions are in [sampling models](concepts-sampling-models).
 
 ## 4. `clas12-generator-to-lund` implementation
 
@@ -63,7 +63,7 @@ The 1e electron and charged-hadron branches alternate uniform-p and uniform-1/p 
 
 [GenieConverter.h](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/lund-generation/clas12-generator-to-lund/genie/GenieConverter.h) / [GenieConverter.cpp](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/lund-generation/clas12-generator-to-lund/genie/GenieConverter.cpp) are nested below the physical dispatcher because GENIE is one adapter of the `clas12-generator-to-lund` executable. They expose `convertGenie(const RunConfig&)`. A `TChain("gst")` feeds typed `TTreeReaderValue`/`TTreeReaderArray` objects. The function checks branches/types/array lengths, selects process/species, and writes an `Event`. Physical conversion creates no monitoring histograms.
 
-The reader arrays have no maintained fixed-size particle buffer. ROOT reports each current-entry length through `TTreeReaderArray::GetSize()` from the branch's leaf-count metadata. Conversion requires every reported length to equal nonnegative `nf` before accessing index zero, and a 300-supported-particle fixture verifies traversal through the final element. Protons, neutrons, charged pions and photons are copied in input order. Residual neutral pions are skipped because their two-photon decay must be generated upstream. Only QE, MEC, RES, and DIS reactions are supported; adding another reaction requires updating the adapter. Input errors, unsupported-only input and output failures do not publish a manifest. Before a follow-up file starts, the physical-input cutoff requires at least `events-per-file` inclusive input entries; it never interrupts a file already in progress. Capacity still counts accepted events. Schema and process conventions are in the [GENIE guide](genie-to-lund-conversion).
+The reader arrays have no maintained fixed-size particle buffer. ROOT reports each current-entry length through `TTreeReaderArray::GetSize()` from the branch's leaf-count metadata. Conversion requires every reported length to equal nonnegative `nf` before accessing index zero, and a 300-supported-particle fixture verifies traversal through the final element. Protons, neutrons, charged pions and photons are copied in input order. Residual neutral pions are skipped because their two-photon decay must be generated upstream. Only QE, MEC, RES, and DIS reactions are supported; adding another reaction requires updating the adapter. Input errors, unsupported-only input and output failures do not publish a manifest. Before a follow-up file starts, the physical-input cutoff requires at least `events-per-file` inclusive input entries; it never interrupts a file already in progress. Capacity still counts accepted events. Schema and process conventions are in the [GENIE guide](create-lund-physical).
 
 ## 5. Execution scripts
 
@@ -76,7 +76,7 @@ The reader arrays have no maintained fixed-size particle buffer. ROOT reports ea
 | `src/slurm-submission/submit.py` | Preloaded environment, established report/checks, guarded output reset and one array per sample |
 | `src/slurm-submission/external/submit_GEMC_sample.sh` | Protected Slurm task payload; GEMC followed by reconstruction |
 
-The resolver obtains the prefix and task count from the completed manifest or explicit input, then the setup script consumes the validated LUND files. It exports a shared event limit for the array, defaulting to the largest selected manifest file count. The payload retains its original scheduler defaults. See the [submission guide](gemc-reconstruction-batch-submission).
+The resolver obtains the prefix and task count from the completed manifest or explicit input, then the setup script consumes the validated LUND files. It exports a shared event limit for the array, defaulting to the largest selected manifest file count. The payload retains its original scheduler defaults. See the [submission guide](submit-simulation-guide).
 
 ## 6. Configuration and resources
 
@@ -103,7 +103,7 @@ The resolver obtains the prefix and task count from the completed manifest or ex
 | `distributions.py` | Compares new neutron/proton draws to analytic CDFs |
 | `src/slurm-submission/tests/submission_parity.py` | Compares full archived setup stdout and Slurm environment using temporary fixtures |
 
-Exact test scope and acceptance criteria are in [validation](validation).
+Exact test scope and acceptance criteria are in [validation](development-validation).
 
 ## 8. Archived supporting code
 
@@ -115,10 +115,10 @@ The archived root `genie_job_submission_script.csh` is another historical submis
 
 ## 9. SSH checkout orchestration
 
-[SSH workflow](ssh-workflow) documents the disposable ifarm checkout refresh and `config/run.json`. `src/launcher/workflow.py` reads build/test defaults, requires an explicit workflow and LUND source, builds/tests, and dispatches LUND creation. Submission is sourced directly by `run.csh`; the protected Bash payload is the array worker. Subprocess arguments are passed as lists and sourced wrappers preserve failure status.
+[SSH workflow](submit-simulation-ifarm-environment) documents the disposable ifarm checkout refresh and `config/run.json`. `src/launcher/workflow.py` reads build/test defaults, requires an explicit workflow and LUND source, builds/tests, and dispatches LUND creation. Submission is sourced directly by `run.csh`; the protected Bash payload is the array worker. Subprocess arguments are passed as lists and sourced wrappers preserve failure status.
 
 `src/launcher/tests/launcher.py` exercises sourced/direct invocation, paths with spaces, failures, configuration/build calls and Git update safety using an isolated local repository. `src/lund-generation/tests/prepare_replacement_geometry.py` creates a changed target header; `src/lund-generation/tests/replacement_geometry.cpp` checks the actual adapter against that replacement, including new target discovery and RNG independence.
 
-See [source documentation conventions](source-documentation) for the banners, region markers and explanations embedded in maintained code. External and archived source files are excluded and protected from edits.
+See [source documentation conventions](development-documentation-style) for the banners, region markers and explanations embedded in maintained code. External and archived source files are excluded and protected from edits.
 
-The [unified external GEMC payload](gemc-payload) documents `src/slurm-submission/external/submit_GEMC_sample.sh`, its retained monitoring fields, generator-independent inputs, installation and the boundary with Python setup and its sourced shell bridge.
+The [unified external GEMC payload](submit-simulation-worker-reference) documents `src/slurm-submission/external/submit_GEMC_sample.sh`, its retained monitoring fields, generator-independent inputs, installation and the boundary with Python setup and its sourced shell bridge.

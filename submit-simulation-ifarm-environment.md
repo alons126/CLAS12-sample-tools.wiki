@@ -1,4 +1,4 @@
-> This page is generated from [docs/ssh-workflow.md](https://github.com/alons126/CLAS12-sample-generator/blob/dev/docs/ssh-workflow.md). Edit the repository source; automated publishing replaces direct wiki edits.
+> This page is generated from [docs/submit-simulation/ifarm-environment.md](https://github.com/alons126/CLAS12-sample-generator/blob/dev/docs/submit-simulation/ifarm-environment.md). Edit the repository source; automated publishing replaces direct wiki edits.
 
 # Local editing and SSH execution
 
@@ -77,7 +77,7 @@ There is no automatic `config/run.local.json`. The normal ifarm refresh removes 
 
 `--workflow create-lund|submit` is required. `--source uniform|physical` is required for `create-lund` and invalid for `submit`.
 
-`workflow.py` separates build options from LUND application options and preserves argument boundaries. Submission instead sources `src/slurm-submission/setup_and_submit.csh` directly; its Python coordinator accepts `--lund-dir`, `--config` and CLI overrides without invoking the LUND build driver. See the [submission guide](gemc-reconstruction-batch-submission).
+`workflow.py` separates build options from LUND application options and preserves argument boundaries. Submission instead sources `src/slurm-submission/setup_and_submit.csh` directly; its Python coordinator accepts `--lund-dir`, `--config` and CLI overrides without invoking the LUND build driver. See the [submission guide](submit-simulation-guide).
 
 Building always invokes CMake dependency checking, so replacing an uncommitted `src/lund-generation/external/targets.h` is sufficient to trigger rebuilding. With `--test false`, the launcher configures BUILD_TESTING=OFF; use `--build true --test true` to enable tests again. `--build false --test true` requires an already configured test build.
 
@@ -97,7 +97,7 @@ First create the LUND files. Pass the completed LUND directory; use optional con
 source run.csh --workflow submit --lund-dir /shared/sample/lundfiles
 ```
 
-This previews setup and the Slurm command. Add `--execute` to submit the selected arrays and replace simulation output directories, preserving LUND input. Preview still performs the documented server-checkout refresh and environment loading, but preserves sample outputs and farm logs. The setup checks inputs and prints the legacy report before calling `sbatch`. Tests intercept that final call in temporary fixtures. See the [submission guide](gemc-reconstruction-batch-submission) for settings and failure behavior.
+This previews setup and the Slurm command. Add `--execute` to submit the selected arrays and replace simulation output directories, preserving LUND input. Preview still performs the documented server-checkout refresh and environment loading, but preserves sample outputs and farm logs. The setup checks inputs and prints the legacy report before calling `sbatch`. Tests intercept that final call in temporary fixtures. See the [submission guide](submit-simulation-guide) for settings and failure behavior.
 
 ## Supporting shell files
 

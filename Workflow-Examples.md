@@ -18,5 +18,5 @@ Submission previews by default. The checked-in submission examples include
 
 The submission workflow reads sample metadata, filename prefix, completed file
 counts, and the default event limit from the LUND manifest. GEMC defaults to 5.14.
-See the [submission guide](gemc-reconstruction-batch-submission) for
+See the [submission guide](submit-simulation-guide) for
 configuration overrides, validation, output replacement, and ifarm synchronization.

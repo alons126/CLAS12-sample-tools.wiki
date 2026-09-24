@@ -1,8 +1,8 @@
-> This page is generated from [docs/migration.md](https://github.com/alons126/CLAS12-sample-generator/blob/dev/docs/migration.md). Edit the repository source; automated publishing replaces direct wiki edits.
+> This page is generated from [docs/history/migration.md](https://github.com/alons126/CLAS12-sample-generator/blob/dev/docs/history/migration.md). Edit the repository source; automated publishing replaces direct wiki edits.
 
 # Migration and compatibility options
 
-The imported sources are retained under `legacy/`. Use the root build and supported CLIs; historical launch scripts perform site-specific operations and may clean/reset repositories. Detailed provenance is in the [launch-chain reference](legacy-workflows).
+The imported sources are retained under `legacy/`. Use the root build and supported CLIs; historical launch scripts perform site-specific operations and may clean/reset repositories. Detailed provenance is in the [launch-chain reference](history-legacy-workflows).
 
 ## Entry points
 
@@ -31,7 +31,7 @@ The beam-specific production profiles select the requested modes directly; `samp
 - en: uniform p from zero to beam momentum and flat theta within the original 5–35° window.
 - ep: half uniform p and half uniform 1/p from 0.3 GeV/c to beam momentum, retaining the original 5–45° flat-theta prescription.
 
-All production channels keep the original flat-theta and azimuth prescriptions, and all electron–hadron modes keep the trigger-electron construction. See [sampling equations](sampling-models) and the sample profiles.
+All production channels keep the original flat-theta and azimuth prescriptions, and all electron–hadron modes keep the trigger-electron construction. See [sampling equations](concepts-sampling-models) and the sample profiles.
 
 ## Diagnostics
 
@@ -39,6 +39,6 @@ Uniform generation writes one `lundfiles/lund-gen-monitoring/<prefix>_monitoring
 
 ## Retained corrections
 
-Physical conversion retains a remaining-input cutoff generalized to the configured `events-per-file` block used to align with submission `JOB_NEVENTS`, but corrects the premature mid-file stop: the cutoff is checked only before a follow-up file starts. Creation publishes a manifest only after success. Submission resolves array size and event limit from the completed manifest or explicit settings, validates inputs and replaces the selected simulation output directories. `run.csh` owns the intentional clean/reset/pull operation for the disposable ifarm checkout before invoking the workflow driver. Generation may also replace its fully resolved run directory. See the [SSH workflow](ssh-workflow).
+Physical conversion retains a remaining-input cutoff generalized to the configured `events-per-file` block used to align with submission `JOB_NEVENTS`, but corrects the premature mid-file stop: the cutoff is checked only before a follow-up file starts. Creation publishes a manifest only after success. Submission resolves array size and event limit from the completed manifest or explicit settings, validates inputs and replaces the selected simulation output directories. `run.csh` owns the intentional clean/reset/pull operation for the disposable ifarm checkout before invoking the workflow driver. Generation may also replace its fully resolved run directory. See the [SSH workflow](submit-simulation-ifarm-environment).
 
-Full parity scope and limitations—including unknown historical random states and untested detector execution—are listed in [validation](validation).
+Full parity scope and limitations—including unknown historical random states and untested detector execution—are listed in [validation](development-validation).

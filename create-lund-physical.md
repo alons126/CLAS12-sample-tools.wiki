@@ -1,4 +1,4 @@
-> This page is generated from [docs/genie-to-lund-conversion.md](https://github.com/alons126/CLAS12-sample-generator/blob/dev/docs/genie-to-lund-conversion.md). Edit the repository source; automated publishing replaces direct wiki edits.
+> This page is generated from [docs/create-lund/physical.md](https://github.com/alons126/CLAS12-sample-generator/blob/dev/docs/create-lund/physical.md). Edit the repository source; automated publishing replaces direct wiki edits.
 
 # Physical event-generator input to LUND
 
@@ -42,7 +42,7 @@ Missing branches, wrong types, inconsistent array lengths, empty inputs and unsu
 - Preserve the input entry index in header field 9.
 - Apply no acceptance or Q² cuts. The old filename labels and disabled fiducial code were not active selection logic.
 
-Field 10 is a process tag, **not a generator cross-section weight**. Do not interpret it as one downstream. Momentum is in GeV/c, mass in GeV/c², energy is in GeV, and vertex position is in cm. Supported PDG identifiers are declared with the particle record. Electron, proton, neutron, and charged-pion masses come from protected `src/lund-generation/external/targets.h`; the photon mass is zero. See the [data contract](data-contracts).
+Field 10 is a process tag, **not a generator cross-section weight**. Do not interpret it as one downstream. Momentum is in GeV/c, mass in GeV/c², energy is in GeV, and vertex position is in cm. Supported PDG identifiers are declared with the particle record. Electron, proton, neutron, and charged-pion masses come from protected `src/lund-generation/external/targets.h`; the photon mass is zero. See the [data contract](concepts-lund-data-contract).
 
 This neutral-pion contract follows the CLAS12 forward electromagnetic-calorimeter design: neutral
 mesons are reconstructed from their two-photon decays, and the detector resolves the resulting photon
@@ -56,4 +56,6 @@ requirements.
 
 Once a file starts, the cutoff is not evaluated again inside it. An exact-multiple final block is therefore completed instead of being interrupted after its second event. The cutoff is deliberately based on input entries rather than accepted events; unsupported reactions inside an allowed block can still make its LUND file shorter than `JOB_NEVENTS`. The manifest records exact scanned, written, and per-file counts; no successful manifest is published after an I/O or schema error.
 
-The resolved metadata-named run directory is recreated when it already exists, following the documented replacement lifecycle. Physical conversion writes the split LUND files and `lund-gen-log.json`; it creates no ROOT monitoring file, PDF, or PNG. Monitoring is a uniform-generation responsibility. Historical command mappings and compatibility profiles are isolated in the [migration guide](migration) and [launch-chain reference](legacy-workflows).
+The resolved metadata-named run directory is recreated when it already exists, following the documented replacement lifecycle. Physical conversion writes the split LUND files and `lund-gen-log.json`; it creates no ROOT monitoring file, PDF, or PNG. Monitoring is a uniform-generation responsibility.
+
+To support another input format without creating another workflow, follow [Adding another event-generator-to-LUND adapter](development-adding-event-generator). Historical command mappings and compatibility profiles are isolated in the [migration guide](history-migration) and [launch-chain reference](history-legacy-workflows).

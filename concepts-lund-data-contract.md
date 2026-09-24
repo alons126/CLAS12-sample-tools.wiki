@@ -1,4 +1,4 @@
-> This page is generated from [docs/data-contracts.md](https://github.com/alons126/CLAS12-sample-generator/blob/dev/docs/data-contracts.md). Edit the repository source; automated publishing replaces direct wiki edits.
+> This page is generated from [docs/concepts/lund-data-contract.md](https://github.com/alons126/CLAS12-sample-generator/blob/dev/docs/concepts/lund-data-contract.md). Edit the repository source; automated publishing replaces direct wiki edits.
 
 # Event records, LUND output and provenance
 
@@ -72,7 +72,7 @@ The writer warns, removes and recreates an existing run directory before generat
 
 Before output creation, the writer prints a setup report grouped into run limits, beam/target values, active source settings, and resolved output paths. It omits fixed serialization constants and settings unused by the selected channel. After the manifest is published, the completion report contains only generated/scanned events, written events, LUND file count, and completion status.
 
-For an input shorter than `events-per-file`, the first file is allowed to consume the available input. For longer input, the rule is evaluated only when an accepted event would start a follow-up file. Exact-multiple blocks are completed. See [validation](validation).
+For an input shorter than `events-per-file`, the first file is allowed to consume the available input. For longer input, the rule is evaluated only when an accepted event would start a follow-up file. Exact-multiple blocks are completed. See [validation](development-validation).
 
 ## 7. Manifest schema version 1
 

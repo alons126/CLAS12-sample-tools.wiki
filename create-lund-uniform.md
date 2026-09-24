@@ -1,4 +1,4 @@
-> This page is generated from [docs/uniform-samples.md](https://github.com/alons126/CLAS12-sample-generator/blob/dev/docs/uniform-samples.md). Edit the repository source; automated publishing replaces direct wiki edits.
+> This page is generated from [docs/create-lund/uniform.md](https://github.com/alons126/CLAS12-sample-generator/blob/dev/docs/create-lund/uniform.md). Edit the repository source; automated publishing replaces direct wiki edits.
 
 # Uniform samples
 
@@ -80,4 +80,4 @@ Electron, proton, neutron, and charged-pion masses come directly from the protec
 
 ## Output and diagnostics
 
-`lundfiles/lund-gen-monitoring/<prefix>_monitoring_plots.root` contains the complete monitoring set. Its legacy-style definitions cover 1e, the electron tester, and every proton, neutron, pip, and pim FD/CD channel with region-bearing hadron labels. It is the only monitoring ROOT file. Every uniform run also fills `MonitoringPlotsPath/` with PDF/PNG views of those same histograms. Empty `mchipo/` and `reconhipo/` directories preserve the downstream layout for later simulation and reconstruction. See [diagnostics](diagnostics) and [sampling equations](sampling-models).
+`lundfiles/lund-gen-monitoring/<prefix>_monitoring_plots.root` contains the complete monitoring set. Its legacy-style definitions cover 1e, the electron tester, and every proton, neutron, pip, and pim FD/CD channel with region-bearing hadron labels. It is the only monitoring ROOT file. Every uniform run also fills `MonitoringPlotsPath/` with PDF/PNG views of those same histograms. Empty `mchipo/` and `reconhipo/` directories preserve the downstream layout for later simulation and reconstruction. See [diagnostics](create-lund-monitoring) and [sampling equations](concepts-sampling-models).

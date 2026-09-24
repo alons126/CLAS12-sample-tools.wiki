@@ -1,4 +1,4 @@
-> This page is generated from [docs/sampling-models.md](https://github.com/alons126/CLAS12-sample-generator/blob/dev/docs/sampling-models.md). Edit the repository source; automated publishing replaces direct wiki edits.
+> This page is generated from [docs/concepts/sampling-models.md](https://github.com/alons126/CLAS12-sample-generator/blob/dev/docs/concepts/sampling-models.md). Edit the repository source; automated publishing replaces direct wiki edits.
 
 # Sampling models and random-number conventions
 

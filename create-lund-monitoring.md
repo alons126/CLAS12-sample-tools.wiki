@@ -1,4 +1,4 @@
-> This page is generated from [docs/diagnostics.md](https://github.com/alons126/CLAS12-sample-generator/blob/dev/docs/diagnostics.md). Edit the repository source; automated publishing replaces direct wiki edits.
+> This page is generated from [docs/create-lund/monitoring.md](https://github.com/alons126/CLAS12-sample-generator/blob/dev/docs/create-lund/monitoring.md). Edit the repository source; automated publishing replaces direct wiki edits.
 
 # Uniform monitoring and figure products
 

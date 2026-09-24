@@ -1,4 +1,4 @@
-> This page is generated from [docs/architecture.md](https://github.com/alons126/CLAS12-sample-generator/blob/dev/docs/architecture.md). Edit the repository source; automated publishing replaces direct wiki edits.
+> This page is generated from [docs/concepts/architecture.md](https://github.com/alons126/CLAS12-sample-generator/blob/dev/docs/concepts/architecture.md). Edit the repository source; automated publishing replaces direct wiki edits.
 
 # Architecture and code walkthrough
 
@@ -40,14 +40,20 @@ The root CMake file discovers ROOT and adds subdirectories. `src/CMakeLists.txt`
 
 The two workflows start at `run.csh`, after the guarded disposable-server refresh:
 
-```text
-run.csh
-  --workflow create-lund -> launcher/workflow.py -> selected LUND application
-  --workflow submit      -> source slurm-submission/setup_and_submit.csh
-                            -> submit.py (imports resolve_inputs.py) -> sbatch array -> protected GEMC/reconstruction payload
+```mermaid
+flowchart TD
+    R[run.csh] --> W{--workflow}
+    W -->|create-lund| L[launcher/workflow.py]
+    L --> S{--source}
+    S -->|uniform| U[clas12-uniform]
+    S -->|physical| P[clas12-generator-to-lund]
+    W -->|submit| C[setup_and_submit.csh]
+    C --> PY[submit.py and resolve_inputs.py]
+    PY --> A[sbatch array]
+    A --> X[protected GEMC and reconstruction worker]
 ```
 
-The Python driver owns LUND build/test staging and forwards sample arguments unchanged. It reads build defaults from `config/run.json`; sample physics belongs in `config/samples/*.conf`. Submission bypasses that driver. Its Python coordinator imports the input resolver, checks and reports the preloaded environment, prepares outputs with `--execute`, and passes validated settings to `sbatch`. It consumes existing LUND files and explicitly selected GCARD/YAML resources. Scheduler defaults stay in the protected payload. Creation never submits jobs automatically. See the [submission guide](gemc-reconstruction-batch-submission) for the full call chain and editable settings.
+The Python driver owns LUND build/test staging and forwards sample arguments unchanged. It reads build defaults from `config/run.json`; sample physics belongs in `config/samples/*.conf`. Submission bypasses that driver. Its Python coordinator imports the input resolver, checks and reports the preloaded environment, prepares outputs with `--execute`, and passes validated settings to `sbatch`. It consumes existing LUND files and explicitly selected GCARD/YAML resources. Scheduler defaults stay in the protected payload. Creation never submits jobs automatically. See the [submission guide](submit-simulation-guide) for the full call chain and editable settings.
 
 ## Sample configuration boundary
 
@@ -92,10 +98,10 @@ The converter stops at accepted-event capacity, input exhaustion, or the physica
 
 - Add a sampling prescription in `src/lund-generation/clas12-uniform/` with validated settings and an output-level test of its distribution or invariants.
 - Add another physical adapter under `src/lund-generation/clas12-generator-to-lund/<generator>/` and register it behind `convertPhysical`; keep the public executable and manifest contract unchanged.
-- Replace or extend `src/lund-generation/external/targets.h`, the external geometry source, and test its vertex bounds; see [external inputs](external-inputs). Geometry and nuclear A/Z are separate choices.
+- Replace or extend `src/lund-generation/external/targets.h`, the external geometry source, and test its vertex bounds; see [external inputs](concepts-external-inputs). Geometry and nuclear A/Z are separate choices.
 - Add detector cards under `config/detector/` and select them explicitly at execution time.
 - Resolve submission inputs from the completed manifest, explicit config and CLI; use the protected payload’s scheduler defaults.
 
 Do not infer physics configuration from filenames or output paths. Keep the external header's global RNG isolated inside the geometry adapter; do not add application-global RNGs or duplicate LUND formatting in individual workflows.
 
-The complete [source/API inventory](code-reference) also covers tests, examples, error paths, and archived supporting utilities.
+The complete [source/API inventory](development-source-reference) also covers tests, examples, error paths, and archived supporting utilities.

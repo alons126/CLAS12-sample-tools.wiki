@@ -1,4 +1,4 @@
-> This page is generated from [docs/source-documentation.md](https://github.com/alons126/CLAS12-sample-generator/blob/dev/docs/source-documentation.md). Edit the repository source; automated publishing replaces direct wiki edits.
+> This page is generated from [docs/development/documentation-style.md](https://github.com/alons126/CLAS12-sample-generator/blob/dev/docs/development/documentation-style.md). Edit the repository source; automated publishing replaces direct wiki edits.
 
 # Reading explanations inside the source
 
@@ -33,4 +33,4 @@ The same layers apply to structs, classes, enums, private implementation records
 
 Every file under `config/detector/` is classified as external and read-only for the assistant, recursively and regardless of extension. This includes current and future files, not only recognized gcard/YAML resources.
 
-The unified `src/slurm-submission/external/submit_GEMC_sample.sh` and its two archived source payloads are protected external code, including their monitoring modifications. Skip them in routine source-documentation passes; their interface is described in [the GEMC payload guide](gemc-payload).
+The unified `src/slurm-submission/external/submit_GEMC_sample.sh` and its two archived source payloads are protected external code, including their monitoring modifications. Skip them in routine source-documentation passes; their interface is described in [the GEMC payload guide](submit-simulation-worker-reference).
