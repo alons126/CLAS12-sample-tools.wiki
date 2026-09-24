@@ -17,7 +17,7 @@ flowchart LR
     W --> F["LUND files and completion manifest"]
 ```
 
-Code shown in the diagram: [`event_generator_to_lund_converter_main.cpp`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/lund-generation/apps/event_generator_to_lund_converter_main.cpp), [`RunConfig.h`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/lund-generation/core/config/RunConfig.h), [`convertPhysical()`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/lund-generation/event-generator-to-lund-converter/PhysicalConverter.cpp#L49), [`TargetGeometry.h`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/lund-generation/core/geometry/TargetGeometry.h), and [`LundWriter.h`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/lund-generation/core/lund/LundWriter.h).
+Code shown in the diagram: [`event_generator_to_lund_converter_main.cpp`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/lund-generation/apps/event_generator_to_lund_converter_main.cpp), [`RunConfig.h`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/lund-generation/core/config/RunConfig.h), [`convertPhysical()`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/lund-generation/event-generator-to-lund-converter/PhysicalConverter.cpp#L46), [`TargetGeometry.h`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/lund-generation/core/geometry/TargetGeometry.h), and [`LundWriter.h`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/lund-generation/core/lund/LundWriter.h).
 
 ## 1. Define the adapter boundary
 
