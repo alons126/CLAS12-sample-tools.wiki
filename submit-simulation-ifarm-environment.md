@@ -13,7 +13,7 @@ source run.csh --workflow create-lund --source uniform \
   --config config/samples/uniform-1e-5986MeV.conf --output runs/electron-001
 ```
 
-The server checkout is intentionally disposable. Before building, `run.csh` verifies the repository root, removes untracked files except the documented build exclusions, resets tracked changes, pulls the remote revision, and runs `git submodule sync --recursive` followed by `git submodule update --init --recursive`. The latter checks out `legacy/Uniform-sample-generator` at the exact revision pinned by the main repository. Commit and push every valuable edit from the local VS Code/GitHub clone first. It then reads build/test defaults from `config/run.json` and dispatches the action written in the command. Existing resolved run directories are recreated as in the legacy generators.
+The server checkout is intentionally disposable. Before building, [`run.csh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/run.csh) verifies the repository root, removes untracked files except the documented build exclusions, resets tracked changes, pulls the remote revision, and runs `git submodule sync --recursive` followed by `git submodule update --init --recursive`. The latter checks out [`legacy/Uniform-sample-generator`](https://github.com/alons126/CLAS12-sample-generator/tree/dev/legacy/Uniform-sample-generator) at the exact revision pinned by the main repository. Commit and push every valuable edit from the local VS Code/GitHub clone first. It then reads build/test defaults from [`config/run.json`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/config/run.json) and dispatches the action written in the command. Existing resolved run directories are recreated as in the legacy generators.
 
 ```tcsh
 source run.csh --workflow create-lund --source uniform --config config/samples/uniform-enFD-5986MeV.conf --output runs/en-001
@@ -22,11 +22,11 @@ source run.csh --workflow create-lund --source physical --config config/samples/
 source run.csh --workflow create-lund --source uniform --build true --test true --run false
 ```
 
-GENIE glob patterns must be quoted so they reach ROOT unchanged. Options after `--config` override matching sample-profile values. `workflow.py` forwards child options exactly as written and does not inject a hidden sample profile or output path. All workflow paths are interpreted from the repository root, including when the wrapper is launched elsewhere. This differs from directly invoking the C++ executables, which use the caller's directory.
+GENIE glob patterns must be quoted so they reach ROOT unchanged. Options after `--config` override matching sample-profile values. [`workflow.py`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/launcher/workflow.py) forwards child options exactly as written and does not inject a hidden sample profile or output path. All workflow paths are interpreted from the repository root, including when the wrapper is launched elsewhere. This differs from directly invoking the C++ executables, which use the caller's directory.
 
-Use `source run.csh --help` for launcher options. Use `source run.csh --workflow create-lund --source uniform --build false -- --help` for the selected executable's help. Bash users can execute `./run.csh` with tcsh installed, or call `python3 src/launcher/workflow.py`; do not source csh syntax into Bash.
+Use `source run.csh --help` for launcher options. Use `source run.csh --workflow create-lund --source uniform --build false -- --help` for the selected executable's help. Bash users can execute [`./run.csh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/run.csh) with tcsh installed, or call `python3 src/launcher/workflow.py`; do not source csh syntax into Bash.
 
-An empty `source run.csh` prints uniform, physical, submission, and build/test examples and returns status 2. Both the empty-command guidance and `source run.csh --help` run before the disposable-clone synchronization, so asking for usage does not clean, reset, pull, build, create output, or submit jobs. A nonempty command that omits `--workflow` receives the same examples from `workflow.py`.
+An empty `source run.csh` prints uniform, physical, submission, and build/test examples and returns status 2. Both the empty-command guidance and `source run.csh --help` run before the disposable-clone synchronization, so asking for usage does not clean, reset, pull, build, create output, or submit jobs. A nonempty command that omits `--workflow` receives the same examples from [`workflow.py`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/launcher/workflow.py).
 
 To source from another directory, first set `CLAS12_SAMPLES_DIR` to the absolute checkout path:
 
@@ -62,7 +62,7 @@ Every maintained project-owned environment assignment clears both namespaces imm
 
 ## Run settings and build controls
 
-`config/run.json` contains only LUND build/test controls; submission does not read it. Use `--run-settings path/to/settings.json` to select another strict JSON build profile explicitly. Workflow, source, sample configuration, input and output remain visible on the command line. Use `--key value` syntax, not `--key=value`.
+[`config/run.json`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/config/run.json) contains only LUND build/test controls; submission does not read it. Use `--run-settings path/to/settings.json` to select another strict JSON build profile explicitly. Workflow, source, sample configuration, input and output remain visible on the command line. Use `--key value` syntax, not `--key=value`.
 
 There is no automatic `config/run.local.json`. The normal ifarm refresh removes untracked files, so an implicit local profile could disappear immediately before execution. Keep a reusable alternative profile in a deliberate location and select it with `--run-settings FILE`.
 
@@ -77,9 +77,9 @@ There is no automatic `config/run.local.json`. The normal ifarm refresh removes 
 
 `--workflow create-lund|submit` is required. `--source uniform|physical` is required for `create-lund` and invalid for `submit`.
 
-`workflow.py` separates build options from LUND application options and preserves argument boundaries. Submission instead sources `src/slurm-submission/setup_and_submit.csh` directly; its Python coordinator accepts `--lund-dir`, `--config` and CLI overrides without invoking the LUND build driver. See the [submission guide](submit-simulation-guide).
+[`workflow.py`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/launcher/workflow.py) separates build options from LUND application options and preserves argument boundaries. Submission instead sources [`src/slurm-submission/setup_and_submit.csh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/slurm-submission/setup_and_submit.csh) directly; its Python coordinator accepts `--lund-dir`, `--config` and CLI overrides without invoking the LUND build driver. See the [submission guide](submit-simulation-guide).
 
-Building always invokes CMake dependency checking, so replacing an uncommitted `src/lund-generation/external/targets.h` is sufficient to trigger rebuilding. With `--test false`, the launcher configures BUILD_TESTING=OFF; use `--build true --test true` to enable tests again. `--build false --test true` requires an already configured test build.
+Building always invokes CMake dependency checking, so replacing an uncommitted [`src/lund-generation/external/targets.h`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/lund-generation/external/targets.h) is sufficient to trigger rebuilding. With `--test false`, the launcher configures BUILD_TESTING=OFF; use `--build true --test true` to enable tests again. `--build false --test true` requires an already configured test build.
 
 After transferring committed changes to the remote, a server refresh/build/test is:
 
@@ -101,4 +101,4 @@ This previews setup and the Slurm command. Add `--execute` to submit the selecte
 
 ## Supporting shell files
 
-`run.csh` owns the disposable-clone refresh, then sources submission or calls the LUND Python driver. `src/launcher/build_and_run.csh` is a LUND build helper without refresh. `src/launcher/code_updater.csh` performs checked Git operations in a child shell. The sourced submission bridge invokes Python with the preloaded environment and returns its status without exiting the login shell. Python passes resolved settings directly to `sbatch`.
+[`run.csh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/run.csh) owns the disposable-clone refresh, then sources submission or calls the LUND Python driver. [`src/launcher/build_and_run.csh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/launcher/build_and_run.csh) is a LUND build helper without refresh. [`src/launcher/code_updater.csh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/launcher/code_updater.csh) performs checked Git operations in a child shell. The sourced submission bridge invokes Python with the preloaded environment and returns its status without exiting the login shell. Python passes resolved settings directly to `sbatch`.

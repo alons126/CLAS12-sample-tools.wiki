@@ -1,10 +1,10 @@
 > This page is generated from [config/run.json.md](https://github.com/alons126/CLAS12-sample-generator/blob/dev/config/run.json.md). Edit the repository source; automated publishing replaces direct wiki edits.
 
-# run.json - build and execution defaults
+# Launcher build and execution defaults
 
 ## Purpose
 
-[run.json](https://github.com/alons126/CLAS12-sample-generator/blob/dev/config/run.json) supplies stable build/test controls to `src/launcher/workflow.py`. It deliberately does not select a user-facing workflow, a LUND source, a sample profile, input data, or output location. Those choices remain visible in every `source run.csh` command.
+[run.json](https://github.com/alons126/CLAS12-sample-generator/blob/dev/config/run.json) supplies stable build/test controls to [`src/launcher/workflow.py`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/launcher/workflow.py). It deliberately does not select a user-facing workflow, a LUND source, a sample profile, input data, or output location. Those choices remain visible in every `source run.csh` command.
 
 This is strict JSON. Its consumer rejects unknown keys, so explanations live in this adjacent Markdown file rather than comment properties inside the JSON object.
 
@@ -51,7 +51,7 @@ workflow.py built-in build defaults
     -> explicit launcher options
 ```
 
-For `--workflow submit`, run.csh directly sources the shell setup script. Build/run/test settings do not apply to submission.
+For `--workflow submit`, [`run.csh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/run.csh) directly sources the shell setup script. Build/run/test settings do not apply to submission.
 
 Use `--run-settings FILE` to select a different strict JSON build profile explicitly. There is no automatic `config/run.local.json`: normal ifarm synchronization removes untracked files, so an implicit local profile would be unreliable.
 

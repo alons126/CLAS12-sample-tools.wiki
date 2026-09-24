@@ -2,7 +2,7 @@
 
 # Quickstart
 
-All commands below start at the repository root. `run.csh` is a tcsh/csh workflow entry point; source it from a compatible shell. Examples intentionally use small event counts.
+All commands below start at the repository root. [`run.csh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/run.csh) is a tcsh/csh workflow entry point; source it from a compatible shell. Examples intentionally use small event counts.
 
 ## Build and test
 

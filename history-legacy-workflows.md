@@ -16,7 +16,7 @@ source Uniform-sample-generator/run.sh
 
 `CodeRun.cpp` selects channels through three booleans and currently makes three active calls: **1e, ep and en at 2.07052 GeV**, each under a GEMC 5.14 `rgm_fall2021_C_S` output label. Each call inherits 5000 files × 10000 events. The generator itself hardcodes `1-foil-small` vertex geometry and A=Z=1 header metadata. Its local kinematic `TRandom3(0)` is automatically seeded; the target helper uses a global seed of 12345. Consequently, the exact historical production event sequence cannot be reconstructed unless the automatically chosen kinematic seed/state was recorded.
 
-The three active `CodeRun.cpp` calls map to these maintained commands. `legacy-coderun.conf` already supplies 50,000,000 total events, 10,000 events per file, `1-foil-small` geometry, A=Z=1, the target-source masses, established formatting, and the archived angular ranges. `--seed 0` preserves the archived request for ROOT automatic seeding, although it cannot reproduce an earlier automatically seeded sequence.
+The three active `CodeRun.cpp` calls map to these maintained commands. [`legacy-coderun.conf`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/config/samples/legacy-coderun.conf) already supplies 50,000,000 total events, 10,000 events per file, `1-foil-small` geometry, A=Z=1, the target-source masses, established formatting, and the archived angular ranges. `--seed 0` preserves the archived request for ROOT automatic seeding, although it cannot reproduce an earlier automatically seeded sequence.
 
 ```bash
 source run.csh --workflow create-lund --source uniform \
@@ -136,6 +136,6 @@ The current archived selection is uniform submission. Its active loop is **en at
 | GEMC modules and `GEMC_DATA_DIR` | Preloaded on ifarm; checked by Python submission, with optional clas12Tags override |
 | Scheduler resources and logs | Existing protected payload directives |
 | Simulation output reset | Recreate `mchipo`/`reconhipo` for either source; preserve LUND |
-| Repository update | Guarded disposable-clone refresh in `run.csh` |
+| Repository update | Guarded disposable-clone refresh in [`run.csh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/run.csh) |
 
 `source run.csh --workflow submit` sources the unified setup directly. Select completed samples with `--lund-dir`; supply optional config/CLI overrides. Full archived setup stdout and exported Slurm settings are compared in isolated tests; see the [submission guide](submit-simulation-guide). Server detector software and RNG state remain necessary external conditions for detector-level reproducibility.

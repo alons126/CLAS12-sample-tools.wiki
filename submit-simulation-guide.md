@@ -18,7 +18,7 @@ source run.csh --workflow submit --lund-dir RUN/lundfiles [overrides]
   -> Slurm task: GEMC -> recon-util
 ```
 
-Creation may run locally or on the server. Submission runs in a Python child of the server login shell; detector execution runs only in Slurm jobs. The small sourced shell bridge initializes the shared colors and returns the Python status. `submit.py` owns reports, checks, output replacement and submission; `resolve_inputs.py` only resolves inputs. The protected payload is unchanged.
+Creation may run locally or on the server. Submission runs in a Python child of the server login shell; detector execution runs only in Slurm jobs. The small sourced shell bridge initializes the shared colors and returns the Python status. [`submit.py`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/slurm-submission/submit.py) owns reports, checks, output replacement and submission; [`resolve_inputs.py`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/slurm-submission/resolve_inputs.py) only resolves inputs. The protected payload is unchanged.
 
 ## Submit workflow-1 output
 
@@ -32,7 +32,7 @@ Without `--execute`, this previews the resolved setup and exact `sbatch` command
 source run.csh --workflow submit --lund-dir /shared/sample/lundfiles --execute
 ```
 
-The switch is CLI-only: a config file cannot enable execution. The normal `run.csh` disposable-checkout synchronization still runs during preview; sample/output protection does not disable that documented server refresh.
+The switch is CLI-only: a config file cannot enable execution. The normal [`run.csh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/run.csh) disposable-checkout synchronization still runs during preview; sample/output protection does not disable that documented server refresh.
 
 To submit several completed samples in one invocation, repeat `--lund-dir`:
 
@@ -43,7 +43,7 @@ source run.csh --workflow submit \
   --execute
 ```
 
-The resolver validates every selected sample first and returns in-memory settings to `submit.py`. The coordinator processes those samples in order and produces one independent Slurm array per sample. No temporary shell assignments or generated wrappers are needed. If a later sample fails setup or `sbatch`, subsequent samples are skipped while arrays already accepted by Slurm remain submitted.
+The resolver validates every selected sample first and returns in-memory settings to [`submit.py`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/slurm-submission/submit.py). The coordinator processes those samples in order and produces one independent Slurm array per sample. No temporary shell assignments or generated wrappers are needed. If a later sample fails setup or `sbatch`, subsequent samples are skipped while arrays already accepted by Slurm remain submitted.
 
 The resolver reads `lund-gen-monitoring/lund-gen-log.json` under the supplied directory. It obtains source, beam energy, target identity, detector target variation, channel/hadron/region, generator/tune/Q² labels, filename prefix and completed file counts from the manifest. `OUTPATH` is the supplied directory's parent, so copied samples do not depend on the original absolute generation path. It does not infer scientific metadata from directory names.
 
@@ -101,7 +101,7 @@ For a custom GEMC detector implementation, such as testing target geometry, clon
 
 Python copies the inherited environment, loads the selected GEMC module in that copy, then overwrites its sample settings with the resolved values before calling `sbatch`. Stale shell locals cannot shadow these values. Unlike the former shell coordinator, Python does not leave module or per-sample exports in the interactive shell; the verified environment is passed to Slurm and its workers. Consequently, `which gemc` at the prompt after submission may still show the login shell's earlier version. Use the reported `SLURM_GEMC_EXECUTABLE` to identify what preview or execution will pass to Slurm.
 
-`run.csh` refreshes the disposable server clone first. **Server edits are discarded; commit and push code/config changes from the local clone first.** Keep LUND/output on shared storage outside the disposable checkout. Explicit configs outside the checkout are also supported. See [SSH execution](submit-simulation-ifarm-environment).
+[`run.csh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/run.csh) refreshes the disposable server clone first. **Server edits are discarded; commit and push code/config changes from the local clone first.** Keep LUND/output on shared storage outside the disposable checkout. Explicit configs outside the checkout are also supported. See [SSH execution](submit-simulation-ifarm-environment).
 
 **With `--execute`, submission removes and recreates `OUTPATH/mchipo` and `OUTPATH/reconhipo` for both uniform and physical samples.** LUND inputs are preserved. Uniform monitoring is produced during LUND generation and does not use a simulation `rootfiles` directory. Checks reject unsafe output paths and symlinks before replacement. Optional farm-output cleanup deletes only files directly in the configured farm-output directory, once per invocation.
 

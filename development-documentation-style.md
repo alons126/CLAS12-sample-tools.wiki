@@ -8,21 +8,21 @@ C++ uses Doxygen blocks (`@file`, `@class`/`@struct`, `@brief`, `@param`, `@retu
 
 Descriptions follow each component's actual responsibilities. Small accessors need a short contract; event loops and orchestration functions need ordered stages. Names, units, ownership, configuration precedence and differences between preview and execution should be explicit. Comments must be updated when the implementation changes.
 
-Maintained C++ terminal colors are defined only in `src/lund-generation/core/support/environment.h`. Other C++ files select its semantic constants and must not contain literal ANSI escape definitions.
+Maintained C++ terminal colors are defined only in [`src/lund-generation/core/support/environment.h`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/lund-generation/core/support/environment.h). Other C++ files select its semantic constants and must not contain literal ANSI escape definitions.
 
-External and archived files are excluded and protected from edits: `legacy/`, `src/lund-generation/external/targets.h`, `src/slurm-submission/external/submit_GEMC_sample.sh`, and every file recursively under `config/detector/`. The documentation convention does not authorize changes to those files. Maintained test adapters can explain how they read the protected sources and create isolated reference fixtures. Repository instructions are recorded in `AGENTS.md`.
+External and archived files are excluded and protected from edits: [`legacy/`](https://github.com/alons126/CLAS12-sample-generator/tree/dev/legacy), [`src/lund-generation/external/targets.h`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/lund-generation/external/targets.h), [`src/slurm-submission/external/submit_GEMC_sample.sh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/slurm-submission/external/submit_GEMC_sample.sh), and every file recursively under [`config/detector/`](https://github.com/alons126/CLAS12-sample-generator/tree/dev/config/detector). The documentation convention does not authorize changes to those files. Maintained test adapters can explain how they read the protected sources and create isolated reference fixtures. Repository instructions are recorded in [`AGENTS.md`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/AGENTS.md).
 
 ## Build and JSON configuration
 
-Maintained `CMakeLists.txt` files use comment-based description, purpose, workflow, input/output and failure notes, plus named `# region` / `# endregion` sections. The comments explain target dependencies, optional workflows, generated files and installation boundaries without changing CMake commands.
+Maintained [`CMakeLists.txt`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/CMakeLists.txt) files use comment-based description, purpose, workflow, input/output and failure notes, plus named `# region` / `# endregion` sections. The comments explain target dependencies, optional workflows, generated files and installation boundaries without changing CMake commands.
 
 Strict JSON does not support comments. Runtime profiles keep their existing schemas and have adjacent `.json.md` field references. Do not add invented `_comment` keys to readers that reject unknown settings. VS Code's JSONC files support inline comment banners and regions despite their `.json` filenames.
 
 | Configuration | Explanation |
 | --- | --- |
-| `config/run.json` | [Launcher build/test defaults and precedence](Launcher-Settings) |
-| `.vscode/c_cpp_properties.json` | Inline comments explain compile-command-based editor configuration |
-| `.vscode/settings.json` | Inline comments explain language associations, formatting, folding and highlighting |
+| [`config/run.json`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/config/run.json) | [Launcher build/test defaults and precedence](Launcher-Settings) |
+| [`.vscode/c_cpp_properties.json`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/.vscode/c_cpp_properties.json) | Inline comments explain compile-command-based editor configuration |
+| [`.vscode/settings.json`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/.vscode/settings.json) | Inline comments explain language associations, formatting, folding and highlighting |
 
 Generated build-tree JSON and protected external/legacy configurations are excluded.
 
@@ -30,6 +30,6 @@ Generated build-tree JSON and protected external/legacy configurations are exclu
 
 The same layers apply to structs, classes, enums, private implementation records, constants and configuration containers. An object description explains its purpose, producers/consumers, ownership and lifetime; member comments explain units, defaults, allowed values and relationships. Named object regions make nested definitions navigable. Passive records need a usage/lifecycle explanation rather than an invented algorithm. For example, `Particle` and `Event` document the generator-to-writer data contract, while diagnostic storage records explain ownership of detached ROOT histograms.
 
-Every file under `config/detector/` is classified as external and read-only for the assistant, recursively and regardless of extension. This includes current and future files, not only recognized gcard/YAML resources.
+Every file under [`config/detector/`](https://github.com/alons126/CLAS12-sample-generator/tree/dev/config/detector) is classified as external and read-only for the assistant, recursively and regardless of extension. This includes current and future files, not only recognized gcard/YAML resources.
 
-The unified `src/slurm-submission/external/submit_GEMC_sample.sh` and its two archived source payloads are protected external code, including their monitoring modifications. Skip them in routine source-documentation passes; their interface is described in [the GEMC payload guide](submit-simulation-worker-reference).
+The unified [`src/slurm-submission/external/submit_GEMC_sample.sh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/slurm-submission/external/submit_GEMC_sample.sh) and its two archived source payloads are protected external code, including their monitoring modifications. Skip them in routine source-documentation passes; their interface is described in [the GEMC payload guide](submit-simulation-worker-reference).

@@ -45,7 +45,7 @@
 - [Reading explanations inside the source](development-documentation-style)
 - [Source and API reference](development-source-reference)
 - [Validation and legacy parity](development-validation)
-- [run.json - build and execution defaults](Launcher-Settings)
+- [Launcher build and execution defaults](Launcher-Settings)
 
 ## HISTORY
 

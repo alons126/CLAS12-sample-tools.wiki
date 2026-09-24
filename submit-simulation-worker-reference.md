@@ -2,7 +2,7 @@
 
 # Unified legacy GEMC payload
 
-`src/slurm-submission/external/submit_GEMC_sample.sh` follows the structure of the external `submit_GEMC_GENIE_sample.sh` and `submit_GEMC_uniform_sample.sh` scripts under `legacy/GEMC-samples/scripts/job_submission_scripts/`. The archived originals remain untouched. The unified script is also protected from routine edits; only minimal integration changes outside the payload should be needed when updating the external source.
+[`src/slurm-submission/external/submit_GEMC_sample.sh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/slurm-submission/external/submit_GEMC_sample.sh) follows the structure of the external [`submit_GEMC_GENIE_sample.sh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/legacy/GEMC-samples/scripts/job_submission_scripts/submit_GEMC_GENIE_sample.sh) and [`submit_GEMC_uniform_sample.sh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/legacy/GEMC-samples/scripts/job_submission_scripts/submit_GEMC_uniform_sample.sh) scripts under [`legacy/GEMC-samples/scripts/job_submission_scripts/`](https://github.com/alons126/CLAS12-sample-generator/tree/dev/legacy/GEMC-samples/scripts/job_submission_scripts). The archived originals remain untouched. The unified script is also protected from routine edits; only minimal integration changes outside the payload should be needed when updating the external source.
 
 ## What is generalized
 
@@ -42,10 +42,10 @@ Create the directories before direct execution. `gemc` and `recon-util` must be 
 | `TORUS_FIELD` | +0.5 at 2 GeV; −1 at 4/6 GeV |
 | `GCARD_FILE`, `YAML_FILE` | Detector and reconstruction configurations |
 
-The sourced `src/slurm-submission/setup_and_submit.csh` invokes `submit.py`, which passes these settings to `sbatch`, checks the preloaded environment and inputs, recreates simulation output directories with `--execute`, and submits one array per sample. Slurm exports the configured environment and supplies the task index. The configured event limit is shared by the array, including a shorter final LUND file; it is not an exact per-file count.
+The sourced [`src/slurm-submission/setup_and_submit.csh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/slurm-submission/setup_and_submit.csh) invokes [`submit.py`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/slurm-submission/submit.py), which passes these settings to `sbatch`, checks the preloaded environment and inputs, recreates simulation output directories with `--execute`, and submits one array per sample. Slurm exports the configured environment and supplies the task index. The configured event limit is shared by the array, including a shorter final LUND file; it is not an exact per-file count.
 
 ## Integration with the maintained launcher
 
-`source run.csh --workflow submit` refreshes the disposable server checkout and sources the setup script directly in the login shell. The Python coordinator imports `resolve_inputs.py` to resolve the LUND manifest, optional key=value config and CLI. There is no site JSON, local detector runner, lock database or generated wrapper. The payload retains its scheduler directives and detector commands unchanged.
+`source run.csh --workflow submit` refreshes the disposable server checkout and sources the setup script directly in the login shell. The Python coordinator imports [`resolve_inputs.py`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/slurm-submission/resolve_inputs.py) to resolve the LUND manifest, optional key=value config and CLI. There is no site JSON, local detector runner, lock database or generated wrapper. The payload retains its scheduler directives and detector commands unchanged.
 
-CMake installs only this protected payload under `bin/`. The setup workflow runs from the checkout through `run.csh`. Review the [submission guide](submit-simulation-guide) for settings, output replacement and tests.
+CMake installs only this protected payload under `bin/`. The setup workflow runs from the checkout through [`run.csh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/run.csh). Review the [submission guide](submit-simulation-guide) for settings, output replacement and tests.

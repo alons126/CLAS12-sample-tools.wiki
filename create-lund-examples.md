@@ -117,6 +117,6 @@ build/debug/apps/uniform-lund-generator \
   --output runs/direct
 ```
 
-Direct executable paths are interpreted from the caller's current directory. The `run.csh` workflow instead anchors paths to the repository root and supplies the ifarm synchronization/build stages.
+Direct executable paths are interpreted from the caller's current directory. The [`run.csh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/run.csh) workflow instead anchors paths to the repository root and supplies the ifarm synchronization/build stages.
 
 For the full production matrix, see the checked-in [uniform generation command list](https://github.com/alons126/CLAS12-sample-generator/blob/dev/tutorials/uniform-samples/uniform-lund-generation.txt).

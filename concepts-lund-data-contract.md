@@ -49,7 +49,7 @@ Uniform prefixes are derived as `Uniform_sample_<resolved-label>_<beam-MeV>MeV`.
 
 ## 5. Mass convention
 
-Supported PDG identifiers are declared with the particle record in [`Event.h`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/lund-generation/core/lund/Event.h). `particleMass()` delegates to the target-source adapter, whose implementation is the only maintained translation unit that includes protected [`targets.h`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/lund-generation/external/targets.h). Electron, proton, neutron, and charged-pion values are read from that source without duplication. The photon mass is exactly zero. The writer calculates energy from the same in-memory mass and serializes both energy and mass to five decimal places.
+Supported PDG identifiers are declared with the particle record in [`Event.h`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/lund-generation/core/lund/Event.h). [`particleMass()`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/lund-generation/core/lund/Particle.cpp#L59) delegates to the target-source adapter, whose implementation is the only maintained translation unit that includes protected [`targets.h`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/lund-generation/external/targets.h). Electron, proton, neutron, and charged-pion values are read from that source without duplication. The photon mass is exactly zero. The writer calculates energy from the same in-memory mass and serializes both energy and mass to five decimal places.
 
 | Species (PDG) | LUND mass (GeV/c²) |
 | --- | ---: |
@@ -59,7 +59,7 @@ Supported PDG identifiers are declared with the particle record in [`Event.h`](h
 | pip/pim (±211) | 0.13957 |
 | photon (22) | 0 |
 
-The table shows five-decimal serialized values. Internally, `targets.h` supplies electron `0.000511` and proton `0.938272`, so mass-shell energy uses those source values before rounding.
+The table shows five-decimal serialized values. Internally, [`targets.h`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/lund-generation/external/targets.h) supplies electron `0.000511` and proton `0.938272`, so mass-shell energy uses those source values before rounding.
 Neutral-pion mass is deliberately absent from the maintained table because PDG 111 is not a supported LUND output species. CLAS12 reconstructs neutral pions from their two-photon decays, so physical GST input must already contain the daughter photons generated upstream.
 
 ## 6. File splitting and completion
@@ -81,7 +81,7 @@ For an input shorter than `events-per-file`, the first file is allowed to consum
 | `schema_version` | integer | Currently 1 |
 | `workflow` | string | `uniform` or `physical`; physical generator identity is in `config.event-generator` |
 | `version`, `revision`, `root_version` | strings | Project version, configure-time Git revision/dirty marker, ROOT version |
-| `targets_sha256` | string | SHA-256 of the external targets.h used at compilation |
+| `targets_sha256` | string | SHA-256 of the external [`targets.h`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/lund-generation/external/targets.h) used at compilation |
 | `scanned_events`, `written_events` | integers | Input scan count and output count |
 | `config` | object of strings | Fully merged/resolved settings, including RNG/output/mass/sampling modes |
 | `files` | array | Each element has relative `path` and integer `events` |

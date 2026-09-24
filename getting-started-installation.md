@@ -20,7 +20,7 @@ The uniform legacy-parity reference is a pinned Git submodule. A fresh checkout 
 git submodule update --init --recursive
 ```
 
-CMake configuration fails to provide the uniform reference tests if the submodule files are absent. The supported ifarm `run.csh` path initializes the pinned revision automatically after updating the disposable checkout.
+CMake configuration fails to provide the uniform reference tests if the submodule files are absent. The supported ifarm [`run.csh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/run.csh) path initializes the pinned revision automatically after updating the disposable checkout.
 
 ```bash
 cmake -S . -B build/debug -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DBUILD_TESTING=ON
@@ -68,7 +68,7 @@ Use `-DBUILD_TESTING=OFF` to omit tests and their Python dependency. Build setti
 cmake --install build/release --prefix /path/to/install
 ```
 
-The LUND executables and protected `submit_GEMC_sample.sh` payload are installed under `bin/`; example settings and detector resources are under `share/clas12-samples/config/`. ROOT must remain available for LUND generation. Submission uses the checkout’s sourced setup script; its payload and inputs must be visible on worker nodes.
+The LUND executables and protected [`submit_GEMC_sample.sh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/slurm-submission/external/submit_GEMC_sample.sh) payload are installed under `bin/`; example settings and detector resources are under `share/clas12-samples/config/`. ROOT must remain available for LUND generation. Submission uses the checkout’s sourced setup script; its payload and inputs must be visible on worker nodes.
 
 ## What tests establish
 
@@ -80,4 +80,4 @@ These are local software checks. They do not establish detector-card suitability
 
 The supported checkout entry point is `source run.csh` in csh/tcsh; see [SSH execution](submit-simulation-ifarm-environment). Geometry source, LUND format, gcard provenance and the required energy-dependent field settings are documented in [external inputs](concepts-external-inputs).
 
-The [unified external GEMC payload](submit-simulation-worker-reference) documents `src/slurm-submission/external/submit_GEMC_sample.sh`, its retained monitoring fields, generator-independent inputs, installation and the boundary with Python setup and its sourced shell bridge.
+The [unified external GEMC payload](submit-simulation-worker-reference) documents [`src/slurm-submission/external/submit_GEMC_sample.sh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/slurm-submission/external/submit_GEMC_sample.sh), its retained monitoring fields, generator-independent inputs, installation and the boundary with Python setup and its sourced shell bridge.

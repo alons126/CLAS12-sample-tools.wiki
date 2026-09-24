@@ -24,16 +24,16 @@ Every supported uniform mode has one complete profile for each established RG-M 
 
 | Sample | 2.07052 GeV | 4.02962 GeV | 5.98636 GeV |
 | --- | --- | --- | --- |
-| Uniform 1e | `uniform-1e-2070MeV.conf` | `uniform-1e-4029MeV.conf` | `uniform-1e-5986MeV.conf` |
-| Uniform epFD | `uniform-epFD-2070MeV.conf` | `uniform-epFD-4029MeV.conf` | `uniform-epFD-5986MeV.conf` |
-| Uniform enFD | `uniform-enFD-2070MeV.conf` | `uniform-enFD-4029MeV.conf` | `uniform-enFD-5986MeV.conf` |
-| Uniform epipFD | `uniform-epipFD-2070MeV.conf` | `uniform-epipFD-4029MeV.conf` | `uniform-epipFD-5986MeV.conf` |
-| Uniform epimFD | `uniform-epimFD-2070MeV.conf` | `uniform-epimFD-4029MeV.conf` | `uniform-epimFD-5986MeV.conf` |
-| Uniform epCD | `uniform-epCD-2070MeV.conf` | `uniform-epCD-4029MeV.conf` | `uniform-epCD-5986MeV.conf` |
-| Uniform enCD | `uniform-enCD-2070MeV.conf` | `uniform-enCD-4029MeV.conf` | `uniform-enCD-5986MeV.conf` |
-| Uniform epipCD | `uniform-epipCD-2070MeV.conf` | `uniform-epipCD-4029MeV.conf` | `uniform-epipCD-5986MeV.conf` |
-| Uniform epimCD | `uniform-epimCD-2070MeV.conf` | `uniform-epimCD-4029MeV.conf` | `uniform-epimCD-5986MeV.conf` |
-| Electron tester | `electron-tester-2070MeV.conf` | `electron-tester-4029MeV.conf` | `electron-tester-5986MeV.conf` |
+| Uniform 1e | [`uniform-1e-2070MeV.conf`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/config/samples/uniform-1e-2070MeV.conf) | [`uniform-1e-4029MeV.conf`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/config/samples/uniform-1e-4029MeV.conf) | [`uniform-1e-5986MeV.conf`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/config/samples/uniform-1e-5986MeV.conf) |
+| Uniform epFD | [`uniform-epFD-2070MeV.conf`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/config/samples/uniform-epFD-2070MeV.conf) | [`uniform-epFD-4029MeV.conf`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/config/samples/uniform-epFD-4029MeV.conf) | [`uniform-epFD-5986MeV.conf`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/config/samples/uniform-epFD-5986MeV.conf) |
+| Uniform enFD | [`uniform-enFD-2070MeV.conf`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/config/samples/uniform-enFD-2070MeV.conf) | [`uniform-enFD-4029MeV.conf`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/config/samples/uniform-enFD-4029MeV.conf) | [`uniform-enFD-5986MeV.conf`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/config/samples/uniform-enFD-5986MeV.conf) |
+| Uniform epipFD | [`uniform-epipFD-2070MeV.conf`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/config/samples/uniform-epipFD-2070MeV.conf) | [`uniform-epipFD-4029MeV.conf`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/config/samples/uniform-epipFD-4029MeV.conf) | [`uniform-epipFD-5986MeV.conf`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/config/samples/uniform-epipFD-5986MeV.conf) |
+| Uniform epimFD | [`uniform-epimFD-2070MeV.conf`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/config/samples/uniform-epimFD-2070MeV.conf) | [`uniform-epimFD-4029MeV.conf`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/config/samples/uniform-epimFD-4029MeV.conf) | [`uniform-epimFD-5986MeV.conf`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/config/samples/uniform-epimFD-5986MeV.conf) |
+| Uniform epCD | [`uniform-epCD-2070MeV.conf`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/config/samples/uniform-epCD-2070MeV.conf) | [`uniform-epCD-4029MeV.conf`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/config/samples/uniform-epCD-4029MeV.conf) | [`uniform-epCD-5986MeV.conf`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/config/samples/uniform-epCD-5986MeV.conf) |
+| Uniform enCD | [`uniform-enCD-2070MeV.conf`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/config/samples/uniform-enCD-2070MeV.conf) | [`uniform-enCD-4029MeV.conf`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/config/samples/uniform-enCD-4029MeV.conf) | [`uniform-enCD-5986MeV.conf`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/config/samples/uniform-enCD-5986MeV.conf) |
+| Uniform epipCD | [`uniform-epipCD-2070MeV.conf`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/config/samples/uniform-epipCD-2070MeV.conf) | [`uniform-epipCD-4029MeV.conf`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/config/samples/uniform-epipCD-4029MeV.conf) | [`uniform-epipCD-5986MeV.conf`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/config/samples/uniform-epipCD-5986MeV.conf) |
+| Uniform epimCD | [`uniform-epimCD-2070MeV.conf`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/config/samples/uniform-epimCD-2070MeV.conf) | [`uniform-epimCD-4029MeV.conf`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/config/samples/uniform-epimCD-4029MeV.conf) | [`uniform-epimCD-5986MeV.conf`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/config/samples/uniform-epimCD-5986MeV.conf) |
+| Electron tester | [`electron-tester-2070MeV.conf`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/config/samples/electron-tester-2070MeV.conf) | [`electron-tester-4029MeV.conf`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/config/samples/electron-tester-4029MeV.conf) | [`electron-tester-5986MeV.conf`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/config/samples/electron-tester-5986MeV.conf) |
 
 The 1e profiles use the updated 0.7 GeV/c minimum and 50/50 uniform-p/uniform-1/p mixture. Their electron theta is flat from 5° to 40°, except that the 2.07052 GeV outbending profile extends the minimum to 2°. The epFD profiles use a beam-momentum 25° trigger electron and a proton mixture from 0.3 GeV/c to the beam momentum. The enFD profiles use the same trigger prescription and uniform neutron momentum from zero to the beam momentum. All retain full phi coverage. The beam-specific trigger offsets are written explicitly as 16°, 7°, and 5°.
 
@@ -45,9 +45,9 @@ The electron tester profiles sample the selected target geometry and scan electr
 
 | Profile | Purpose |
 | --- | --- |
-| `genie-gst.conf` | Physical GENIE GST conversion example |
-| `legacy-coderun.conf` | Archived uniform `CodeRun.cpp` compatibility settings |
-| `legacy-genie-wrapper.conf` | Archived GENIE wrapper compatibility settings |
+| [`genie-gst.conf`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/config/samples/genie-gst.conf) | Physical GENIE GST conversion example |
+| [`legacy-coderun.conf`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/config/samples/legacy-coderun.conf) | Archived uniform `CodeRun.cpp` compatibility settings |
+| [`legacy-genie-wrapper.conf`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/config/samples/legacy-genie-wrapper.conf) | Archived GENIE wrapper compatibility settings |
 
 ## Available common options
 

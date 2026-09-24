@@ -19,7 +19,7 @@ flowchart LR
 
 ## 1. Define the adapter boundary
 
-Create a format-specific directory beneath `src/lund-generation/event-generator-to-lund-converter/`, for example:
+Create a format-specific directory beneath [`src/lund-generation/event-generator-to-lund-converter/`](https://github.com/alons126/CLAS12-sample-generator/tree/dev/src/lund-generation/event-generator-to-lund-converter), for example:
 
 ```text
 src/lund-generation/event-generator-to-lund-converter/
@@ -99,7 +99,7 @@ void convertMyGenerator(const RunConfig& config) {
 }
 ```
 
-The example is architectural, not a copy-ready reader. `supportedParticles` must preserve the documented source order, and every particle in one event must receive the same single sampled vertex. Use `particleMass()` so supported masses continue to come from the protected target source. Physical adapters create no uniform monitoring histograms.
+The example is architectural, not a copy-ready reader. `supportedParticles` must preserve the documented source order, and every particle in one event must receive the same single sampled vertex. Use [`particleMass()`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/lund-generation/core/lund/Particle.cpp#L59) so supported masses continue to come from the protected target source. Physical adapters create no uniform monitoring histograms.
 
 ## 4. Decide source-specific header semantics
 
@@ -120,7 +120,7 @@ Do not copy GENIE's `resid` or QE/MEC/RES/DIS mapping unless the new source has 
 
 Update the physical branch of `RunConfig` so `event-generator=mygenerator-myformat` is accepted. Add only genuinely required generator-specific settings; keep shared input, target, output, capacity, splitting, and provenance keys common. Update the command-line help and a checked-in sample profile with explicit metadata.
 
-Include the adapter in `PhysicalConverter.cpp` and add one direct branch:
+Include the adapter in [`PhysicalConverter.cpp`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/lund-generation/event-generator-to-lund-converter/PhysicalConverter.cpp) and add one direct branch:
 
 ```cpp
 if (config.get("event-generator") == "mygenerator-myformat") {
@@ -133,7 +133,7 @@ The explicit dispatcher is intentional. Do not introduce a registry or plugin li
 
 ## 6. Add build integration
 
-Create a source-specific library in `src/lund-generation/CMakeLists.txt`, link only its required parser/runtime dependencies, and link it privately into `PhysicalConversion`. Keep generator libraries out of `LundCore` so uniform-only builds do not acquire unrelated dependencies.
+Create a source-specific library in [`src/lund-generation/CMakeLists.txt`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/lund-generation/CMakeLists.txt), link only its required parser/runtime dependencies, and link it privately into `PhysicalConversion`. Keep generator libraries out of `LundCore` so uniform-only builds do not acquire unrelated dependencies.
 
 If the adapter needs a new optional build switch, document its interaction with the existing physical executable and ensure the executable is not built with a dispatcher branch whose adapter library is absent.
 
