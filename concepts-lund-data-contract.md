@@ -55,7 +55,7 @@ Uniform prefixes are derived as `Uniform_sample_<resolved-label>_<beam-MeV>MeV`.
 
 ## 6. Mass convention
 
-Supported PDG identifiers are declared with the particle record in [`Event.h`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/lund-generation/core/lund/Event.h). [`particleMass()`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/lund-generation/core/lund/Particle.cpp#L35) delegates to the target-source adapter, whose implementation is the only maintained translation unit that includes external [`targets.h`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/lund-generation/external/targets.h). Electron, proton, neutron, and charged-pion values are read from that source without duplication. The photon mass is exactly zero. The writer calculates energy from the same in-memory mass and serializes both energy and mass to five decimal places.
+Supported PDG identifiers are declared with the particle record in [`Event.h`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/lund-generation/core/lund/Event.h). [`particleMass()`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/lund-generation/core/lund/Particle.cpp#L31) delegates to the target-source adapter, whose implementation is the only maintained translation unit that includes external [`targets.h`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/lund-generation/external/targets.h). Electron, proton, neutron, and charged-pion values are read from that source without duplication. The photon mass is exactly zero. The writer calculates energy from the same in-memory mass and serializes both energy and mass to five decimal places.
 
 | Species (PDG) | LUND mass (GeV/c²) |
 | --- | ---: |
