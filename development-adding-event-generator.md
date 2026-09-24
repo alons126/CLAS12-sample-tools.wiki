@@ -17,7 +17,7 @@ flowchart LR
     W --> F["LUND files and completion manifest"]
 ```
 
-Code shown in the diagram: [`event_generator_to_lund_converter_main.cpp`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/lund-generation/apps/event_generator_to_lund_converter_main.cpp), [`RunConfig.h`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/lund-generation/core/config/RunConfig.h), [`convertPhysical()`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/lund-generation/event-generator-to-lund-converter/PhysicalConverter.cpp#L76), [`TargetGeometry.h`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/lund-generation/core/geometry/TargetGeometry.h), and [`LundWriter.h`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/lund-generation/core/lund/LundWriter.h).
+Code shown in the diagram: [`event_generator_to_lund_converter_main.cpp`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/lund-generation/apps/event_generator_to_lund_converter_main.cpp), [`RunConfig.h`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/lund-generation/core/config/RunConfig.h), [`convertPhysical()`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/lund-generation/event-generator-to-lund-converter/PhysicalConverter.cpp#L49), [`TargetGeometry.h`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/lund-generation/core/geometry/TargetGeometry.h), and [`LundWriter.h`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/lund-generation/core/lund/LundWriter.h).
 
 ## 1. Define the adapter boundary
 
@@ -101,7 +101,7 @@ void convertMyGenerator(const RunConfig& config) {
 }
 ```
 
-The example is architectural, not a copy-ready reader. `supportedParticles` must preserve the documented source order, and every particle in one event must receive the same single sampled vertex. Use [`particleMass()`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/lund-generation/core/lund/Particle.cpp#L54) so supported masses continue to come from the external target source. Physical adapters create no uniform monitoring histograms.
+The example is architectural, not a copy-ready reader. `supportedParticles` must preserve the documented source order, and every particle in one event must receive the same single sampled vertex. Use [`particleMass()`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/lund-generation/core/lund/Particle.cpp#L35) so supported masses continue to come from the external target source. Physical adapters create no uniform monitoring histograms.
 
 ## 4. Decide source-specific header semantics
 
