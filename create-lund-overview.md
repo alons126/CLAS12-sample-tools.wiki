@@ -30,7 +30,7 @@ flowchart TD
     class MONITORING,LOCAL note;
 ```
 
-Code shown in the diagram: [`run.csh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/run.csh), [`workflow.py`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/launcher/workflow.py), [`RunConfig.h`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/lund-creation/core/config/RunConfig.h), and [`LundWriter.h`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/lund-creation/core/lund/LundWriter.h).
+Code shown in the diagram: [`run.csh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/run.csh), [`workflow.py`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/launcher/workflow.py), [`RunConfig.h`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/workflows/lund-creation/core/config/RunConfig.h), and [`LundWriter.h`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/workflows/lund-creation/core/lund/LundWriter.h).
 
 ## Choose a source
 

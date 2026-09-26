@@ -57,8 +57,8 @@ Build settings never initiate sample generation or submission.
 cmake --install build/release --prefix /path/to/install
 ```
 
-The LUND executables and external [`submit_GEMC_sample.sh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/slurm-submission/external/submit_GEMC_sample.sh) payload are installed under `bin/`; example settings and detector resources are under `share/clas12-samples/config/`. ROOT must remain available for LUND creation. Submission uses the checkout’s sourced setup script; its payload and inputs must be visible on worker nodes.
+The LUND executables and external [`submit_GEMC_sample.sh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/workflows/slurm-submission/external/submit_GEMC_sample.sh) payload are installed under `bin/`; example settings and detector resources are under `share/clas12-samples/config/`. ROOT must remain available for LUND creation. Submission uses the checkout’s sourced setup script; its payload and inputs must be visible on worker nodes.
 
 The supported checkout entry point is `source run.csh` in csh/tcsh; see [SSH execution](submit-simulation-ifarm-environment). Geometry source, LUND format, gcard provenance and the required energy-dependent field settings are documented in [external inputs](concepts-external-inputs).
 
-The [unified external GEMC payload](submit-simulation-worker-reference) documents [`src/slurm-submission/external/submit_GEMC_sample.sh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/slurm-submission/external/submit_GEMC_sample.sh), its retained monitoring fields, generator-independent inputs, installation and the boundary with Python setup and its sourced shell bridge.
+The [unified external GEMC payload](submit-simulation-worker-reference) documents [`src/workflows/slurm-submission/external/submit_GEMC_sample.sh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/workflows/slurm-submission/external/submit_GEMC_sample.sh), its retained monitoring fields, generator-independent inputs, installation and the boundary with Python setup and its sourced shell bridge.

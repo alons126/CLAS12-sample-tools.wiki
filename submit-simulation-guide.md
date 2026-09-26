@@ -10,7 +10,7 @@ source run.csh --workflow create-lund --source uniform|physical ...
 
 source run.csh --workflow submit --lund-dir RUN/lundfiles [overrides]
   -> guarded server-checkout update
-  -> source src/slurm-submission/setup_and_submit.csh
+  -> source src/workflows/slurm-submission/setup_and_submit.csh
      -> submit.py
         -> resolve_inputs.py: manifest + configuration + CLI -> validated settings
         -> preloaded GEMC checks, setup report, output preparation
@@ -18,7 +18,7 @@ source run.csh --workflow submit --lund-dir RUN/lundfiles [overrides]
   -> Slurm task: GEMC -> recon-util
 ```
 
-Creation may run locally or on the server. Submission runs in a Python child of the server login shell; detector execution runs only in Slurm jobs. The small sourced shell bridge initializes the shared colors and returns the Python status. [`submit.py`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/slurm-submission/submit.py) owns reports, checks, output replacement and submission; [`resolve_inputs.py`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/slurm-submission/resolve_inputs.py) only resolves inputs. The external payload is unchanged.
+Creation may run locally or on the server. Submission runs in a Python child of the server login shell; detector execution runs only in Slurm jobs. The small sourced shell bridge initializes the shared colors and returns the Python status. [`submit.py`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/workflows/slurm-submission/submit.py) owns reports, checks, output replacement and submission; [`resolve_inputs.py`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/workflows/slurm-submission/resolve_inputs.py) only resolves inputs. The external payload is unchanged.
 
 ## Submit workflow-1 output
 
@@ -43,7 +43,7 @@ source run.csh --workflow submit \
   --execute
 ```
 
-The resolver validates every selected sample first and returns in-memory settings to [`submit.py`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/slurm-submission/submit.py). The coordinator processes those samples in order and produces one independent Slurm array per sample. No temporary shell assignments or generated wrappers are needed. If a later sample fails setup or `sbatch`, subsequent samples are skipped while arrays already accepted by Slurm remain submitted.
+The resolver validates every selected sample first and returns in-memory settings to [`submit.py`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/workflows/slurm-submission/submit.py). The coordinator processes those samples in order and produces one independent Slurm array per sample. No temporary shell assignments or generated wrappers are needed. If a later sample fails setup or `sbatch`, subsequent samples are skipped while arrays already accepted by Slurm remain submitted.
 
 The resolver reads `lund-creation-monitoring/lund-creation-log.json` under the supplied directory. It obtains source, beam energy, target identity, detector target variation, channel/hadron/region, generator/tune/Q² labels, filename prefix and completed file counts from the manifest. `OUTPATH` is the supplied directory's parent, so copied samples do not depend on the original absolute creation path. It does not infer scientific metadata from directory names.
 

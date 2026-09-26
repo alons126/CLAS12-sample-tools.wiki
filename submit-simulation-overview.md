@@ -31,7 +31,7 @@ flowchart TB
     class INPUTS,ENTRY,VALIDATE,PREVIEW,SUBMIT,GEMC,RECON stage;
 ```
 
-Code shown in the diagram: [`run.csh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/run.csh), [`setup_and_submit.csh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/slurm-submission/setup_and_submit.csh), [`submit.py`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/slurm-submission/submit.py), and [`resolve_inputs.py`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/slurm-submission/resolve_inputs.py).
+Code shown in the diagram: [`run.csh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/run.csh), [`setup_and_submit.csh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/workflows/slurm-submission/setup_and_submit.csh), [`submit.py`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/workflows/slurm-submission/submit.py), and [`resolve_inputs.py`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/workflows/slurm-submission/resolve_inputs.py).
 
 ## Normal path
 

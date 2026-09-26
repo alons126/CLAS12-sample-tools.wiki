@@ -12,7 +12,7 @@ Each uniform run stores every monitoring histogram exactly once in:
 lundfiles/lund-creation-monitoring/<prefix>_monitoring_plots.root
 ```
 
-`UniformMonitoring` is implemented beside the generator in [`src/lund-creation/uniform-lund-creator/`](https://github.com/alons126/CLAS12-sample-generator/tree/dev/src/lund-creation/uniform-lund-creator). There is no separate shared monitoring layer because physical conversion does not consume it.
+`UniformMonitoring` is implemented beside the generator in [`src/workflows/lund-creation/uniform-lund-creator/`](https://github.com/alons126/CLAS12-sample-generator/tree/dev/src/workflows/lund-creation/uniform-lund-creator). There is no separate shared monitoring layer because physical conversion does not consume it.
 
 ## 2. Legacy plot contract
 
