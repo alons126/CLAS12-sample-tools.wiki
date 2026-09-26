@@ -50,4 +50,4 @@ The sourced [`src/slurm-submission/setup_and_submit.csh`](https://github.com/alo
 
 `source run.csh --workflow submit` refreshes the disposable server checkout and sources the setup script directly in the login shell. The Python coordinator imports [`resolve_inputs.py`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/slurm-submission/resolve_inputs.py) to resolve the LUND manifest, optional key=value config and CLI. There is no site JSON, local detector runner, lock database or generated wrapper. The payload retains its scheduler directives and detector commands unchanged.
 
-CMake installs only this external payload under `bin/`. The setup workflow runs from the checkout through [`run.csh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/run.csh). Review the [submission guide](submit-simulation-guide) for settings, output replacement and tests.
+CMake installs only this external payload under `bin/`. The setup workflow runs from the checkout through [`run.csh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/run.csh). Review the [submission guide](submit-simulation-guide) for settings and output replacement.

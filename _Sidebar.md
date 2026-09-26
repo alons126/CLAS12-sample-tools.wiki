@@ -6,7 +6,7 @@
 ## START HERE
 
 - [Getting started](getting-started-overview)
-- [Building and testing](getting-started-installation)
+- [Building and installation](getting-started-installation)
 - [Outputs and completion](getting-started-outputs)
 - [Quickstart](getting-started-quickstart)
 
@@ -43,8 +43,8 @@
 - [Adding another event-generator-to-LUND adapter](development-adding-event-generator)
 - [Public GitHub Wiki](development-wiki-publishing)
 - [Reading explanations inside the source](development-documentation-style)
+- [Scientific validation boundaries](development-validation)
 - [Source and API reference](development-source-reference)
-- [Validation and legacy parity](development-validation)
 - [Launcher build and execution defaults](Launcher-Settings)
 
 ## HISTORY

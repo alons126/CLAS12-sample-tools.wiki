@@ -20,7 +20,7 @@ The software prepares CLAS12 simulation inputs through uniform particle sampling
 | 6. Geometry and configuration | [Configuration reference](create-lund-configuration), [external inputs](concepts-external-inputs) | Target positions, beam/metadata choices, validation |
 | 7. Data products and provenance | [Data contracts](concepts-lund-data-contract), [diagnostics](create-lund-monitoring) | Field definitions, mass conventions, histograms, manifests |
 | 8. Detector processing | [Simulation and Slurm](submit-simulation-guide) | Runtime environment, filenames, arguments, failure handling |
-| 9. Verification and limitations | [Validation matrix](development-validation) | Byte/bin/command comparisons, distribution checks, known differences |
+| 9. Verification and limitations | [Scientific validation boundaries](development-validation) | Intentional behavior, production evidence, and known limits |
 | Appendices | [Build guide](getting-started-installation), [SSH workflow](submit-simulation-ifarm-environment), [migration](history-migration) | Reproducible build/run recipes and compatibility options |
 
 ## Boundaries and assumptions
@@ -34,6 +34,6 @@ The software prepares CLAS12 simulation inputs through uniform particle sampling
 
 ## Material still needed for a publication
 
-Record the production source revision, ROOT/compiler/GEMC/reconstruction versions, loaded modules, detector-card and reconstruction-YAML hashes, geometry databases, simulation RNG settings, campaign manifest and input dataset provenance. Add reconstructed acceptance plots and statistical comparisons from the intended server environment. The local tests in this repository do not supply those detector results.
+Record the production source revision, ROOT/compiler/GEMC/reconstruction versions, loaded modules, detector-card and reconstruction-YAML hashes, geometry databases, simulation RNG settings, campaign manifest and input dataset provenance. Add reconstructed acceptance plots and statistical comparisons from the intended server environment; local development checks cannot supply those detector results.
 
 The [diagnostics chapter](create-lund-monitoring) describes available plots and their quantities. For exported publication figures, choose axis ranges and labels appropriate to the campaign and retain the underlying ROOT histograms.

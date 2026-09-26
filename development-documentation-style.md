@@ -8,7 +8,7 @@ C++ uses Doxygen blocks (`@file`, `@class`/`@struct`, `@brief`, `@param`, `@retu
 
 Write explanations in simple, direct language that a newcomer can follow. Prefer common words and short sentences. Keep a technical term when it names a real API, format, scientific quantity, language rule, or exact behavior; explain it where needed instead of replacing it with vague wording. State concrete actions directly—for example, say that a function “reads an environment variable” rather than that it “provides an environment-access boundary.”
 
-Every maintained C++ header and source has one file-level Doxygen block after its ownership header and before includes or `#pragma once`. A header brief explains the public interface, exposed types and usage contract. Its corresponding `.cpp` brief explains the implementation responsibilities, workflow, internal boundaries and implementation-specific assumptions or failures. Both are retained and written for their different audiences instead of repeating the same text. A header-only component covers its public contract and inline implementation in its one header brief; a source-only application or test describes its complete purpose and workflow in the source brief.
+Every maintained C++ header and source has one file-level Doxygen block after its ownership header and before includes or `#pragma once`. A header brief explains the public interface, exposed types and usage contract. Its corresponding `.cpp` brief explains the implementation responsibilities, workflow, internal boundaries and implementation-specific assumptions or failures. Both are retained and written for their different audiences instead of repeating the same text. A header-only component covers its public contract and inline implementation in its one header brief; a source-only application describes its complete purpose and workflow in the source brief.
 
 For C++, put a function's complete public Doxygen contract on its declaration, normally in the header, and do not repeat it above the out-of-line `.cpp` definition. The definition should contain ordinary comments only for implementation details that are not clear from the code. Functions defined only in a `.cpp`, including private helpers and command-line entry points, keep their complete Doxygen contract at the definition. Inline header definitions are documented once in place. This keeps generated API documentation complete without making declarations and definitions drift apart.
 
@@ -16,7 +16,17 @@ Descriptions follow each component's actual responsibilities. Small accessors ne
 
 The shared palette values are defined only in [`src/launcher/environment/set_colors.csh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/launcher/environment/set_colors.csh). [`src/lund-generation/core/support/environment.h`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/lund-generation/core/support/environment.h) is the only maintained C++ color source: it maps the inherited `*_COLOR` values onto semantic constants. Other C++ files select those constants and must not contain literal ANSI escape definitions or fallback palettes.
 
-External and archived files are excluded from edits: [`legacy/`](https://github.com/alons126/CLAS12-sample-generator/tree/dev/legacy), [`src/lund-generation/external/targets.h`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/lund-generation/external/targets.h), [`src/slurm-submission/external/submit_GEMC_sample.sh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/slurm-submission/external/submit_GEMC_sample.sh), and every file recursively under [`config/detector/`](https://github.com/alons126/CLAS12-sample-generator/tree/dev/config/detector). The documentation convention does not authorize changes to those files. Maintained test adapters can explain how they read external sources and create isolated reference fixtures. Repository instructions are recorded in [`AGENTS.md`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/AGENTS.md).
+External and archived files are excluded from edits: [`legacy/`](https://github.com/alons126/CLAS12-sample-generator/tree/dev/legacy), [`src/lund-generation/external/targets.h`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/lund-generation/external/targets.h), [`src/slurm-submission/external/submit_GEMC_sample.sh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/slurm-submission/external/submit_GEMC_sample.sh), and every file recursively under [`config/detector/`](https://github.com/alons126/CLAS12-sample-generator/tree/dev/config/detector). The documentation convention does not authorize changes to those files. Repository instructions are recorded in [`AGENTS.md`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/AGENTS.md).
+
+## Citations and references
+
+Use [`docs/references.bib`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/docs/references.bib) to identify the maintained BibTeX key and citation details. Markdown pages use footnote citations that render in GitHub and the generated wiki; they do not show raw LaTeX `\cite{...}` commands and do not send readers to the bibliography file. Put each citation marker directly after the text it supports and before the closing punctuation:
+
+```markdown
+This statement is supported by the target note[^sportes-2026-rgm].
+```
+
+Place the complete footnote definition at the bottom of every page that uses it. Copy its author, title, institution, report number, date and URL from the matching BibTeX entry, and update both together when those details change.
 
 ## Build and JSON configuration
 
@@ -26,7 +36,7 @@ Strict JSON does not support comments. Runtime profiles keep their existing sche
 
 | Configuration | Explanation |
 | --- | --- |
-| [`config/run.json`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/config/run.json) | [Launcher build/test defaults and precedence](Launcher-Settings) |
+| [`config/run.json`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/config/run.json) | [Launcher build defaults and precedence](Launcher-Settings) |
 | [`.vscode/c_cpp_properties.json`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/.vscode/c_cpp_properties.json) | Inline comments explain compile-command-based editor configuration |
 | [`.vscode/settings.json`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/.vscode/settings.json) | Inline comments explain language associations, formatting, folding and highlighting |
 

@@ -12,7 +12,7 @@ build/debug/apps/event-generator-to-lund-converter \
 
 `event-generator` defaults to `genie-gst`; the name identifies GENIE as the producer and GST ROOT as the input format. Other values are rejected until their adapter is implemented. Quote globs so ROOT receives the pattern. GENIE GST inputs must contain a tree named `gst`. Select `--rgm-target` to resolve target geometry, nuclear A/Z, and the GEMC target variation together; explicit overrides remain available. The converter never guesses scientific metadata from input filenames.
 
-Physical runs use `<GEMC-target-variation>__<event-generator>-<version>__<tune>__<Q2-cut>__<beam-MeV>_GEMC-<version>` below the supplied output parent. For example, `C12-small`, GENIE GST 3.2.2, tune `GEM21_11a_00_000`, and GEMC 5.14 produce `rgm_fall2021_C_S__genie-gst-3.2.2__GEM21_11a_00_000__Q2_0_40__5986MeV_GEMC-5.14`. Every component is also stored separately in the manifest.
+Physical runs use `<GEMC-target-variation>__<event-generator>-<version>__<tune>__<Q2-cut>__<beam-MeV>_GEMC-<version>` below the supplied output parent. For example, `C12-four-foil` at 5.98636 GeV, GENIE GST 3.2.2, tune `GEM21_11a_00_000`, and GEMC 5.14 produce `rgm_fall2021_Cx4__genie-gst-3.2.2__GEM21_11a_00_000__Q2_0_40__5986MeV_GEMC-5.14`. Every component is also stored separately in the manifest. Use `C12-small` for 2 GeV, `C12-large` for 4 GeV, and `C12-four-foil` for 6 GeV RG-M production; `Ar40` is valid at all three energies. Run 15733 is the exception and used `C12-small` at 4 GeV[^sportes-2026-rgm][^rgm-analysis-note].
 
 ## Required schema
 
@@ -26,7 +26,7 @@ Physical runs use `<GEMC-target-variation>__<event-generator>-<version>__<tune>_
 
 Missing branches, wrong types, inconsistent array lengths, empty inputs and unsupported-only inputs produce errors. `El` and `Ef` are not required: output energy is calculated from momentum and the selected particle mass.
 
-`pdgf`, `pxf`, `pyf`, and `pzf` are read through `TTreeReaderArray`. For every loaded entry, ROOT derives each array view's current length from the branch leaf-count metadata. Before any indexed access, conversion requires `nf >= 0`, `pdgf.GetSize() == nf`, and the three momentum-array sizes to equal `pdgf.GetSize()`. A mismatch aborts the run without a completion manifest. This establishes the proper length for every well-formed ROOT entry and rejects inconsistent metadata/data instead of imposing a fixed maximum. No software can promise correctness for a physically corrupted file or a defect inside ROOT itself; within ROOT's validated branch contract, the converter checks every available length before use. Integration tests exercise 300 supported particles and an intentionally mismatched array.
+`pdgf`, `pxf`, `pyf`, and `pzf` are read through `TTreeReaderArray`. For every loaded entry, ROOT derives each array view's current length from the branch leaf-count metadata. Before any indexed access, conversion requires `nf >= 0`, `pdgf.GetSize() == nf`, and the three momentum-array sizes to equal `pdgf.GetSize()`. A mismatch aborts the run without a completion manifest. This establishes the proper length for every well-formed ROOT entry and rejects inconsistent metadata/data instead of imposing a fixed maximum. No software can promise correctness for a physically corrupted file or a defect inside ROOT itself; within ROOT's validated branch contract, the converter checks every available length before use.
 
 ## Retained physics conventions
 
@@ -38,7 +38,7 @@ Missing branches, wrong types, inconsistent array lengths, empty inputs and unsu
   a decay or replace it with photons because the required daughter four-momenta are absent.
 - Give every particle in an event the same sampled vertex.
 - Store `resid` in LUND header field 4.
-- Store process code 1=QE, 2=MEC, 3=RES, 4=DIS in header field 10. The converter requires and supports only these four reactions. Events with none of these flags are skipped; supporting another reaction requires updating the required GST branches, process-code mapping, validation, documentation, and tests. When multiple supported flags are true, use the listed priority order.
+- Store process code 1=QE, 2=MEC, 3=RES, 4=DIS in header field 10. The converter requires and supports only these four reactions. Events with none of these flags are skipped; supporting another reaction requires updating the required GST branches, process-code mapping, validation, and documentation. When multiple supported flags are true, use the listed priority order.
 - Preserve the input entry index in header field 9.
 - Apply no acceptance or Q² cuts. The old filename labels and disabled fiducial code were not active selection logic.
 
@@ -59,3 +59,7 @@ Once a file starts, the cutoff is not evaluated again inside it. An exact-multip
 The resolved metadata-named run directory is recreated when it already exists, following the documented replacement lifecycle. Physical conversion writes the split LUND files and `lund-gen-log.json`; it creates no ROOT monitoring file, PDF, or PNG. Monitoring is a uniform-generation responsibility.
 
 To support another input format without creating another workflow, follow [Adding another event-generator-to-LUND adapter](development-adding-event-generator). Historical command mappings and compatibility profiles are isolated in the [migration guide](history-migration) and [launch-chain reference](history-legacy-workflows).
+
+[^sportes-2026-rgm]: Alon Sportes, *Technical Note: Implementation of New RG-M Targets in GEMC*, CLAS12 Note 2026-001, Jefferson Lab, CLAS12, February 2026. [Note PDF](https://misportal.jlab.org/mis/physics/clas12/viewFile.cfm/2026-001.pdf?documentId=185)
+
+[^rgm-analysis-note]: Andrew Denniston, Justin Estee, Julian Kahlbow, and Erin Marshall Seroka, *RG-M Analysis Note: 6 GeV Electron Proton Selection and Particle ID*, unpublished draft, Massachusetts Institute of Technology and The George Washington University, February 2026.

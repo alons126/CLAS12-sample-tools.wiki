@@ -81,16 +81,16 @@ The project does not run a physical event generator, derive acceptance maps, or 
 | Create uniform or physical LUND files | [Create LUND files](create-lund-overview) |
 | Submit completed LUND files to ifarm | [Submit simulation](submit-simulation-overview) |
 | Understand sampling, records, architecture, or provenance | [Concepts and data contracts](concepts-overview) |
-| Modify, test, or extend the software | [Development guide](development-overview) |
+| Modify or extend the software | [Development guide](development-overview) |
 | Understand compatibility and archived behavior | [History and migration](history-overview) |
 
 ## Common reader paths
 
-- **New user:** [install and test](getting-started-installation) → [quickstart](getting-started-quickstart) → [output layout](getting-started-outputs).
+- **New user:** [install and build](getting-started-installation) → [quickstart](getting-started-quickstart) → [output layout](getting-started-outputs).
 - **Uniform-sample user:** [creation overview](create-lund-overview) → [uniform sampling](create-lund-uniform) → [examples](create-lund-examples).
 - **Physical-sample user:** [creation overview](create-lund-overview) → [physical conversion](create-lund-physical) → [examples](create-lund-examples).
 - **ifarm operator:** [submission overview](submit-simulation-overview) → [examples](submit-simulation-examples) → [full operational guide](submit-simulation-guide).
-- **Adapter developer:** [architecture](concepts-architecture) → [adding an event generator](development-adding-event-generator) → [validation](development-validation).
+- **Adapter developer:** [architecture](concepts-architecture) → [adding an event generator](development-adding-event-generator) → [scientific validation boundaries](development-validation).
 
 ## Safety and provenance
 
