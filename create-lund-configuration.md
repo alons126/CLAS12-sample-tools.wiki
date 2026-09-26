@@ -8,7 +8,7 @@ The two C++ LUND applications pass these settings through the shared `RunConfig`
 
 Target resolution has one deliberate order. `rgm-target` first selects the catalog default geometry, A, Z, and GEMC target variation. Explicit `target`, `A`, `Z`, or `gemc-target-variation` values are then applied as independent overrides. Normal profiles therefore specify only `rgm-target`; derived values still appear in the completed manifest. Compatibility profiles retain an override only when they intentionally differ from the catalog, such as the archived uniform A=1/Z=1 header.
 
-`RunConfig` is configuration policy, not workflow execution. It does not generate particles, read GST event records, advance either random stream, create or remove output directories, write LUND/ROOT files, or submit GEMC jobs. Once parsing succeeds, the selected generator or converter consumes its checked values and `LundWriter` copies the complete resolved map into `lundfiles/lund-gen-monitoring/lund-gen-log.json`.
+`RunConfig` is configuration policy, not workflow execution. It does not generate particles, read GST event records, advance either random stream, create or remove output directories, write LUND/ROOT files, or submit GEMC jobs. Once parsing succeeds, the selected generator or converter consumes its checked values and `LundWriter` copies the complete resolved map into `lundfiles/lund-creation-monitoring/lund-creation-log.json`.
 
 The launcher does not select a sample profile implicitly. Pass `--config config/samples/NAME.conf` in each `create-lund` command, or explicitly provide every required sample option. See the [sample-profile inventory](Sample-Profiles) for profile purposes and option groups. [`config/run.json`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/config/run.json) contains build defaults only.
 
@@ -21,7 +21,7 @@ Relative paths are interpreted from the caller's working directory. The output p
 | `output` | Required | Output parent/run directory; an existing resolved run directory is replaced after a warning |
 | `beam-energy` | `5.98636` | Positive beam energy in GeV |
 | `rgm-target` | `Ar40` | Catalog identity that first supplies geometry, A/Z, and GEMC-variation defaults |
-| `target` | `auto` | Optional override of the external [`targets.h`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/lund-generation/external/targets.h) geometry selected by `rgm-target` |
+| `target` | `auto` | Optional override of the external [`targets.h`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/lund-creation/external/targets.h) geometry selected by `rgm-target` |
 | `A`, `Z` | `auto` | Optional LUND-metadata overrides applied after target defaults; require 1≤A≤300, 0≤Z≤A |
 | `gemc-target-variation` | `auto` | Optional GCARD target-variation override applied after the catalog default |
 | `events` | Required | Total number of accepted events to write |
@@ -58,7 +58,7 @@ Every event samples exactly one vertex from the selected target geometry and sha
 
 ## Target geometry
 
-The authoritative source is the replaceable [`src/lund-generation/external/targets.h`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/lund-generation/external/targets.h); see [external inputs](concepts-external-inputs) for provenance and replacement instructions. The table describes the checked-in snapshot and must be reviewed after updates.
+The authoritative source is the replaceable [`src/lund-creation/external/targets.h`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/lund-creation/external/targets.h); see [external inputs](concepts-external-inputs) for provenance and replacement instructions. The table describes the checked-in snapshot and must be reviewed after updates.
 
 All positions below are in cm in the imported GEMC coordinate convention. Target-sampled x and y are independent Gaussians with mean 0 and sigma 0.04 cm.
 

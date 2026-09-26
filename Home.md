@@ -9,7 +9,7 @@ This project has exactly two user-facing workflows. First create completed LUND 
 ```mermaid
 flowchart TD
     BUILD["run.csh --workflow create-lund<br/>workflow.py builds the application<br/>RunConfig validates profile and CLI"]
-    U["--source uniform<br/>uniform-lund-generator<br/>Sample configured acceptance kinematics"]
+    U["--source uniform<br/>uniform-lund-creator<br/>Sample configured acceptance kinematics"]
     P["--source physical<br/>event-generator-to-lund-converter<br/>Read and select existing GENIE GST truth"]
     SHARED["Shared target geometry, Event, Particle, and LundWriter<br/>Assign one vertex per event, serialize, and split"]
     DONE["Completed LUND files and manifest"]
@@ -32,7 +32,7 @@ flowchart TD
     class MONITORING,LOCAL note;
 ```
 
-Code shown in the diagram: [`run.csh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/run.csh), [`workflow.py`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/launcher/workflow.py), [`RunConfig.h`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/lund-generation/core/config/RunConfig.h), and [`LundWriter.h`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/lund-generation/core/lund/LundWriter.h).
+Code shown in the diagram: [`run.csh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/run.csh), [`workflow.py`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/launcher/workflow.py), [`RunConfig.h`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/lund-creation/core/config/RunConfig.h), and [`LundWriter.h`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/lund-creation/core/lund/LundWriter.h).
 
 See [Create LUND files](create-lund-overview) for configuration, source-specific behavior, examples, and output contracts.
 
@@ -96,4 +96,4 @@ The project does not run a physical event generator, derive acceptance maps, or 
 
 LUND creation reports the fully resolved run directory, then recursively replaces that exact directory when it already exists. Submission previews by default; `--execute` replaces simulation output directories while preserving LUND input. The ifarm checkout is intentionally disposable and is refreshed from Git before a real workflow. Read the relevant workflow page before using production paths.
 
-Every successful LUND run publishes `lundfiles/lund-gen-monitoring/lund-gen-log.json`. That manifest is the handoff from creation to submission and records resolved settings, software provenance, scanned/written counts, and the exact LUND file inventory.
+Every successful LUND run publishes `lundfiles/lund-creation-monitoring/lund-creation-log.json`. That manifest is the handoff from creation to submission and records resolved settings, software provenance, scanned/written counts, and the exact LUND file inventory.

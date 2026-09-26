@@ -107,10 +107,10 @@ The converter copies supported GST truth, samples only the vertex, and records t
 After building, bypass the launcher when debugging application options locally:
 
 ```bash
-build/debug/apps/uniform-lund-generator --help
+build/debug/apps/uniform-lund-creator --help
 build/debug/apps/event-generator-to-lund-converter --help
 
-build/debug/apps/uniform-lund-generator \
+build/debug/apps/uniform-lund-creator \
   --config config/samples/uniform-enFD-2070MeV.conf \
   --events 100 \
   --output runs/direct
@@ -118,7 +118,7 @@ build/debug/apps/uniform-lund-generator \
 
 Direct executable paths are interpreted from the caller's current directory. The [`run.csh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/run.csh) workflow instead anchors paths to the repository root and supplies the ifarm synchronization/build stages.
 
-For the full production matrix, see the checked-in [uniform generation command list](https://github.com/alons126/CLAS12-sample-generator/blob/dev/tutorials/uniform-samples/uniform-lund-generation.txt).
+For the full production matrix, see the checked-in [uniform creation command list](https://github.com/alons126/CLAS12-sample-generator/blob/dev/tutorials/uniform-samples/uniform-lund-creation.txt).
 
 [^sportes-2026-rgm]: Alon Sportes, *Technical Note: Implementation of New RG-M Targets in GEMC*, CLAS12 Note 2026-001, Jefferson Lab, CLAS12, February 2026. [Note PDF](https://misportal.jlab.org/mis/physics/clas12/viewFile.cfm/2026-001.pdf?documentId=185)
 

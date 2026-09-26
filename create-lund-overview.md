@@ -7,7 +7,7 @@ The `create-lund` workflow has one common output contract and two event sources.
 ```mermaid
 flowchart TD
     BUILD["run.csh --workflow create-lund<br/>workflow.py builds the application<br/>RunConfig validates profile and CLI"]
-    U["--source uniform<br/>uniform-lund-generator<br/>Sample configured acceptance kinematics"]
+    U["--source uniform<br/>uniform-lund-creator<br/>Sample configured acceptance kinematics"]
     P["--source physical<br/>event-generator-to-lund-converter<br/>Read and select existing GENIE GST truth"]
     SHARED["Shared target geometry, Event, Particle, and LundWriter<br/>Assign one vertex per event, serialize, and split"]
     DONE["Completed LUND files and manifest"]
@@ -30,7 +30,7 @@ flowchart TD
     class MONITORING,LOCAL note;
 ```
 
-Code shown in the diagram: [`run.csh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/run.csh), [`workflow.py`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/launcher/workflow.py), [`RunConfig.h`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/lund-generation/core/config/RunConfig.h), and [`LundWriter.h`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/lund-generation/core/lund/LundWriter.h).
+Code shown in the diagram: [`run.csh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/run.csh), [`workflow.py`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/launcher/workflow.py), [`RunConfig.h`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/lund-creation/core/config/RunConfig.h), and [`LundWriter.h`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/lund-creation/core/lund/LundWriter.h).
 
 ## Choose a source
 

@@ -58,7 +58,7 @@ A failed command stops subsequent stages and returns a nonzero `$status` without
 
 Tcsh maintains local variables created by `set` separately from exported environment variables created by `setenv`. Both may have the same name, and `$NAME` expands the local value even after `setenv NAME ...` replaces the exported value. A stale local value can therefore make a freshly sourced workflow appear to ignore its configuration until a new terminal session is opened.
 
-Every maintained project-owned environment assignment clears both namespaces immediately before setting its authoritative value: `unset NAME`, then `unsetenv NAME`, then `setenv NAME VALUE`. This applies to the shared color and launcher environment. Submission settings are now resolved in Python, which overwrites its child-process environment directly before calling `sbatch`; stale shell locals cannot shadow them. User-owned inputs such as `CLAS12_SAMPLES_DIR`, values established by external site modules, external payloads, and archived sources are not rewritten unless a maintained workflow explicitly owns an override. Per-sample submission values are no longer written back into the login shell.
+Every maintained project-owned environment assignment clears both namespaces immediately before setting its authoritative value: `unset NAME`, then `unsetenv NAME`, then `setenv NAME VALUE`. This applies to the shared color and project environment. Submission settings are now resolved in Python, which overwrites its child-process environment directly before calling `sbatch`; stale shell locals cannot shadow them. User-owned inputs such as `CLAS12_SAMPLES_DIR`, values established by external site modules, external payloads, and archived sources are not rewritten unless a maintained workflow explicitly owns an override. Per-sample submission values are no longer written back into the login shell.
 
 ## Run settings and build controls
 
@@ -78,7 +78,7 @@ There is no automatic `config/run.local.json`. The normal ifarm refresh removes 
 
 [`workflow.py`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/launcher/workflow.py) separates build options from LUND application options and preserves argument boundaries. Submission instead sources [`src/slurm-submission/setup_and_submit.csh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/slurm-submission/setup_and_submit.csh) directly; its Python coordinator accepts `--lund-dir`, `--config` and CLI overrides without invoking the LUND build driver. See the [submission guide](submit-simulation-guide).
 
-Building always invokes CMake dependency checking, so replacing an uncommitted [`src/lund-generation/external/targets.h`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/lund-generation/external/targets.h) is sufficient to trigger rebuilding.
+Building always invokes CMake dependency checking, so replacing an uncommitted [`src/lund-creation/external/targets.h`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/lund-creation/external/targets.h) is sufficient to trigger rebuilding.
 
 After transferring committed changes to the remote, a server refresh/build is:
 

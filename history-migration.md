@@ -8,7 +8,7 @@ The imported sources are retained under [`legacy/`](https://github.com/alons126/
 
 | Previous | Supported replacement |
 | --- | --- |
-| Sourced `Uniform-sample-generator/run.sh` → edited `CodeRun.cpp` | `uniform-lund-generator --config FILE --channel ... --output NEW_DIR` |
+| Sourced `Uniform-sample-generator/run.sh` → edited `CodeRun.cpp` | `uniform-lund-creator --config FILE --channel ... --output NEW_DIR` |
 | `Uniform_sample_generator_e_tester.C` | `electron-tester-{2070,4029,5986}MeV.conf` |
 | [`GENIE_to_LUND_converter.csh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/legacy/GEMC-samples/GENIE_to_LUND_converter.csh) → ROOT macro | `event-generator-to-lund-converter --event-generator genie-gst --input ... --config ... --output ...` |
 | Sourced [`setup_and_submit_jobs.csh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/legacy/GEMC-samples/setup_and_submit_jobs.csh) → selected setup script | `source run.csh --workflow submit` → small sourced bridge → Python setup → one Slurm array per sample |
@@ -35,7 +35,7 @@ All production channels keep the original flat-theta and azimuth prescriptions, 
 
 ## Diagnostics
 
-Uniform generation writes one `lundfiles/lund-gen-monitoring/<prefix>_monitoring_plots.root` file. It merges the former general and compatibility monitors, preserves the archived plot organization and rendering style, sets every vertex-z axis to −8–5 cm to cover the target positions of all RG-M targets[^sportes-2026-rgm][^rgm-analysis-note], and extends regional hadron notation for protons, neutrons, pip, and pim. Every uniform channel fills `MonitoringPlotsPath/` with PDF/PNG renderings of the same objects. Physical conversion creates no monitoring histograms. Uniform generation also prepares the `mchipo/` and `reconhipo/` directories for later simulation and reconstruction.
+Uniform LUND creation writes one `lundfiles/lund-creation-monitoring/<prefix>_monitoring_plots.root` file. It merges the former general and compatibility monitors, preserves the archived plot organization and rendering style, sets every vertex-z axis to −8–5 cm to cover the target positions of all RG-M targets[^sportes-2026-rgm][^rgm-analysis-note], and extends regional hadron notation for protons, neutrons, pip, and pim. Every uniform channel fills `MonitoringPlotsPath/` with PDF/PNG renderings of the same objects. Physical conversion creates no monitoring histograms. Uniform creation also prepares the `mchipo/` and `reconhipo/` directories for later simulation and reconstruction.
 
 ## Retained corrections
 
