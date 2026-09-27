@@ -16,13 +16,15 @@ source run.csh \
   --jobs 4
 ```
 
-## Uniform 1e from a reviewed profile
+## Uniform samples
+
+### Uniform 1e from a reviewed profile
 
 ```tcsh
 source run.csh \
   --workflow create-lund \
   --source uniform \
-  --config config/samples/uniform-1e-4029MeV.conf \
+  --config config/samples/uniform-lund-creation/uniform-1e-4029MeV.conf \
   --events 10000 \
   --events-per-file 2500 \
   --seed 67890 \
@@ -30,7 +32,7 @@ source run.csh \
   --output runs/uniform
 ```
 
-## Explicit electron–proton FD study
+### Explicit electron–proton FD study
 
 ```tcsh
 source run.csh \
@@ -50,7 +52,7 @@ source run.csh \
   --output runs/uniform
 ```
 
-## Fixed-momentum neutron study
+### Fixed-momentum neutron study
 
 Fixed momentum is intentionally neutron-only:
 
@@ -67,13 +69,13 @@ source run.csh \
   --output runs/uniform
 ```
 
-## Electron angular tester
+### Electron angular tester
 
 ```tcsh
 source run.csh \
   --workflow create-lund \
   --source uniform \
-  --config config/samples/electron-tester-5986MeV.conf \
+  --config config/samples/uniform-lund-creation/electron-tester-5986MeV.conf \
   --events 5000 \
   --prefix tester-5986 \
   --output runs/tester
@@ -81,7 +83,9 @@ source run.csh \
 
 The tester remains at beam momentum and scans 5–40° with full azimuth while sampling the configured target geometry.
 
-## GENIE conversion with explicit provenance
+## Physical samples
+
+### GENIE conversion with explicit provenance
 
 ```tcsh
 source run.csh \
@@ -111,14 +115,14 @@ build/debug/apps/uniform-lund-creator --help
 build/debug/apps/event-generator-to-lund-converter --help
 
 build/debug/apps/uniform-lund-creator \
-  --config config/samples/uniform-enFD-2070MeV.conf \
+  --config config/samples/uniform-lund-creation/uniform-enFD-2070MeV.conf \
   --events 100 \
   --output runs/direct
 ```
 
 Direct executable paths are interpreted from the caller's current directory. The [`run.csh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/run.csh) workflow instead anchors paths to the repository root and supplies the ifarm synchronization/build stages.
 
-For the full production matrix, see the checked-in [uniform creation command list](https://github.com/alons126/CLAS12-sample-generator/blob/dev/tutorials/uniform-samples/uniform-lund-creation.txt).
+For the full production matrix, see the checked-in [uniform creation command list](https://github.com/alons126/CLAS12-sample-generator/blob/dev/tutorials/lund-creation/uniform-lund-creation.txt).
 
 [^sportes-2026-rgm]: Alon Sportes, *Technical Note: Implementation of New RG-M Targets in GEMC*, CLAS12 Note 2026-001, Jefferson Lab, CLAS12, February 2026. [Note PDF](https://misportal.jlab.org/mis/physics/clas12/viewFile.cfm/2026-001.pdf?documentId=185)
 

@@ -18,16 +18,16 @@ source Uniform-sample-generator/run.sh
 
 `CodeRun.cpp` selects channels through three booleans and currently makes three active calls: **1e, ep and en at 2.07052 GeV**, each under a GEMC 5.14 `rgm_fall2021_C_S` output label. Each call inherits 5000 files × 10000 events. The generator itself hardcodes `1-foil-small` vertex geometry and A=Z=1 header metadata. Its local kinematic `TRandom3(0)` is automatically seeded; the target helper uses a global seed of 12345. Consequently, the exact historical production event sequence cannot be reconstructed unless the automatically chosen kinematic seed/state was recorded.
 
-The three active `CodeRun.cpp` calls map to these maintained commands. [`legacy-coderun.conf`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/config/samples/legacy-coderun.conf) already supplies 50,000,000 total events, 10,000 events per file, `1-foil-small` geometry, A=Z=1, the target-source masses, established formatting, and the archived angular ranges. `--seed 0` preserves the archived request for ROOT automatic seeding, although it cannot reproduce an earlier automatically seeded sequence.
+The three active `CodeRun.cpp` calls map to these maintained commands. [`legacy-coderun.conf`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/config/samples/uniform-lund-creation/legacy-coderun.conf) already supplies 50,000,000 total events, 10,000 events per file, `1-foil-small` geometry, A=Z=1, the target-source masses, established formatting, and the archived angular ranges. `--seed 0` preserves the archived request for ROOT automatic seeding, although it cannot reproduce an earlier automatically seeded sequence.
 
 ```bash
 source run.csh --workflow create-lund --source uniform \
-  --config config/samples/legacy-coderun.conf \
+  --config config/samples/uniform-lund-creation/legacy-coderun.conf \
   --seed 0 \
   --output OUTPUT_PARENT
 
 source run.csh --workflow create-lund --source uniform \
-  --config config/samples/legacy-coderun.conf \
+  --config config/samples/uniform-lund-creation/legacy-coderun.conf \
   --channel eh --hadron proton --hadron-region FD \
   --electron-momentum beam \
   --hadron-momentum uniform \
@@ -37,7 +37,7 @@ source run.csh --workflow create-lund --source uniform \
   --output OUTPUT_PARENT
 
 source run.csh --workflow create-lund --source uniform \
-  --config config/samples/legacy-coderun.conf \
+  --config config/samples/uniform-lund-creation/legacy-coderun.conf \
   --channel eh --hadron neutron --hadron-region FD \
   --electron-momentum beam \
   --hadron-momentum uniform \
@@ -55,7 +55,7 @@ The separately selectable legacy electron tester maps to:
 
 ```bash
 source run.csh --workflow create-lund --source uniform \
-  --config config/samples/electron-tester-2070MeV.conf \
+  --config config/samples/uniform-lund-creation/electron-tester-2070MeV.conf \
   --beam-energy 2.07052 \
   --A 1 --Z 1 \
   --events 1000000 --events-per-file 10000 \
@@ -100,7 +100,7 @@ The Q² labels were `Q2_0_02`, `Q2_0_25` and `Q2_0_40` at the three energies. Th
 
 ```bash
 build/debug/apps/event-generator-to-lund-converter --event-generator genie-gst \
-  --config config/samples/legacy-genie-wrapper.conf \
+  --config config/samples/physical-lund-creation/legacy-genie-wrapper.conf \
   --input '/shared/truth/C12/GEM21_11a_00_000/2070MeV_Q2_0_02/master-routine_validation_01-eScattering/*.root' \
   --events 10000 --output runs/legacy-genie-smoke
 ```

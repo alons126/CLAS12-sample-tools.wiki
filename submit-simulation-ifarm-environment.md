@@ -10,14 +10,14 @@ In a **csh/tcsh** session on the server, select the workflow, source, sample pro
 
 ```tcsh
 source run.csh --workflow create-lund --source uniform \
-  --config config/samples/uniform-1e-5986MeV.conf --output runs/electron-001
+  --config config/samples/uniform-lund-creation/uniform-1e-5986MeV.conf --output runs/electron-001
 ```
 
 The server checkout is intentionally disposable. Before building, [`run.csh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/run.csh) verifies the repository root, removes untracked files except the documented build exclusions, resets tracked changes, pulls the remote revision, and runs `git submodule sync --recursive` followed by `git submodule update --init --recursive`. The latter checks out [`legacy/Uniform-sample-generator`](https://github.com/alons126/CLAS12-sample-generator/tree/dev/legacy/Uniform-sample-generator) at the exact revision pinned by the main repository. Commit and push every valuable edit from the local VS Code/GitHub clone first. It then reads build defaults from [`config/run.json`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/config/run.json) and dispatches the action written in the command. Existing resolved run directories are recreated as in the legacy generators.
 
 ```tcsh
-source run.csh --workflow create-lund --source uniform --config config/samples/uniform-enFD-5986MeV.conf --output runs/en-001
-source run.csh --workflow create-lund --source physical --config config/samples/genie-gst.conf \
+source run.csh --workflow create-lund --source uniform --config config/samples/uniform-lund-creation/uniform-enFD-5986MeV.conf --output runs/en-001
+source run.csh --workflow create-lund --source physical --config config/samples/physical-lund-creation/genie-gst.conf \
   --input '/data/genie/*.root' --output runs/physical
 source run.csh --workflow create-lund --source uniform --build true --run false
 ```
@@ -35,7 +35,7 @@ unset CLAS12_SAMPLES_DIR
 unsetenv CLAS12_SAMPLES_DIR
 setenv CLAS12_SAMPLES_DIR /shared/path/CLAS12-sample-generator
 source "$CLAS12_SAMPLES_DIR/run.csh" --workflow create-lund --source uniform \
-  --config config/samples/uniform-1e-5986MeV.conf --output runs/electron-003
+  --config config/samples/uniform-lund-creation/uniform-1e-5986MeV.conf --output runs/electron-003
 ```
 
 `CLAS12_SAMPLES_DIR` is an optional user-defined environment variable; the project does not create it. The example clears both tcsh namespaces before assignment for the same reason as project-owned exports. It overrides automatic checkout discovery so the launcher can be sourced from any working directory. When the shell is already in the repository root, it is unnecessary:
@@ -43,7 +43,7 @@ source "$CLAS12_SAMPLES_DIR/run.csh" --workflow create-lund --source uniform \
 ```tcsh
 cd /shared/path/CLAS12-sample-generator
 source run.csh --workflow create-lund --source uniform \
-  --config config/samples/uniform-1e-5986MeV.conf --output runs/electron-001
+  --config config/samples/uniform-lund-creation/uniform-1e-5986MeV.conf --output runs/electron-001
 ```
 
 Because `setenv` stores the value in the current shell, it remains available for later commands and sessions descended from that shell. Remove it when it should no longer override checkout discovery:
@@ -96,7 +96,7 @@ First create the LUND files. Pass the completed LUND directory; use optional con
 source run.csh --workflow submit --lund-dir /shared/sample/lundfiles
 ```
 
-This previews setup and the Slurm command. Add `--execute` to submit the selected arrays and replace simulation output directories, preserving LUND input. Preview still performs the documented server-checkout refresh and environment loading, but preserves sample outputs and farm logs. The setup checks inputs and prints the legacy report before calling `sbatch`. See the [submission guide](submit-simulation-guide) for settings and failure behavior.
+This previews setup and the Slurm command. Add `--execute` to submit the selected arrays and replace simulation output directories, preserving LUND input. Preview still performs the documented server-checkout refresh and environment loading, but preserves sample outputs and farm logs. The setup checks inputs and prints the legacy report before calling `sbatch`; execution then reports the accepted `SLURM_JOB_ID` and records it in the sample's submission log. Preview and execution finish with the same shared success/stop artwork used by LUND creation. See the [submission guide](submit-simulation-guide) for settings and failure behavior.
 
 ## Supporting shell files
 
