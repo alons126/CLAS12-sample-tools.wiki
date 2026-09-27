@@ -41,6 +41,8 @@ Code shown in the diagram: [`run.csh`](https://github.com/alons126/CLAS12-sample
 
 Both sources share validated configuration, target sampling, particle records, LUND serialization, output naming, file splitting, provenance, and completion behavior where their semantics agree. They do not share event-content rules: uniform mode creates particles, while a physical adapter copies supported truth and must not invent missing kinematics.
 
+During event writing, an interactive terminal shows one dynamically refreshed progress bar. Redirected output and batch logs receive occasional complete progress lines instead of carriage-return animation. Uniform progress is the exact written/requested event percentage. Physical conversion reports the percentage of GST input entries scanned alongside written/requested events, because rejected interactions and the submission-tail cutoff mean those two counts can advance differently. The final progress line states why the physical scan stopped.
+
 ## Pages in this section
 
 - [Configuration reference](create-lund-configuration): all shared and source-specific settings.
