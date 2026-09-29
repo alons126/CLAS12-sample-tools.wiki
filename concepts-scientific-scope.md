@@ -16,7 +16,7 @@ The software prepares CLAS12 simulation inputs through uniform particle sampling
 | 3. Software architecture | [Architecture](concepts-architecture), [source reference](development-source-reference) | Modules, data flow, APIs, ownership, build dependencies |
 | 4. Generation methods | [Sampling models](concepts-sampling-models), [uniform guide](create-lund-uniform) | Equations, support, RNG streams, trigger electron |
 | 5. Physical-event conversion | [GENIE guide](create-lund-physical) | GST schema, process/species selection, splitting |
-| 6. Geometry and configuration | [Configuration reference](create-lund-configuration), [external inputs](concepts-external-inputs) | Target positions, beam/metadata choices, validation |
+| 6. Geometry and configuration | [Configuration reference](create-lund-configuration), [external inputs](concepts-external-inputs) | Vertex positions, beam/metadata choices, validation |
 | 7. Data products and provenance | [Data contracts](concepts-lund-data-contract), [diagnostics](create-lund-monitoring) | Field definitions, mass conventions, histograms, manifests |
 | 8. Detector processing | [Simulation and Slurm](submit-simulation-guide) | Runtime environment, filenames, arguments, failure handling |
 | 9. Verification and limitations | [Scientific validation boundaries](development-validation) | Intentional behavior, production evidence, and known limits |
