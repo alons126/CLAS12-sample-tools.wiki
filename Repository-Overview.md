@@ -54,7 +54,7 @@ Start at the [documentation home](Home). It presents the currently implemented w
 | [Concepts and contracts](concepts-overview) | Architecture, sampling, LUND records, provenance, and scientific scope |
 | [Development](development-overview) | Source reference, documentation, wiki publishing, and [adding an event-generator adapter](development-adding-event-generator) |
 
-Worked commands are grouped by workflow in the [LUND-creation examples](create-lund-examples) and [submission examples](submit-simulation-examples). The longer [checked-in command lists](Workflow-Examples) remain available for the established production matrix.
+Worked commands are grouped by workflow in the [LUND-creation examples](create-lund-examples) and [submission examples](submit-simulation-examples). The longer [checked-in command lists](Workflow-Examples) cover the documented production matrix.
 
 Workflow implementations are peers under [`src/workflows/`](https://github.com/alons126/CLAS12-sample-generator/tree/dev/src/workflows); shared C++ workflow support is under [`src/workflows/support/`](https://github.com/alons126/CLAS12-sample-generator/tree/dev/src/workflows/support), and the shared dispatcher is under [`src/launcher/`](https://github.com/alons126/CLAS12-sample-generator/tree/dev/src/launcher). The [architecture walkthrough](concepts-architecture) maps these directories to build targets and runtime call chains.
 
