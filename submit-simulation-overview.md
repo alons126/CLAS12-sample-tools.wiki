@@ -35,9 +35,9 @@ Code shown in the diagram: [`run.csh`](https://github.com/alons126/CLAS12-sample
 
 ## Normal path
 
-1. Start with the [submission examples](submit-simulation-examples) and preview without `--execute`.
-2. Read the [full operational guide](submit-simulation-guide) before production submission.
-3. Use the [ifarm environment guide](submit-simulation-ifarm-environment) for the disposable checkout and module behavior.
+1. Follow the [ifarm environment guide](submit-simulation-ifarm-environment): keep the required `~/environment.csh`, source it from `~/.cshrc`, and log in with COATJAVA 10.0.7 available.
+2. Start with the [submission examples](submit-simulation-examples) and preview without `--execute`.
+3. Read the [full operational guide](submit-simulation-guide) before production submission.
 4. Consult the [worker reference](submit-simulation-worker-reference) only when maintaining detector-command integration.
 
 The manifest normally supplies truth metadata, prefix, file inventory, event counts, and detector defaults. Resolution precedence is CLI → optional submission config → manifest → safe fallback defaults. Explicit truth metadata that conflicts with a completed manifest is rejected.
