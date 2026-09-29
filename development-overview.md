@@ -2,7 +2,7 @@
 
 # Development guide
 
-Use this section when changing maintained code or documentation.
+Use this section when changing project code or documentation.
 
 - [Source and API reference](development-source-reference)
 - [Adding another event-generator adapter](development-adding-event-generator)
@@ -10,4 +10,4 @@ Use this section when changing maintained code or documentation.
 - [Source documentation conventions](development-documentation-style)
 - [Wiki publishing](development-wiki-publishing)
 
-Maintained behavior, comments, and user/developer documentation form one contract. A change is incomplete when any affected layer still describes the previous behavior.
+Software behavior, comments, and user/developer documentation form one contract. A change is incomplete when any affected layer still describes the previous behavior.

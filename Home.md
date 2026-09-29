@@ -82,7 +82,6 @@ The project does not run a physical event generator, derive acceptance maps, or 
 | Submit completed LUND files to ifarm | [Submit simulation](submit-simulation-overview) |
 | Understand sampling, records, architecture, or provenance | [Concepts and data contracts](concepts-overview) |
 | Modify or extend the software | [Development guide](development-overview) |
-| Understand compatibility and archived behavior | [History and migration](history-overview) |
 
 ## Common reader paths
 

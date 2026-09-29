@@ -24,9 +24,9 @@
 
 - [Submit GEMC and reconstruction jobs](submit-simulation-overview)
 - [Create LUND files, then submit ifarm simulation](submit-simulation-guide)
+- [GEMC and reconstruction worker](submit-simulation-worker-reference)
 - [Local editing and SSH execution](submit-simulation-ifarm-environment)
 - [Submission examples](submit-simulation-examples)
-- [Unified legacy GEMC payload](submit-simulation-worker-reference)
 
 ## CONCEPTS
 
@@ -46,12 +46,6 @@
 - [Scientific validation boundaries](development-validation)
 - [Source and API reference](development-source-reference)
 - [Launcher build and execution defaults](Launcher-Settings)
-
-## HISTORY
-
-- [History, migration, and parity](history-overview)
-- [Legacy launch chains and current equivalents](history-legacy-workflows)
-- [Migration and compatibility options](history-migration)
 
 ## EXAMPLES
 
