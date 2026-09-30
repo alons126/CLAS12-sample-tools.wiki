@@ -1,92 +1,50 @@
 > This page is generated from [docs/getting-started/installation.md](https://github.com/alons126/CLAS12-sample-generator/blob/dev/docs/getting-started/installation.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
 
-# Building and installation
+# Dependencies and execution environments
 
-## Dependencies
+## Required software
 
-- CMake 3.20 or later and a C++ compiler compatible with ROOT.
-- ROOT with Core, Physics, RIO, Hist, Graf and Gpad; GENIE conversion additionally uses Tree and TreePlayer.
-- Python 3.9+ for the simulation and submission scripts.
-- At simulation runtime only: GEMC and the COATJAVA 10.0.7 `recon-util` in the configured environment.
-- At submission runtime only: Slurm `sbatch` and access to the shared input/output paths.
+LUND creation requires:
 
-HIPO/CLAS12ROOT/MPI/GENIE development libraries are not linked by these generators. GST conversion uses ROOT tree I/O.
+- CMake 3.20 or later;
+- a C++ compiler compatible with the selected ROOT installation;
+- ROOT with Core, Physics, and RIO;
+- ROOT Hist, Graf, and Gpad for the uniform LUND creator;
+- ROOT Tree and TreePlayer for the physical LUND converter; and
+- Python 3.9 or later for the launcher and submission tools.
 
-## Build commands
+The executables do not link to GENIE. The physical LUND converter reads existing GENIE GST files through ROOT.
+
+Simulation submission additionally requires an ifarm account, Slurm, GEMC, COATJAVA, and storage visible to the Slurm workers. The [ifarm environment guide](submit-simulation-ifarm-environment) defines the expected login setup and versions.
+
+Clone the collaboration's fork by replacing the placeholder with its HTTPS or SSH address:
+
+```bash
+git clone REPOSITORY_URL
+cd CLAS12-sample-generator
+```
+
+## Choose the right entry point
+
+Use [`run.csh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/run.csh) for normal ifarm operation. It is a csh/tcsh entry point that refreshes a disposable checkout, configures and builds LUND applications when requested, and starts the selected workflow. The checked-in build defaults are Release, `build/release`, and four build workers.
+
+Use CMake and the compiled executables directly for local development. This avoids the disposable-checkout refresh and makes build failures easier to inspect:
 
 ```bash
 cmake \
     -S . \
     -B build/debug \
-    -G "Unix Makefiles" \
     -DCMAKE_BUILD_TYPE=Debug
 cmake \
     --build build/debug \
     --parallel 4
 ```
 
-Executables are `build/debug/apps/uniform-lund-creator` and `build/debug/apps/event-generator-to-lund-converter`. Both support `--help` and return nonzero on failure.
+The build produces:
 
-For production:
+- `build/debug/apps/uniform-lund-creator`
+- `build/debug/apps/event-generator-to-lund-converter`
 
-```bash
-cmake \
-    -S . \
-    -B build/release \
-    -G "Unix Makefiles" \
-    -DCMAKE_BUILD_TYPE=Release
-cmake \
-    --build build/release \
-    --parallel 4
-```
+Both programs support `--help`. Developers who need a partial build, another ROOT installation, or another build type should use the [developer build reference](development-building). Launcher build defaults and overrides are documented in [`config/run.json.md`](Launcher-Settings).
 
-Select ROOT explicitly if discovery fails:
-
-```bash
-cmake \
-    -S . \
-    -B build/debug \
-    -G "Unix Makefiles" \
-    -DCMAKE_BUILD_TYPE=Debug \
-    -DCMAKE_PREFIX_PATH="$(root-config --prefix)"
-```
-
-`-S .` selects the checkout as the source tree, `-B` selects an out-of-source build directory, `-G "Unix Makefiles"` keeps the supported build-tool choice explicit, and `CMAKE_BUILD_TYPE` selects Debug or Release compiler settings. The configure and build commands address the same selected directory directly.
-
-The project adopts `ROOT_CXX_STANDARD`, so the compiled application uses the same language standard as the chosen ROOT. It does not force C++17 against a C++20 ROOT installation. When changing ROOT or compiler installations, configure a fresh build directory. Add machine-specific CMake cache settings as additional `-DNAME=VALUE` arguments or use a separate build directory.
-
-## Individual workflows
-
-```bash
-cmake \
-    -S . \
-    -B build/uniform-only \
-    -DBUILD_GENIE=OFF
-cmake \
-    --build build/uniform-only \
-    --parallel 4
-
-cmake \
-    -S . \
-    -B build/genie-only \
-    -DBUILD_UNIFORM=OFF
-cmake \
-    --build build/genie-only \
-    --parallel 4
-```
-
-Build settings never initiate sample generation or submission.
-
-## Installation
-
-```bash
-cmake \
-    --install build/release \
-    --prefix /path/to/install
-```
-
-The LUND executables and external [`submit_GEMC_sample.sh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/workflows/slurm-submission/external/submit_GEMC_sample.sh) payload are installed under `bin/`; example settings and detector resources are under `share/clas12-samples/config/`. ROOT must remain available for LUND creation. Submission uses the checkout’s sourced setup script; its payload and inputs must be visible on worker nodes.
-
-The supported checkout entry point is `source run.csh` in csh/tcsh. On Jefferson Lab's ifarm, `~/.cshrc` must source the required `~/environment.csh` so the CLAS12 environment and COATJAVA 10.0.7 are available; see [SSH execution and ifarm environment setup](submit-simulation-ifarm-environment). Geometry source, LUND format, gcard provenance and the required energy-dependent field settings are documented in [external inputs](concepts-external-inputs).
-
-The [unified external GEMC payload](submit-simulation-worker-reference) documents [`src/workflows/slurm-submission/external/submit_GEMC_sample.sh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/workflows/slurm-submission/external/submit_GEMC_sample.sh), its retained monitoring fields, generator-independent inputs, installation and the boundary with Python setup and its sourced shell bridge.
+Building does not create a sample or submit a job. Those actions require an explicit workflow command.

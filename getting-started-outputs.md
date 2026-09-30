@@ -1,30 +1,39 @@
 > This page is generated from [docs/getting-started/outputs.md](https://github.com/alons126/CLAS12-sample-generator/blob/dev/docs/getting-started/outputs.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
 
-# Outputs and completion
+# Run directories and outputs
 
-Both LUND sources use the same completed-run boundary:
+Both LUND sources create the same run boundary:
 
 ```text
 RUN/
 ├── lundfiles/
-│   ├── PREFIX_1.txt
-│   ├── PREFIX_2.txt
+│   ├── <PREFIX>_1.txt
+│   ├── <PREFIX>_2.txt
 │   └── lund-creation-monitoring/
 │       ├── lund-creation-log.json
-│       ├── PREFIX__monitoring_plots.root  # uniform only
-│       └── MonitoringPlotsPath/           # uniform only
-│           ├── PREFIX__plots.pdf
-│           └── INDEX_HISTOGRAM.png
-├── mchipo/                                # prepared by either LUND source or submission
-└── reconhipo/                             # prepared by either LUND source or submission
-    ├── slurm-submission-log.json          # resolved submission, Git, and input provenance
-    └── recon_PREFIX_INDEX_torusSCALE.hipo # reconstructed task output after Slurm runs
+│       ├── <PREFIX>__monitoring_plots.root   # uniform only
+│       └── MonitoringPlotsPath/             # uniform only
+│           ├── <PREFIX>__plots.pdf
+│           └── <INDEX>_<HISTOGRAM>.png
+├── mchipo/
+│   └── mc_<PREFIX>_<INDEX>_torus<SCALE>.hipo
+└── reconhipo/
+    ├── recon_<PREFIX>_<INDEX>_torus<SCALE>.hipo
+    └── slurm-submission-log.json
 ```
 
-`lund-creation-log.json` is published last and marks a consumable run. It includes resolved LUND settings and full configure-time Git information. A failed creation may leave partial files for inspection but no completion manifest. Submission reads the manifest's exact file list and event counts rather than guessing from directory names.
+The contents appear in stages:
 
-Both LUND sources create empty `mchipo/` and `reconhipo/` directories as part of the completed-run layout. Submission inspects both paths before changing either one. Preview preserves existing contents, explains that execution would clear them, and creates and verifies either directory when missing; it does not create a submission log. With `--execute`, submission warns before deleting each existing directory and its contents, recreates both directories empty, and calls `sbatch`. After Slurm accepts the array and returns a numeric job ID, submission atomically writes `slurm-submission-log.json`. The log records that job ID, all resolved submission parameters, the exact command, runtime Git information, and hashes of the GCARD, reconstruction YAML, and worker payload. If log publication then fails, the accepted array remains submitted.
+| Stage | What exists |
+| --- | --- |
+| Successful LUND creation | LUND text files, the completion manifest, empty `mchipo/` and `reconhipo/`; uniform runs also contain monitoring products |
+| Accepted `sbatch` submission | `slurm-submission-log.json` records the accepted job ID and resolved submission; HIPO output may not exist yet |
+| Completed Slurm tasks | GEMC output appears under `mchipo/`, and COATJAVA reconstruction output appears under `reconhipo/` |
 
-Uniform creation also produces ROOT monitoring and rendered PDF/PNG plots. Physical conversion produces summaries and provenance but no monitoring histograms. GEMC and reconstruction outputs appear only after the separate submission workflow executes.
+The final manifest name is a completion marker. A failed or interrupted creation may leave partial files and a temporary `.json.tmp` file, but submission rejects that state. The [LUND data contract](concepts-lund-data-contract) defines the text records and manifest fields.
 
-For field-level LUND and manifest definitions, see the [LUND data contract](concepts-lund-data-contract). For replacement and recovery behavior, see the [creation configuration](create-lund-configuration) and [submission guide](submit-simulation-guide).
+The creation workflow replaces an existing resolved `RUN/` directory after warning. Submission has a different boundary: preview preserves existing simulation output, while `--execute` replaces only `mchipo/` and `reconhipo/` and preserves `lundfiles/`. The [submission guide](submit-simulation-guide) defines those actions and the recovery implications.
+
+Each Slurm task also writes scheduler `.out` and `.err` files to the farm-output path configured by the worker. The worker echoes its received settings for diagnosis; those lines report values but do not validate that the values are scientifically correct. After jobs finish, inspect every task state and log, compare the output inventory with the submitted array, and open at least one reconstructed file with `hipo-utils -dump`.
+
+The simulation and reconstruction products use the [HIPO format](https://github.com/gavalian/hipo). Downstream physics analysis is outside this repository; [CLAS12ROOT](https://github.com/JeffersonLab/clas12root/tree/master) provides ROOT interfaces for reading and analyzing CLAS12 HIPO data.

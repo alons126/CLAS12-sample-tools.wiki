@@ -6,46 +6,47 @@
 ## START HERE
 
 - [Getting started](getting-started-overview)
-- [Building and installation](getting-started-installation)
-- [Outputs and completion](getting-started-outputs)
+- [Dependencies and execution environments](getting-started-installation)
 - [Quickstart](getting-started-quickstart)
+- [Run directories and outputs](getting-started-outputs)
 
 ## CREATE LUND FILES
 
 - [Create LUND files](create-lund-overview)
-- [Configuration reference](create-lund-configuration)
+- [LUND-creation configuration reference](create-lund-configuration)
 - [LUND-creation examples](create-lund-examples)
 - [Physical LUND conversion](create-lund-physical)
 - [Uniform LUND creation](create-lund-uniform)
-- [Uniform monitoring and figure products](create-lund-monitoring)
-- [Sample configuration profiles](Sample-Profiles)
+- [Uniform monitoring](create-lund-monitoring)
+- [Sample profiles](Sample-Profiles)
 
 ## SUBMIT SIMULATION
 
 - [Submit GEMC and reconstruction jobs](submit-simulation-overview)
-- [Create LUND files, then submit ifarm simulation](submit-simulation-guide)
 - [GEMC and reconstruction worker](submit-simulation-worker-reference)
-- [Local editing and SSH execution](submit-simulation-ifarm-environment)
+- [Ifarm environment and checkout model](submit-simulation-ifarm-environment)
+- [Simulation submission guide](submit-simulation-guide)
 - [Submission examples](submit-simulation-examples)
 
 ## CONCEPTS
 
-- [Concepts and data contracts](concepts-overview)
-- [Architecture and code walkthrough](concepts-architecture)
-- [Event records, LUND output and provenance](concepts-lund-data-contract)
+- [Concepts and contracts](concepts-overview)
+- [Architecture](concepts-architecture)
 - [External geometry and detector inputs](concepts-external-inputs)
-- [Sampling models and random-number conventions](concepts-sampling-models)
+- [LUND data contract and provenance](concepts-lund-data-contract)
+- [Sampling models and random numbers](concepts-sampling-models)
 
 ## DEVELOPMENT
 
 - [Development guide](development-overview)
-- [Adding another event-generator-to-LUND adapter](development-adding-event-generator)
+- [Adding a physical-input adapter](development-adding-event-generator)
 - [Contributing](development-contributing)
-- [Generated GitHub Wiki](development-wiki-publishing)
-- [Reading explanations inside the source](development-documentation-style)
+- [Developer build reference](development-building)
+- [Publishing the GitHub Wiki](development-wiki-publishing)
 - [Scientific validation boundaries](development-validation)
-- [Source and API reference](development-source-reference)
-- [Launcher build and execution defaults](Launcher-Settings)
+- [Source and API map](development-source-reference)
+- [Source documentation conventions](development-documentation-style)
+- [Launcher settings](Launcher-Settings)
 
 ## EXAMPLES
 

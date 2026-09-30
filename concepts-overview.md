@@ -1,12 +1,12 @@
 > This page is generated from [docs/concepts/index.md](https://github.com/alons126/CLAS12-sample-generator/blob/dev/docs/concepts/index.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
 
-# Concepts and data contracts
+# Concepts and contracts
 
-This section explains why the workflows behave as documented. It is reference material, not a prerequisite for the quickstart.
+These pages explain the design that the user guides rely on:
 
-- [Architecture](concepts-architecture): components, targets, and call chains.
-- [Sampling models](concepts-sampling-models): uniform distributions, correlations, and random streams.
-- [LUND data contract](concepts-lund-data-contract): header/particle fields, precision, splitting, and manifests.
-- [External inputs](concepts-external-inputs): external target geometry and detector resources.
+- [Architecture](concepts-architecture): workflow boundaries, control flow, and extension rules.
+- [Sampling models](concepts-sampling-models): exact uniform distributions, correlations, and random streams.
+- [LUND data contract](concepts-lund-data-contract): in-memory records, serialized fields, splitting, and manifests.
+- [External inputs](concepts-external-inputs): protected geometry, detector resources, and worker payload.
 
-The central boundary is LUND: creation produces truth-level particle records; submission sends those records through GEMC/Geant4 detector transport and CLAS12 reconstruction. Acceptance extraction and physics analysis remain downstream.
+LUND is the central interface. Creation owns truth preparation; submission owns the handoff to GEMC and COATJAVA. Downstream analysis is outside both workflows.

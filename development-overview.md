@@ -2,14 +2,14 @@
 
 # Development guide
 
-Use this section when changing project code or documentation.
+Read these pages in this order when changing the project:
 
-- [Contributing](development-contributing)
-- [Source and API reference](development-source-reference)
-- [Adding another event-generator adapter](development-adding-event-generator)
-- [Building and installation](getting-started-installation)
-- [Scientific validation boundaries](development-validation)
-- [Source documentation conventions](development-documentation-style)
-- [Wiki publishing](development-wiki-publishing)
+1. [Architecture](concepts-architecture)
+2. [Contributing](development-contributing)
+3. [Developer build reference](development-building)
+4. [Source and API map](development-source-reference)
+5. [Scientific validation boundaries](development-validation)
 
-Software behavior, comments, and user/developer documentation form one contract. A change is incomplete when any affected layer still describes the previous behavior.
+Use [adding a physical-input adapter](development-adding-event-generator) for that specific extension. [Source documentation](development-documentation-style) explains how implementation contracts are written, and [Wiki publishing](development-wiki-publishing) explains how repository Markdown becomes the reader manual.
+
+Code, CLI help, profiles, tutorials, and the Wiki describe one system. A change is incomplete while any affected layer still describes the previous behavior.
