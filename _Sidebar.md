@@ -32,7 +32,6 @@
 
 - [Concepts and data contracts](concepts-overview)
 - [Architecture and code walkthrough](concepts-architecture)
-- [CLAS12 sample generation: technical-note outline](concepts-scientific-scope)
 - [Event records, LUND output and provenance](concepts-lund-data-contract)
 - [External geometry and detector inputs](concepts-external-inputs)
 - [Sampling models and random-number conventions](concepts-sampling-models)
