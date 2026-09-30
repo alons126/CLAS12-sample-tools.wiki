@@ -81,7 +81,7 @@ The project does not run a physical event generator, derive acceptance maps, or 
 | Create uniform or physical LUND files | [Create LUND files](create-lund-overview) |
 | Submit completed LUND files to ifarm | [Submit simulation](submit-simulation-overview) |
 | Understand sampling, records, architecture, or provenance | [Concepts and data contracts](concepts-overview) |
-| Modify or extend the software | [Development guide](development-overview) |
+| Modify or extend the software | [Contributing](development-contributing) and the [Development guide](development-overview) |
 
 ## Common reader paths
 
@@ -90,6 +90,7 @@ The project does not run a physical event generator, derive acceptance maps, or 
 - **Physical-sample user:** [creation overview](create-lund-overview) → [physical conversion](create-lund-physical) → [examples](create-lund-examples).
 - **ifarm operator:** [submission overview](submit-simulation-overview) → [examples](submit-simulation-examples) → [full operational guide](submit-simulation-guide).
 - **Adapter developer:** [architecture](concepts-architecture) → [adding an event generator](development-adding-event-generator) → [scientific validation boundaries](development-validation).
+- **Contributor:** [contribution guide](development-contributing) → [source reference](development-source-reference) → [validation boundaries](development-validation).
 
 ## Safety and provenance
 

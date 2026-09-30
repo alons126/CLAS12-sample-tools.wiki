@@ -4,9 +4,11 @@
 
 Use this section when changing project code or documentation.
 
+- [Contributing](development-contributing)
 - [Source and API reference](development-source-reference)
 - [Adding another event-generator adapter](development-adding-event-generator)
 - [Building and installation](getting-started-installation)
+- [Scientific validation boundaries](development-validation)
 - [Source documentation conventions](development-documentation-style)
 - [Wiki publishing](development-wiki-publishing)
 

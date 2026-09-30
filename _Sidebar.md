@@ -15,9 +15,9 @@
 - [Create LUND files](create-lund-overview)
 - [Configuration reference](create-lund-configuration)
 - [LUND-creation examples](create-lund-examples)
-- [Physical event-generator input to LUND](create-lund-physical)
+- [Physical LUND conversion](create-lund-physical)
+- [Uniform LUND creation](create-lund-uniform)
 - [Uniform monitoring and figure products](create-lund-monitoring)
-- [Uniform samples](create-lund-uniform)
 - [Sample configuration profiles](Sample-Profiles)
 
 ## SUBMIT SIMULATION
@@ -41,6 +41,7 @@
 
 - [Development guide](development-overview)
 - [Adding another event-generator-to-LUND adapter](development-adding-event-generator)
+- [Contributing](development-contributing)
 - [Public GitHub Wiki](development-wiki-publishing)
 - [Reading explanations inside the source](development-documentation-style)
 - [Scientific validation boundaries](development-validation)

@@ -8,12 +8,12 @@ These examples show supported option combinations beyond the minimal quickstart.
 
 ```tcsh
 source run.csh \
-  --workflow create-lund \
-  --source uniform \
-  --build true \
-  --run false \
-  --build-type Debug \
-  --jobs 4
+    --workflow create-lund \
+    --source uniform \
+    --build true \
+    --run false \
+    --build-type Debug \
+    --jobs 4
 ```
 
 ## Uniform samples
@@ -22,34 +22,34 @@ source run.csh \
 
 ```tcsh
 source run.csh \
-  --workflow create-lund \
-  --source uniform \
-  --config config/samples/uniform-lund-creation/uniform-1e-4029MeV.conf \
-  --events 10000 \
-  --events-per-file 2500 \
-  --seed 67890 \
-  --vertex-seed 12345 \
-  --output runs/uniform
+    --workflow create-lund \
+    --source uniform \
+    --config config/samples/uniform-lund-creation/uniform-1e-4029MeV.conf \
+    --events 10000 \
+    --events-per-file 2500 \
+    --seed 67890 \
+    --vertex-seed 12345 \
+    --output runs/uniform
 ```
 
 ### Explicit electron–proton FD study
 
 ```tcsh
 source run.csh \
-  --workflow create-lund \
-  --source uniform \
-  --channel eh \
-  --hadron proton \
-  --hadron-region FD \
-  --beam-energy 5.98636 \
-  --target Ar40 \
-  --hadron-momentum mixed \
-  --hadron-p-min 0.3 \
-  --hadron-theta-min 5 \
-  --hadron-theta-max 45 \
-  --trigger-theta 25 \
-  --events 1000 \
-  --output runs/uniform
+    --workflow create-lund \
+    --source uniform \
+    --channel eh \
+    --hadron proton \
+    --hadron-region FD \
+    --beam-energy 5.98636 \
+    --target Ar40 \
+    --hadron-momentum mixed \
+    --hadron-p-min 0.3 \
+    --hadron-theta-min 5 \
+    --hadron-theta-max 45 \
+    --trigger-theta 25 \
+    --events 1000 \
+    --output runs/uniform
 ```
 
 ### Fixed-momentum neutron study
@@ -58,27 +58,27 @@ Fixed momentum is intentionally neutron-only:
 
 ```tcsh
 source run.csh \
-  --workflow create-lund \
-  --source uniform \
-  --channel eh \
-  --hadron neutron \
-  --hadron-region CD \
-  --hadron-momentum fixed \
-  --hadron-p 1 \
-  --events 1000 \
-  --output runs/uniform
+    --workflow create-lund \
+    --source uniform \
+    --channel eh \
+    --hadron neutron \
+    --hadron-region CD \
+    --hadron-momentum fixed \
+    --hadron-p 1 \
+    --events 1000 \
+    --output runs/uniform
 ```
 
 ### Electron angular tester
 
 ```tcsh
 source run.csh \
-  --workflow create-lund \
-  --source uniform \
-  --config config/samples/uniform-lund-creation/electron-tester-5986MeV.conf \
-  --events 5000 \
-  --prefix tester-5986 \
-  --output runs/tester
+    --workflow create-lund \
+    --source uniform \
+    --config config/samples/uniform-lund-creation/electron-tester-5986MeV.conf \
+    --events 5000 \
+    --prefix tester-5986 \
+    --output runs/tester
 ```
 
 The tester remains at beam momentum and scans 5–40° with full azimuth while sampling the configured target geometry.
@@ -89,21 +89,21 @@ The tester remains at beam momentum and scans 5–40° with full azimuth while s
 
 ```tcsh
 source run.csh \
-  --workflow create-lund \
-  --source physical \
-  --event-generator genie-gst \
-  --event-generator-version 3.6.2 \
-  --tune GEM21_11a_00_000 \
-  --q2-cut Q2-0.40 \
-  --target C12 \
-  --beam-energy 5.98636 \
-  --input '/shared/truth/C12/GEM21_11a_00_000/*.root' \
-  --events 50000 \
-  --events-per-file 10000 \
-  --output runs/physical
+    --workflow create-lund \
+    --source physical \
+    --event-generator genie-gst \
+    --event-generator-version 3.6.2 \
+    --tune GEM21_11a_00_000 \
+    --q2-cut Q2-0.40 \
+    --target C12 \
+    --beam-energy 5.98636 \
+    --input '/shared/truth/C12/GEM21_11a_00_000/*.root' \
+    --events 50000 \
+    --events-per-file 10000 \
+    --output runs/physical
 ```
 
-The converter copies supported GST truth, selects only the vertex position, and records the unsanitized provenance in the manifest. `q2-cut` labels the upstream selection; the converter does not apply a Q² cut. This 6 GeV carbon example uses the four-foil target; the small and large one-foil targets belong to 2 and 4 GeV running, with run 15733 as the small-foil 4 GeV exception<a name="citation-1"></a>[<sup>1</sup>](#reference-1)<a name="citation-2"></a>[<sup>2</sup>](#reference-2).
+The physical LUND converter copies supported GST truth, selects only the vertex position, and records the unsanitized provenance in the manifest. `q2-cut` labels the upstream selection; the physical LUND converter does not apply a Q² cut. This 6 GeV carbon example uses the four-foil target; the small and large one-foil targets belong to 2 and 4 GeV running, with run 15733 as the small-foil 4 GeV exception<a name="citation-1"></a>[<sup>1</sup>](#reference-1)<a name="citation-2"></a>[<sup>2</sup>](#reference-2).
 
 ## Direct executable help and execution
 
@@ -114,14 +114,14 @@ build/debug/apps/uniform-lund-creator --help
 build/debug/apps/event-generator-to-lund-converter --help
 
 build/debug/apps/uniform-lund-creator \
-  --config config/samples/uniform-lund-creation/uniform-enFD-2070MeV.conf \
-  --events 100 \
-  --output runs/direct
+    --config config/samples/uniform-lund-creation/uniform-enFD-2070MeV.conf \
+    --events 100 \
+    --output runs/direct
 ```
 
 Direct executable paths are interpreted from the caller's current directory. The [`run.csh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/run.csh) workflow instead anchors paths to the repository root and supplies the ifarm synchronization/build stages.
 
-For the full production matrix, see the checked-in [uniform creation command list](https://github.com/alons126/CLAS12-sample-generator/blob/dev/tutorials/lund-creation/uniform-lund-creation.txt).
+For the full production matrix, see the checked-in [uniform creation command list](https://github.com/alons126/CLAS12-sample-generator/blob/dev/tutorials/lund-creation/uniform-lund-creation.txt). The separate [uniform all-options tutorial](https://github.com/alons126/CLAS12-sample-generator/blob/dev/tutorials/lund-creation/uniform-all-options.txt) and [physical all-options tutorial](https://github.com/alons126/CLAS12-sample-generator/blob/dev/tutorials/lund-creation/physical-all-options.txt) reproduce the documented examples and demonstrate every public creation option with additional arbitrary studies.
 
 ## References
 
