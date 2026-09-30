@@ -1,4 +1,4 @@
-> This page is generated from [docs/submit-simulation/examples.md](https://github.com/alons126/CLAS12-sample-generator/blob/dev/docs/submit-simulation/examples.md). Edit the repository source; automated publishing replaces direct wiki edits.
+> This page is generated from [docs/submit-simulation/examples.md](https://github.com/alons126/CLAS12-sample-generator/blob/dev/docs/submit-simulation/examples.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
 
 # Submission examples
 

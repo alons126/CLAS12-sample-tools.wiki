@@ -1,4 +1,4 @@
-> This page is generated from [config/samples/README.md](https://github.com/alons126/CLAS12-sample-generator/blob/dev/config/samples/README.md). Edit the repository source; automated publishing replaces direct wiki edits.
+> This page is generated from [config/samples/README.md](https://github.com/alons126/CLAS12-sample-generator/blob/dev/config/samples/README.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
 
 # Sample configuration profiles
 

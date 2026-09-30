@@ -1,15 +1,19 @@
-> This page is generated from [README.md](https://github.com/alons126/CLAS12-sample-generator/blob/dev/README.md). Edit the repository source; automated publishing replaces direct wiki edits.
+> This page is generated from [README.md](https://github.com/alons126/CLAS12-sample-generator/blob/dev/README.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
 
 # CLAS12 sample generator
 
-This project prepares simulation samples for the [e4ν collaboration](https://e4nu.org)’s electron-scattering studies with the [CLAS12 spectrometer](https://doi.org/10.1016/j.nima.2020.163419)<a name="citation-1"></a>[<sup>1</sup>](#reference-1) at Jefferson Lab. It provides two separate user-facing workflows:
+This project prepares simulation samples for the [e4ν collaboration](https://e4nu.org)’s electron-scattering studies with the CLAS12 spectrometer<a name="citation-1"></a>[<sup>1</sup>](#reference-1) at Jefferson Lab. It provides two separate user-facing workflows:
 
 | Workflow | Purpose | Result |
 | --- | --- | --- |
 | `create-lund` | Create [LUND files](https://gemc.jlab.org/gemc/html/documentation/generator/lund.html), the truth-level input to GEMC<a name="citation-2"></a>[<sup>2</sup>](#reference-2), from uniform acceptance kinematics or existing physical event-generator output | LUND files, a completion manifest, and uniform-only monitoring |
 | `submit` | Validate LUND output and other input requirements, then submit Slurm job arrays that run GEMC detector simulation followed by CLAS12 reconstruction with COATJAVA<a name="citation-3"></a>[<sup>3</sup>](#reference-3) on Jefferson Lab's ifarm | An ifarm Slurm array and a submission log |
 
-Uniform samples provide deliberately unphysical detector-acceptance coverage, while physical samples preserve the particle content of existing event-generator output. LUND creation and detector simulation remain separate steps.
+Uniform samples provide deliberately unphysical detector-acceptance coverage, while physical samples preserve the particle content of existing event-generator output. The project does not run a physical event generator, calculate acceptance maps, or perform physics analysis. LUND creation and detector simulation remain separate steps; the [scientific scope](concepts-scientific-scope) defines these boundaries in detail.
+
+**Full documentation:** [Read the project Wiki](Home).
+
+**For legacy code implementation:** See the `legacy-code-archive` tag.
 
 ## Quick start
 
@@ -22,7 +26,9 @@ cd CLAS12-sample-generator
 
 ### LUND file creation
 
-From the ifarm ssh (or a csh or tcsh shell), create a 100-event uniform electron sample. The launcher configures and builds the applications before running the selected workflow:
+From a csh or tcsh login shell on ifarm, create a 100-event uniform electron sample. [`run.csh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/run.csh) treats its checkout as disposable: before running the workflow, it removes untracked files, discards tracked changes, pulls the configured remote branch, and updates submodules while preserving the `build/` directory. Commit and push valuable changes from a development checkout before using it. For local LUND creation, use the direct-executable instructions in the Wiki instead.
+
+The launcher configures and builds the applications before running the selected workflow:
 
 ```tcsh
 source run.csh \
@@ -33,7 +39,7 @@ source run.csh \
     --output runs/first-electron
 ```
 
-The completed run is written below `runs/first-electron/`. Before writing, the uniform LUND creator reports the fully resolved run directory. If that directory already exists, it warns, removes it, and recreates it. Review the reported path before using a production output location. See the [installation guide](getting-started-installation) for manual CMake commands and direct executable use. Continue with the [full quickstart](getting-started-quickstart) for physical conversion and an ifarm submission preview.
+The completed run is written to `runs/first-electron/Uniform__1e__5986MeV/`. Before writing, the uniform LUND creator reports this fully resolved run directory. If it already exists, the creator warns, removes it, and recreates it. Review the reported path before using a production output location. See the Wiki's [installation guide](getting-started-installation) for manual CMake commands and direct executable use. Continue with the [full quickstart](getting-started-quickstart) for physical conversion and an ifarm submission preview.
 
 Every successful LUND run has this common boundary:
 
@@ -41,13 +47,18 @@ Every successful LUND run has this common boundary:
 RUN/
 ├── lundfiles/
 │   ├── PREFIX_1.txt
+│   ├── ...                         # additional split files when needed
 │   └── lund-creation-monitoring/
-│       └── lund-creation-log.json
+│       ├── lund-creation-log.json
+│       ├── PREFIX__monitoring_plots.root  # uniform only
+│       └── MonitoringPlotsPath/           # uniform only
+│           ├── PREFIX__plots.pdf
+│           └── INDEX_HISTOGRAM.png
 ├── mchipo/
 └── reconhipo/
 ```
 
-The completion manifest records the resolved configuration, event counts, source provenance, and exact LUND file inventory. Uniform creation also writes ROOT, PDF, and PNG monitoring histograms, while physical conversion does not. The [output guide](getting-started-outputs) explains the complete directory layout, and the [LUND data contract](concepts-lund-data-contract) defines the serialized records and manifest fields.
+The completion manifest records the resolved configuration, event counts, source provenance, and exact LUND file inventory. Uniform creation also writes ROOT, PDF, and PNG monitoring histograms, while physical conversion does not. The Wiki's [output guide](getting-started-outputs) explains the complete directory layout, the [LUND data contract](concepts-lund-data-contract) defines the serialized records and manifest fields, and [external inputs](concepts-external-inputs) records the imported geometry, detector, and worker sources.
 
 ### Slurm job submission on the ifarm
 
@@ -62,11 +73,11 @@ source run.csh \
 
 The preview validates the completed run, detector inputs, software environment, and resulting `sbatch` command without submitting jobs. It preserves existing simulation output. Add `--execute` only after reviewing the report; execution replaces the selected run's `mchipo/` and `reconhipo/` contents while preserving `lundfiles/`.
 
-Submission responsibility ends when `sbatch` accepts the array. The project does not monitor later task failures or certify reconstructed output. Read the [ifarm environment guide](submit-simulation-ifarm-environment) before using this workflow, then use the [submission guide](submit-simulation-guide) for software-version defaults, input rules, output replacement, and post-submission checks.
+Submission responsibility ends when `sbatch` accepts the array. The project does not monitor later task failures or certify reconstructed output. Read the Wiki's [ifarm environment guide](submit-simulation-ifarm-environment) before using this workflow, then use the [submission guide](submit-simulation-guide) for software-version defaults, input rules, output replacement, and post-submission checks.
 
 ## Documentation
 
-Start with the [documentation home](Home) or choose a task directly:
+The [project Wiki](Home) is the complete user and developer manual. Start at its documentation home for the recommended reading order, or choose a subject directly:
 
 | Subject | Use it for |
 | --- | --- |
@@ -74,13 +85,9 @@ Start with the [documentation home](Home) or choose a task directly:
 | [Create LUND files](create-lund-overview) | Uniform LUND creation, physical LUND conversion, configuration, examples, and monitoring |
 | [Submit simulation](submit-simulation-overview) | Preview and submit ifarm GEMC/reconstruction jobs |
 | [Concepts and contracts](concepts-overview) | Architecture, sampling, LUND records, provenance, and scientific scope |
-| [Development](development-overview) | Contribute, validate changes, publish the wiki, or add an input adapter |
+| [Development](development-overview) | Contribute, validate changes, publish the Wiki, or add an input adapter |
 
-For a first pass, read **Getting started**, then the guide for the workflow you intend to run. The [workflow examples](Workflow-Examples) contain longer command lists and complete option demonstrations. The [sample-profile inventory](Sample-Profiles) identifies reviewed and experimental configurations.
-
-## Project boundaries
-
-This repository prepares detector-simulation input and submits detector processing. It does not run a physical event generator, calculate acceptance maps, perform physics analysis, monitor completed Slurm jobs, or by itself validate the detector-level physics of a production campaign. The [scientific scope](concepts-scientific-scope) defines these boundaries in detail, and [external inputs](concepts-external-inputs) records the project’s imported geometry, detector, and worker sources.
+For a first pass, read **Getting started**, then the guide for the workflow you intend to run. The Wiki's [workflow examples](Workflow-Examples) contain longer command lists and complete option demonstrations. The [sample-profile inventory](Sample-Profiles) identifies reviewed and experimental configurations.
 
 ## Contributing
 

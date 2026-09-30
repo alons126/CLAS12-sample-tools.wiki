@@ -42,7 +42,7 @@
 - [Development guide](development-overview)
 - [Adding another event-generator-to-LUND adapter](development-adding-event-generator)
 - [Contributing](development-contributing)
-- [Public GitHub Wiki](development-wiki-publishing)
+- [Generated GitHub Wiki](development-wiki-publishing)
 - [Reading explanations inside the source](development-documentation-style)
 - [Scientific validation boundaries](development-validation)
 - [Source and API reference](development-source-reference)

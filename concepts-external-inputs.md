@@ -1,4 +1,4 @@
-> This page is generated from [docs/concepts/external-inputs.md](https://github.com/alons126/CLAS12-sample-generator/blob/dev/docs/concepts/external-inputs.md). Edit the repository source; automated publishing replaces direct wiki edits.
+> This page is generated from [docs/concepts/external-inputs.md](https://github.com/alons126/CLAS12-sample-generator/blob/dev/docs/concepts/external-inputs.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
 
 # External geometry and detector inputs
 

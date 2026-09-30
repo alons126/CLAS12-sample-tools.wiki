@@ -1,4 +1,4 @@
-> This page is generated from [docs/development/contributing.md](https://github.com/alons126/CLAS12-sample-generator/blob/dev/docs/development/contributing.md). Edit the repository source; automated publishing replaces direct wiki edits.
+> This page is generated from [docs/development/contributing.md](https://github.com/alons126/CLAS12-sample-generator/blob/dev/docs/development/contributing.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
 
 # Contributing
 
@@ -56,9 +56,9 @@ Use the terms **uniform LUND creator** and **physical LUND converter** when dist
 
 Follow the [source documentation conventions](development-documentation-style) for C++, Python, shell, CMake, and configuration explanations.
 
-## Verify the wiki
+## Verify the Wiki
 
-The repository Markdown is the source of truth. GitHub Wiki pages are generated and must not be edited directly. Build a local preview from the repository root:
+The GitHub Wiki is the sole reader-facing long-form manual, and the repository Markdown is its source of truth. Never edit generated Wiki pages directly. Change the corresponding file under [`docs/`](https://github.com/alons126/CLAS12-sample-generator/tree/dev/docs) or another mapped source, then build a local preview from the repository root:
 
 ```bash
 wiki_preview="$(mktemp -d)"

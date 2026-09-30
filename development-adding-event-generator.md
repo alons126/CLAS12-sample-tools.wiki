@@ -1,4 +1,4 @@
-> This page is generated from [docs/development/adding-event-generator.md](https://github.com/alons126/CLAS12-sample-generator/blob/dev/docs/development/adding-event-generator.md). Edit the repository source; automated publishing replaces direct wiki edits.
+> This page is generated from [docs/development/adding-event-generator.md](https://github.com/alons126/CLAS12-sample-generator/blob/dev/docs/development/adding-event-generator.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
 
 # Adding another event-generator-to-LUND adapter
 

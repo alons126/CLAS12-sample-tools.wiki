@@ -1,4 +1,4 @@
-> This page is generated from [docs/index.md](https://github.com/alons126/CLAS12-sample-generator/blob/dev/docs/index.md). Edit the repository source; automated publishing replaces direct wiki edits.
+> This page is generated from [docs/index.md](https://github.com/alons126/CLAS12-sample-generator/blob/dev/docs/index.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
 
 # CLAS12 sample generator documentation
 
@@ -72,6 +72,20 @@ See [Submit simulation](submit-simulation-overview) for preview, execution, envi
 Submission responsibility ends when `sbatch` accepts the array. The project does not monitor later Slurm task failures or validate reconstructed output. After the jobs finish, inspect the scheduler and job logs and use `hipo-utils -dump` on at least one file in `RUN/reconhipo/` to confirm that readable CLAS12 data banks are present.
 
 The project does not run a physical event generator, derive acceptance maps, or perform physics analysis.
+
+## Recommended reading order
+
+For a first complete pass through the project, read the documentation in this order:
+
+1. [Installation](getting-started-installation) to learn the software requirements and build the project.
+2. [Quickstart](getting-started-quickstart) to create a small LUND sample and preview simulation submission.
+3. [Output layout](getting-started-outputs) to understand the files and completion manifest handed between workflows.
+4. [Create LUND files](create-lund-overview), followed by either [uniform sampling](create-lund-uniform) or [physical conversion](create-lund-physical), according to the sample being prepared.
+5. [Submit simulation](submit-simulation-overview) before running GEMC detector simulation and COATJAVA reconstruction on ifarm.
+6. [Concepts and data contracts](concepts-overview) when checking scientific boundaries, serialized records, provenance, or architecture.
+7. [Development](development-overview) only when modifying or extending the project.
+
+The workflow-specific routes below are shorter alternatives when only one task is needed.
 
 ## Choose where to start
 
