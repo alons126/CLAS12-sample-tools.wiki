@@ -96,7 +96,7 @@ This boundary is intentionally side-effect-free with respect to run products: co
 2. [`generateUniform()`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/workflows/lund-creation/uniform-lund-creator/UniformGenerator.cpp#L153) receives the resolved `1e` or `eh` channel, selected hadron, and FD/CD region, then owns separate kinematic and vertex random streams. `TargetGeometry` selects one vertex position and every particle in the event receives the same Vx, Vy, and Vz coordinates.
 3. `Event` holds metadata and `Particle` values. Generation logic operates on these values, not on text formatting or shell commands.
 4. `LundWriter` creates a new run directory, splits events into numbered files, and serializes all channels in the same format.
-5. `UniformMonitoring` owns one ordered set of detached ROOT histograms. It groups electron, hadron, vertex-position, single-particle correlation, and electron–hadron correlation plots, uses the documented canvas style, sets every Vz axis to −8–5 cm to cover all RG-M vertex positions[^sportes-2026-rgm][^rgm-analysis-note], and labels protons, neutrons, pip, and pim by FD or CD.
+5. `UniformMonitoring` owns one ordered set of detached ROOT histograms. It groups electron, hadron, vertex-position, single-particle correlation, and electron–hadron correlation plots, uses the documented canvas style, sets every Vz axis to −8–5 cm to cover all RG-M vertex positions<a name="citation-1"></a>[<sup>1</sup>](#reference-1)<a name="citation-2"></a>[<sup>2</sup>](#reference-2), and labels protons, neutrons, pip, and pim by FD or CD.
 6. It writes every histogram once to `<prefix>__monitoring_plots.root` and renders the same objects to `<prefix>__plots.pdf` and individual PNG files for every uniform channel.
 7. After output and monitoring finish successfully, [`LundWriter::finalizeRun`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/workflows/lund-creation/core/lund/LundWriter.cpp#L159) atomically renames the completed manifest into place.
 
@@ -122,6 +122,8 @@ Do not infer physics configuration from filenames or output paths. Keep the exte
 
 The complete [source/API inventory](development-source-reference) also covers examples and error paths.
 
-[^sportes-2026-rgm]: Alon Sportes, *Technical Note: Implementation of New RG-M Targets in GEMC*, CLAS12 Note 2026-001, Jefferson Lab, CLAS12, February 2026. [Note PDF](https://misportal.jlab.org/mis/physics/clas12/viewFile.cfm/2026-001.pdf?documentId=185)
+## References
 
-[^rgm-analysis-note]: Andrew Denniston, Justin Estee, Julian Kahlbow, and Erin Marshall Seroka, *RG-M Analysis Note: 6 GeV Electron Proton Selection and Particle ID*, unpublished draft, Massachusetts Institute of Technology and The George Washington University, February 2026.
+<a name="reference-1"></a>**1.** Alon Sportes, *Technical Note: Implementation of New RG-M Targets in GEMC*, CLAS12 Note 2026-001, Jefferson Lab, CLAS12, February 2026. [Note PDF](https://misportal.jlab.org/mis/physics/clas12/viewFile.cfm/2026-001.pdf?documentId=185) [&#8617;](#citation-1)
+
+<a name="reference-2"></a>**2.** Andrew Denniston, Justin Estee, Julian Kahlbow, and Erin Marshall Seroka, *RG-M Analysis Note: 6 GeV Electron Proton Selection and Particle ID*, unpublished draft, Massachusetts Institute of Technology and The George Washington University, February 2026. [&#8617;](#citation-2)

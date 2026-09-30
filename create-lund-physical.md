@@ -18,7 +18,7 @@ The default `--output-layout nested` writes LUND files below `OUTPUT/<target>/<e
 
 Physical conversion creates empty `mchipo/` and `reconhipo/` directories beside `lundfiles/`, matching the uniform completed-run layout. It still creates no monitoring ROOT file or rendered monitoring plots.
 
-Every resolved value remains stored separately in the manifest. C12 selects the small foil at 2 GeV, large foil at 4 GeV, and four foils at 6 GeV. Because the nested path intentionally does not include target variation, an exceptional run with the same target, generator, tune, Q² label, and beam must use a different output parent to avoid replacing the standard run. The run-15733 example does this while selecting the explicit small-foil variation at 4 GeV[^sportes-2026-rgm][^rgm-analysis-note]. GEMC version is selected later by simulation submission and is not a LUND-converter option.
+Every resolved value remains stored separately in the manifest. C12 selects the small foil at 2 GeV, large foil at 4 GeV, and four foils at 6 GeV. Because the nested path intentionally does not include target variation, an exceptional run with the same target, generator, tune, Q² label, and beam must use a different output parent to avoid replacing the standard run. The run-15733 example does this while selecting the explicit small-foil variation at 4 GeV<a name="citation-1"></a>[<sup>1</sup>](#reference-1)<a name="citation-2"></a>[<sup>2</sup>](#reference-2). GEMC version is selected later by simulation submission and is not a LUND-converter option.
 
 ## Required schema
 
@@ -66,6 +66,8 @@ The resolved run directory is recreated when it already exists, following the do
 
 To support another input format without creating another workflow, follow [Adding another event-generator-to-LUND adapter](development-adding-event-generator).
 
-[^sportes-2026-rgm]: Alon Sportes, *Technical Note: Implementation of New RG-M Targets in GEMC*, CLAS12 Note 2026-001, Jefferson Lab, CLAS12, February 2026. [Note PDF](https://misportal.jlab.org/mis/physics/clas12/viewFile.cfm/2026-001.pdf?documentId=185)
+## References
 
-[^rgm-analysis-note]: Andrew Denniston, Justin Estee, Julian Kahlbow, and Erin Marshall Seroka, *RG-M Analysis Note: 6 GeV Electron Proton Selection and Particle ID*, unpublished draft, Massachusetts Institute of Technology and The George Washington University, February 2026.
+<a name="reference-1"></a>**1.** Alon Sportes, *Technical Note: Implementation of New RG-M Targets in GEMC*, CLAS12 Note 2026-001, Jefferson Lab, CLAS12, February 2026. [Note PDF](https://misportal.jlab.org/mis/physics/clas12/viewFile.cfm/2026-001.pdf?documentId=185) [&#8617;](#citation-1)
+
+<a name="reference-2"></a>**2.** Andrew Denniston, Justin Estee, Julian Kahlbow, and Erin Marshall Seroka, *RG-M Analysis Note: 6 GeV Electron Proton Selection and Particle ID*, unpublished draft, Massachusetts Institute of Technology and The George Washington University, February 2026. [&#8617;](#citation-2)

@@ -78,7 +78,7 @@ Geometry is an internal resolved manifest value named `target-geometry`; it is n
 
 The target catalog selects nuclear metadata and the beam-dependent GEMC target variation in one place. The resolved GEMC variation supplies its external geometry key. Natural tin uses representative LUND `A=119`; choose an explicit isotope override when the event sample requires one. Empty-target configurations are not LUND vertex sources and therefore are not catalog entries.
 
-For C12, 2.07052 GeV automatically selects the small 4 mm foil, 4.02962 GeV selects the large 6 mm foil, and 5.98636 GeV selects four foils. Run 15733 is the exception: use `--gemc-target-variation rgm_fall2021_C_S` with C12 at 4.02962 GeV. The target note documents the foil sizes, beam use, and corresponding GEMC variations, while the RG-M analysis note records the target cells and beam energies[^sportes-2026-rgm][^rgm-analysis-note].
+For C12, 2.07052 GeV automatically selects the small 4 mm foil, 4.02962 GeV selects the large 6 mm foil, and 5.98636 GeV selects four foils. Run 15733 is the exception: use `--gemc-target-variation rgm_fall2021_C_S` with C12 at 4.02962 GeV. The target note documents the foil sizes, beam use, and corresponding GEMC variations, while the RG-M analysis note records the target cells and beam energies<a name="citation-1"></a>[<sup>1</sup>](#reference-1)<a name="citation-2"></a>[<sup>2</sup>](#reference-2).
 
 | Target | A | Z | Vertex geometry | GEMC target variation | Automatic selection |
 | --- | --- | --- | --- | --- | --- |
@@ -104,6 +104,8 @@ It is a completion record and pipeline input, not a content-addressed archive: r
 
 Supply `--lund-dir RUN/lundfiles` to infer settings from its manifest, with optional `--config` and CLI overrides. GEMC falls back to 5.14. It selects GCARD/YAML resources explicitly and uses the external payload’s scheduler defaults. There are no site JSON files. See the [submission guide](submit-simulation-guide).
 
-[^sportes-2026-rgm]: Alon Sportes, *Technical Note: Implementation of New RG-M Targets in GEMC*, CLAS12 Note 2026-001, Jefferson Lab, CLAS12, February 2026. [Note PDF](https://misportal.jlab.org/mis/physics/clas12/viewFile.cfm/2026-001.pdf?documentId=185)
+## References
 
-[^rgm-analysis-note]: Andrew Denniston, Justin Estee, Julian Kahlbow, and Erin Marshall Seroka, *RG-M Analysis Note: 6 GeV Electron Proton Selection and Particle ID*, unpublished draft, Massachusetts Institute of Technology and The George Washington University, February 2026.
+<a name="reference-1"></a>**1.** Alon Sportes, *Technical Note: Implementation of New RG-M Targets in GEMC*, CLAS12 Note 2026-001, Jefferson Lab, CLAS12, February 2026. [Note PDF](https://misportal.jlab.org/mis/physics/clas12/viewFile.cfm/2026-001.pdf?documentId=185) [&#8617;](#citation-1)
+
+<a name="reference-2"></a>**2.** Andrew Denniston, Justin Estee, Julian Kahlbow, and Erin Marshall Seroka, *RG-M Analysis Note: 6 GeV Electron Proton Selection and Particle ID*, unpublished draft, Massachusetts Institute of Technology and The George Washington University, February 2026. [&#8617;](#citation-2)

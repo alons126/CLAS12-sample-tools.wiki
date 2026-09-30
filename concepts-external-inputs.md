@@ -6,7 +6,7 @@
 
 The project has two small boundaries for code obtained from RG-M: target geometry enters through [`src/workflows/lund-creation/external/targets.h`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/workflows/lund-creation/external/targets.h), and each Slurm array task runs through [`src/workflows/slurm-submission/external/submit_GEMC_sample.sh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/workflows/slurm-submission/external/submit_GEMC_sample.sh). Adapters around these files avoid copying their geometry or detector commands. If RG-M publishes an update, the corresponding file can be reviewed and updated without redesigning the workflows.
 
-The checked-in `targets.h` is an exact copy of the RG-M target source containing the latest RG-M target implementations available with GEMC 5.14 when this snapshot was adopted. Its external origin is [awild7/rgm](https://github.com/awild7/rgm/tree/main), and the target implementations are documented in CLAS12 Note 2026-001[^sportes-2026-rgm]. The file is consumed byte-for-byte through `TargetGeometry`; project-specific validation and RNG isolation remain outside it.
+The checked-in `targets.h` is an exact copy of the RG-M target source containing the latest RG-M target implementations available with GEMC 5.14 when this snapshot was adopted. Its external origin is [awild7/rgm](https://github.com/awild7/rgm/tree/main), and the target implementations are documented in CLAS12 Note 2026-001<a name="citation-1"></a>[<sup>1</sup>](#reference-1). The file is consumed byte-for-byte through `TargetGeometry`; project-specific validation and RNG isolation remain outside it.
 
 The GEMC submission payload was also obtained from RG-M code, but unlike `targets.h`, it has been modified for this project. It keeps the RG-M script's overall structure while accepting the generator-independent settings documented in the [worker reference](submit-simulation-worker-reference). Future RG-M payload revisions should be compared with this file so detector-command changes can be incorporated without changing its project interface.
 
@@ -60,4 +60,6 @@ The checked-in gcards contain these scales. The sourced submission settings sele
 
 The [unified external GEMC payload](submit-simulation-worker-reference) documents [`src/workflows/slurm-submission/external/submit_GEMC_sample.sh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/workflows/slurm-submission/external/submit_GEMC_sample.sh), its retained monitoring fields, generator-independent inputs, installation and the boundary with Python setup and its sourced shell bridge.
 
-[^sportes-2026-rgm]: Alon Sportes, *Technical Note: Implementation of New RG-M Targets in GEMC*, CLAS12 Note 2026-001, Jefferson Lab, CLAS12, February 2026. [Note PDF](https://misportal.jlab.org/mis/physics/clas12/viewFile.cfm/2026-001.pdf?documentId=185)
+## References
+
+<a name="reference-1"></a>**1.** Alon Sportes, *Technical Note: Implementation of New RG-M Targets in GEMC*, CLAS12 Note 2026-001, Jefferson Lab, CLAS12, February 2026. [Note PDF](https://misportal.jlab.org/mis/physics/clas12/viewFile.cfm/2026-001.pdf?documentId=185) [&#8617;](#citation-1)

@@ -23,7 +23,7 @@ The monitoring file contains these plot groups:
 - Electron and FD polar-angle display range 0–50 degrees.
 - CD hadron polar-angle display range 0–150 degrees, covering the configured CD generation ranges.
 - Azimuth range −180–180 degrees; paired electron-hadron azimuth correlations retain −200–200 degrees.
-- Vertex-position Vx/Vy ranges −5–5 cm and Vz range −8–5 cm. This common Vz range aims to cover every RG-M vertex position[^sportes-2026-rgm][^rgm-analysis-note].
+- Vertex-position Vx/Vy ranges −5–5 cm and Vz range −8–5 cm. This common Vz range aims to cover every RG-M vertex position<a name="citation-1"></a>[<sup>1</sup>](#reference-1)<a name="citation-2"></a>[<sup>2</sup>](#reference-2).
 - One-dimensional y-axis title `Number of events`.
 - Centered axis titles, title size 0.06 and label size 0.0425.
 - A 1000×750 grid canvas with bottom/left/right margins 0.14/0.16/0.12.
@@ -63,6 +63,8 @@ lundfiles/lund-creation-monitoring/MonitoringPlotsPath/
 
 Rendering is part of the uniform output contract for every channel and does not create a second ROOT file.
 
-[^sportes-2026-rgm]: Alon Sportes, *Technical Note: Implementation of New RG-M Targets in GEMC*, CLAS12 Note 2026-001, Jefferson Lab, CLAS12, February 2026. [Note PDF](https://misportal.jlab.org/mis/physics/clas12/viewFile.cfm/2026-001.pdf?documentId=185)
+## References
 
-[^rgm-analysis-note]: Andrew Denniston, Justin Estee, Julian Kahlbow, and Erin Marshall Seroka, *RG-M Analysis Note: 6 GeV Electron Proton Selection and Particle ID*, unpublished draft, Massachusetts Institute of Technology and The George Washington University, February 2026.
+<a name="reference-1"></a>**1.** Alon Sportes, *Technical Note: Implementation of New RG-M Targets in GEMC*, CLAS12 Note 2026-001, Jefferson Lab, CLAS12, February 2026. [Note PDF](https://misportal.jlab.org/mis/physics/clas12/viewFile.cfm/2026-001.pdf?documentId=185) [&#8617;](#citation-1)
+
+<a name="reference-2"></a>**2.** Andrew Denniston, Justin Estee, Julian Kahlbow, and Erin Marshall Seroka, *RG-M Analysis Note: 6 GeV Electron Proton Selection and Particle ID*, unpublished draft, Massachusetts Institute of Technology and The George Washington University, February 2026. [&#8617;](#citation-2)
