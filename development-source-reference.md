@@ -29,7 +29,7 @@ This page maps implementation files to responsibilities. The [architecture guide
 | `core/lund/LundWriter` | Guarded run replacement, file rotation, exact serialization, counts, manifest, and summaries |
 | `core/presentation/ProgressReporter` | Interactive throttled bar or complete redirected progress lines |
 
-[`RunConfig::createFromCommandLine()`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/workflows/lund-creation/core/config/RunConfig.cpp#L283) is side-effect-free with respect to run output. `LundWriter` begins the output lifecycle. [`LundWriter::finalizeRun()`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/workflows/lund-creation/core/lund/LundWriter.cpp#L159) publishes the completion marker only after all required source-specific output succeeds.
+[`RunConfig::createFromCommandLine()`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/workflows/lund-creation/core/config/RunConfig.cpp#L283) is side-effect-free with respect to run output. `LundWriter` begins the output lifecycle. [`LundWriter::finalizeRun()`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/workflows/lund-creation/core/lund/LundWriter.cpp#L161) publishes the completion marker only after all required source-specific output succeeds.
 
 ## Uniform LUND creator
 

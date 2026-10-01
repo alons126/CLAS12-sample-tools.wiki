@@ -95,7 +95,7 @@ This separation is the main extension rule. A new input adapter should translate
 
 ## Physical path
 
-[`convertPhysical()`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/workflows/lund-creation/event-generator-to-lund-converter/PhysicalConverter.cpp#L41) dispatches the selected adapter. [`convertGenieGST()`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/workflows/lund-creation/event-generator-to-lund-converter/genie-gst/GenieConverterGST.cpp#L58) validates the ROOT tree and branch types, scans entries in order, selects supported interactions, copies supported truth particles, and calls the common writer. It owns scanned-versus-written accounting and the input-tail cutoff. It creates no monitoring histograms.
+[`convertPhysical()`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/workflows/lund-creation/event-generator-to-lund-converter/PhysicalConverter.cpp#L41) dispatches the selected adapter. [`convertGenieGST()`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/workflows/lund-creation/event-generator-to-lund-converter/genie-gst/GenieConverterGST.cpp#L64) validates the ROOT tree and branch types, scans entries in order, selects supported interactions, copies supported truth particles, and calls the common writer. It owns scanned-versus-written accounting and the input-tail cutoff. It creates no monitoring histograms.
 
 To add another format, create a sibling adapter and one explicit dispatcher branch. Keep the public executable and shared output contract. The [adapter guide](development-adding-event-generator) lists the required scientific and software decisions.
 
