@@ -32,7 +32,14 @@ The adapter checks every required branch, stored type, and current array length 
 
 ## Selection and translation
 
-The adapter keeps QE, MEC, RES, and DIS events. It writes their process codes as 1, 2, 3, and 4 in LUND header field 10, using that priority if malformed input sets more than one flag. This field is a process tag, not a cross-section weight. GST `resid` is written in header field 4, following the pinned RG-M GENIE-to-LUND converter where `RES_ID` replaced the earlier `targP` polarization value<a name="citation-1"></a>[<sup>1</sup>](#reference-1). This preserves an established compatibility convention; it does not treat `resid` as polarization. The zero-based GST entry number is written in field 9.
+The adapter keeps events carrying one of four GENIE interaction-mechanism flags<a name="citation-1"></a>[<sup>1</sup>](#reference-1):
+
+- **QE, quasielastic scattering:** the lepton scatters from one bound nucleon, normally ejecting it unless final-state interactions reabsorb it.
+- **MEC, meson-exchange currents:** the lepton couples to a meson exchanged between two nucleons, contributing to a two-nucleon knockout or two-particle–two-hole (2p2h) response.
+- **RES, resonance production:** the lepton excites a nucleon to a baryon resonance, which then decays, typically to a nucleon and one or more mesons.
+- **DIS, deep-inelastic scattering:** the lepton scatters from a quark inside the nucleon; GENIE also uses its DIS treatment for nonresonant inelastic hadron production.
+
+These are input-generator classifications. The physical LUND converter does not infer a mechanism from final-state particles or recalculate it. It writes QE, MEC, RES, and DIS as process codes 1, 2, 3, and 4 in LUND header field 10, using that priority if malformed input sets more than one flag. This field is a process tag, not a cross-section weight. GST `resid` is written in header field 4, following the pinned RG-M GENIE-to-LUND converter where `RES_ID` replaced the earlier `targP` polarization value<a name="citation-2"></a>[<sup>2</sup>](#reference-2). This preserves an established compatibility convention; it does not treat `resid` as polarization. The zero-based GST entry number is written in field 9.
 
 Within each accepted event, the scattered electron is first. Protons, neutrons, charged pions, and photons then follow in GST order. Other species are skipped. Neutral pions must be decayed during upstream GENIE production so their daughter photons are present in GST; a residual PDG 111 entry is skipped because the physical LUND converter cannot reconstruct missing daughter four-momenta.
 
@@ -42,7 +49,7 @@ The physical LUND converter copies momentum and chooses one target vertex for th
 
 ### Why upstream samples use $Q^2$ cuts
 
-In the one-photon-exchange description, the inclusive electron-scattering cross section contains a leading $1/Q^4$ dependence<a name="citation-2"></a>[<sup>2</sup>](#reference-2). The complete cross section also contains structure functions and other kinematic factors, especially at low $Q^2$, so $1/Q^4$ is the dominant scaling argument rather than an exact description of every channel. Since
+In the one-photon-exchange description, the inclusive electron-scattering cross section contains a leading $1/Q^4$ dependence[<sup>1</sup>](#reference-1). The complete cross section also contains structure functions and other kinematic factors, especially at low $Q^2$, so $1/Q^4$ is the dominant scaling argument rather than an exact description of every channel. Since
 
 $$
 Q^2 \simeq 4E_{e}E_{e'}\sin^2\!\left(\frac{\theta_e}{2}\right),
@@ -74,8 +81,8 @@ Physical conversion produces no ROOT/PDF/PNG monitoring. It writes LUND files, t
 
 ## References
 
-<a name="reference-1"></a>**1.** RG-M, *GENIE to LUND converter*, pinned revision `d0d6050`, [source line defining `RES_ID` in place of `targP`](https://github.com/awild7/rgm/blob/d0d60503229a57784d25c8ea3cd71f9e061f295c/Simulation/GENIE_to_LUND.C#L25). [&#8617;](#citation-1)
+<a name="reference-1"></a>**1.** A. Papadopoulou et al. (electrons for neutrinos Collaboration), “Inclusive Electron Scattering And The GENIE Neutrino Event Generator,” *Phys. Rev. D* **103**, 113003 (2021). [doi:10.1103/PhysRevD.103.113003](https://doi.org/10.1103/PhysRevD.103.113003) [&#8617;](#citation-1)
 
-<a name="reference-2"></a>**2.** A. Papadopoulou et al. (electrons for neutrinos Collaboration), “Inclusive Electron Scattering And The GENIE Neutrino Event Generator,” *Phys. Rev. D* **103**, 113003 (2021). [doi:10.1103/PhysRevD.103.113003](https://doi.org/10.1103/PhysRevD.103.113003) [&#8617;](#citation-2)
+<a name="reference-2"></a>**2.** RG-M, *GENIE to LUND converter*, pinned revision `d0d6050`, [source line defining `RES_ID` in place of `targP`](https://github.com/awild7/rgm/blob/d0d60503229a57784d25c8ea3cd71f9e061f295c/Simulation/GENIE_to_LUND.C#L25). [&#8617;](#citation-2)
 
 <a name="reference-3"></a>**3.** GENIE defines its electromagnetic-scattering minimum as `kMinQ2Limit = 0.02` in [`KineUtils.h`](https://github.com/GENIE-MC/Generator/blob/master/src/Framework/Utils/KineUtils.h#L113), in units of $\mathrm{GeV}^2$. [&#8617;](#citation-3)
