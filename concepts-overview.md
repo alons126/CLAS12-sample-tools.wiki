@@ -5,8 +5,8 @@
 These pages explain the design that the user guides rely on:
 
 - [Architecture](concepts-architecture): workflow boundaries, control flow, and extension rules.
-- [Sampling models](concepts-sampling-models): exact uniform distributions, correlations, and random streams.
 - [LUND data contract](concepts-lund-data-contract): in-memory records, serialized fields, splitting, and manifests.
+- [Sampling models](concepts-sampling-models): exact uniform distributions, correlations, and random streams.
 - [External inputs](concepts-external-inputs): protected geometry, detector resources, and worker payload.
 
 LUND is the central interface. Creation owns truth preparation; submission owns the handoff to GEMC and COATJAVA. Downstream analysis is outside both workflows.
