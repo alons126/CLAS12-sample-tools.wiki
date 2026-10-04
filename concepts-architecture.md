@@ -114,7 +114,7 @@ Two imported sources sit behind small interfaces:
 - [`src/workflows/lund-creation/external/targets.h`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/workflows/lund-creation/external/targets.h) supplies target geometry and particle masses through `TargetGeometry`.
 - [`src/workflows/slurm-submission/external/submit_GEMC_sample.sh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/workflows/slurm-submission/external/submit_GEMC_sample.sh) supplies the GEMC/COATJAVA worker command boundary.
 
-Detector GCARD and YAML files under [`config/detector/`](https://github.com/alons126/CLAS12-sample-generator/tree/dev/config/detector) are also external campaign resources. Replace these deliberately and validate the resulting production chain; do not edit them as routine project code. See [external inputs](concepts-external-inputs).
+Detector GCARD and YAML files under [`config/detector/`](https://github.com/alons126/CLAS12-sample-generator/tree/dev/config/detector) are also external campaign resources. Replace these deliberately and validate the resulting production chain; do not edit them during routine code changes. See [external inputs](concepts-external-inputs).
 
 ## Rules for future workflows
 

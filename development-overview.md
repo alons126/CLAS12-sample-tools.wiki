@@ -2,7 +2,7 @@
 
 # Development guide
 
-Read these pages in this order when changing the project:
+Read these pages in this order when changing the code:
 
 1. [Architecture](concepts-architecture)
 2. [Source and API map](development-source-reference)
