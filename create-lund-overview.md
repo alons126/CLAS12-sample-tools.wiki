@@ -22,6 +22,13 @@ The paths share configuration parsing, target geometry, event and particle recor
 
 The manifest is the completion boundary. A failed run may leave partial files, but without the final manifest it is not ready for submission.
 
-Start with the [uniform guide](create-lund-uniform) or [physical guide](create-lund-physical). Use the [configuration reference](create-lund-configuration) for exact options, [examples](create-lund-examples) for commands, and the [LUND data contract](concepts-lund-data-contract) when reading or extending the writer.
+## Reading order
+
+1. Choose the [uniform guide](create-lund-uniform) or [physical guide](create-lund-physical) for the source you need.
+2. Use the [configuration reference](create-lund-configuration) to choose settings and understand their defaults.
+3. For uniform samples, read [monitoring](create-lund-monitoring) to inspect the generated kinematics.
+4. Use [examples](create-lund-examples) for additional commands.
+
+Read the [LUND data contract](concepts-lund-data-contract) when inspecting records or extending the writer. Path placeholders follow the [output notation](getting-started-outputs#path-notation).
 
 Creating LUND files never submits detector simulation. That remains a separate [ifarm submission workflow](submit-simulation-overview).

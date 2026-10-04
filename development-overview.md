@@ -5,11 +5,14 @@
 Read these pages in this order when changing the project:
 
 1. [Architecture](concepts-architecture)
-2. [Contributing](development-contributing)
-3. [Developer build reference](development-building)
-4. [Source and API map](development-source-reference)
-5. [Scientific validation boundaries](development-validation)
+2. [Source and API map](development-source-reference)
+3. [LUND data contract and provenance](concepts-lund-data-contract)
+4. [Sampling models and random numbers](concepts-sampling-models)
+5. [External geometry and detector inputs](concepts-external-inputs)
+6. [Contributing](development-contributing) and [source documentation conventions](development-documentation-style)
+7. [Developer build reference](development-building)
+8. [Scientific validation boundaries](development-validation)
 
-Use [adding a physical-input adapter](development-adding-event-generator) for that specific extension. [Source documentation](development-documentation-style) explains how implementation contracts are written, and [Wiki publishing](development-wiki-publishing) explains how repository Markdown becomes the reader manual.
+Then use [adding a physical-input adapter](development-adding-event-generator) for that specific extension, or [Wiki publishing](development-wiki-publishing) when changing documentation and its publication. The [getting-started path](getting-started-overview) remains the operating guide; developer pages explain the implementation behind it.
 
 Code, CLI help, profiles, tutorials, and the Wiki describe one system. A change is incomplete while any affected layer still describes the previous behavior.

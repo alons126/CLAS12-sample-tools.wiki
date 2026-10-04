@@ -21,24 +21,15 @@ flowchart LR
     R --> H["Reconstructed HIPO files"]
 ```
 
-
 ## Reading order
 
 If you want to run the software:
 
-1. [Dependencies and execution environments](getting-started-installation)
-2. [Quickstart](getting-started-quickstart)
-3. [Create LUND files](create-lund-overview), followed by either the [uniform](create-lund-uniform) or [physical](create-lund-physical) guide
-4. [Submit simulation](submit-simulation-overview)
-5. [Run directories and outputs](getting-started-outputs)
+Follow the [getting-started reading path](getting-started-overview): dependencies, quickstart, run directories and outputs, the selected LUND-creation guide, then simulation submission and output verification. Read the output layout immediately after the quickstart so you know which directory to pass to submission.
 
 If you want to modify or extend the software:
 
-1. [Architecture](concepts-architecture)
-2. [Source and API map](development-source-reference)
-3. [Data contract](concepts-lund-data-contract) and [sampling model](concepts-sampling-models)
-4. [Contributing and validation](development-contributing)
-5. [Adding another physical-input adapter](development-adding-event-generator), when relevant
+Follow the [developer reading path](development-overview). It starts with architecture and the source map, explains the scientific and data contracts, then covers contribution, builds, validation, and specific extensions. First read the user guide for the workflow you intend to change.
 
 Use the [workflow command examples](Workflow-Examples) as a copyable option inventory, not as a substitute for understanding the selected profile and output path.
 

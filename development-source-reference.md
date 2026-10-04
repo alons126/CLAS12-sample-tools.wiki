@@ -76,4 +76,4 @@ Resolution completes for all selected samples before the coordinator changes out
 - [`config/submission.conf`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/config/submission.conf) is an optional submission example, not an automatic site file.
 - [`config/detector/`](https://github.com/alons126/CLAS12-sample-generator/tree/dev/config/detector) contains protected GCARD and YAML snapshots.
 
-The [configuration reference](create-lund-configuration) owns accepted LUND settings. The [submission guide](submit-simulation-guide) owns submission settings. Do not duplicate option defaults in implementation-overview prose unless the value is essential to understanding that component.
+The [LUND configuration reference](create-lund-configuration) owns accepted creation settings. The [submission configuration reference](submit-simulation-configuration) owns submission settings. Do not duplicate option defaults in implementation-overview prose unless the value is essential to understanding that component.
