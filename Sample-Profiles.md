@@ -14,7 +14,7 @@ source run.csh \
     --output /path/to/output
 ```
 
-The application applies built-in defaults, reads the profile, then applies command-line overrides. Profiles use plain `key = value` lines with blank lines and full-line comments. Unknown or repeated keys fail.
+The example selects [`uniform-1e-5986MeV.conf`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/config/samples/uniform-lund-creation/uniform-1e-5986MeV.conf). The application applies built-in defaults, reads the profile, then applies command-line overrides. Profiles use plain `key = value` lines with blank lines and full-line comments. Unknown or repeated keys fail.
 
 `output` is normally supplied at runtime so a checked-in profile contains no machine-specific path. Every resolved value, including defaults and CLI overrides, is recorded in the completion manifest.
 

@@ -31,7 +31,7 @@ For a normal workflow command, [`run.csh`](https://github.com/alons126/CLAS12-sa
 
 Place LUND and HIPO data on shared storage outside the checkout. Commit and push valuable repository changes before invoking [`run.csh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/run.csh).
 
-Only limited checks happen before synchronization. A bare `source run.csh --help` returns without updating. Submission help and argument-syntax checks also run early when `--workflow submit` (or `--workflow=submit`) is the first option. Full submission input checks and LUND-creation option validation happen after synchronization. Forwarded LUND help (`-- --help`) also runs after synchronization; use the compiled application's `--help` directly in a development checkout.
+Only limited checks happen before synchronization. A bare [`source run.csh --help`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/run.csh) returns without updating. Submission help and argument-syntax checks also run early when `--workflow submit` (or `--workflow=submit`) is the first option. Full submission input checks and LUND-creation option validation happen after synchronization. Forwarded LUND help (`-- --help`) also runs after synchronization; use the compiled application's `--help` directly in a development checkout.
 
 Use a csh/tcsh login shell:
 

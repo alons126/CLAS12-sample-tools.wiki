@@ -6,6 +6,8 @@ The physical LUND converter translates existing event-generator truth into the p
 
 ## Convert GENIE GST input
 
+Use [`run.csh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/run.csh) with the [`genie-gst.conf`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/config/samples/physical-lund-creation/genie-gst.conf):
+
 ```tcsh
 source run.csh \
     --workflow create-lund \

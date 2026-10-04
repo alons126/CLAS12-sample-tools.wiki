@@ -2,7 +2,7 @@
 
 # GEMC and reconstruction worker
 
-[`src/workflows/slurm-submission/external/submit_GEMC_sample.sh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/workflows/slurm-submission/external/submit_GEMC_sample.sh) is the per-array-task boundary. It is adapted from RG-M submission code and is intentionally kept separate from the Python coordinator. Routine users should run `source run.csh --workflow submit`; they should not call this file directly.
+[`src/workflows/slurm-submission/external/submit_GEMC_sample.sh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/workflows/slurm-submission/external/submit_GEMC_sample.sh) is the per-array-task boundary. It is adapted from RG-M submission code and is intentionally kept separate from the Python coordinator. Routine users should run [`source run.csh --workflow submit`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/run.csh); they should not call this file directly.
 
 ## Responsibility split
 

@@ -44,6 +44,8 @@ Use the shared [path notation](getting-started-outputs#path-notation): `OUTPUT` 
 
 Preserve exact CLI, configuration, and environment-variable names. Explain aliases where they cross an interface rather than renaming them in prose. Do not treat placeholders such as `<INDEX>` as shell variables.
 
+Link every repository file or directory reference in prose and tables with a repository-relative Markdown link, including [`run.csh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/run.csh). Keep fenced commands and diagrams unchanged, and provide file links in the surrounding text. Generated output names, external input paths, and placeholders are not repository files; do not give them invented links. The Wiki builder converts repository links to the publishing fork's URLs.
+
 ## Protected sources
 
-These conventions do not authorize edits to external `targets.h`, the external submission worker, or detector resources. Their update procedure is documented in [external inputs](concepts-external-inputs).
+These conventions do not authorize edits to external [`targets.h`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/workflows/lund-creation/external/targets.h), the external submission worker, or detector resources. Their update procedure is documented in [external inputs](concepts-external-inputs).

@@ -24,12 +24,12 @@ Paths in the following three LUND sections are relative to [`src/workflows/lund-
 
 | Path or type | Responsibility |
 | --- | --- |
-| `core/config/RunConfig` | Merge defaults/profile/CLI, resolve automatic values, validate, and expose final settings |
-| `core/config/TargetCatalog` | Map target identity to $A$/$Z$ and compatible beam-dependent GEMC variation/geometry |
-| `core/geometry/TargetGeometry` | Sole project adapter to external `targets.h`; vertex sampling and supported mass lookup |
-| `core/lund/Particle` and `Event` | Generator-independent in-memory record passed to the writer |
-| `core/lund/LundWriter` | Guarded run replacement, file rotation, exact serialization, counts, manifest, and summaries |
-| `core/presentation/ProgressReporter` | Interactive throttled bar or complete redirected progress lines |
+| [`core/config/RunConfig.h`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/workflows/lund-creation/core/config/RunConfig.h) | Merge defaults/profile/CLI, resolve automatic values, validate, and expose final settings |
+| [`core/config/TargetCatalog.h`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/workflows/lund-creation/core/config/TargetCatalog.h) | Map target identity to $A$/$Z$ and compatible beam-dependent GEMC variation/geometry |
+| [`core/geometry/TargetGeometry.h`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/workflows/lund-creation/core/geometry/TargetGeometry.h) | Sole project adapter to external [`targets.h`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/workflows/lund-creation/external/targets.h); vertex sampling and supported mass lookup |
+| [`core/lund/Event.h`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/workflows/lund-creation/core/lund/Event.h) (`Particle` and `Event`) | Generator-independent in-memory record passed to the writer |
+| [`core/lund/LundWriter.h`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/workflows/lund-creation/core/lund/LundWriter.h) | Guarded run replacement, file rotation, exact serialization, counts, manifest, and summaries |
+| [`core/presentation/ProgressReporter.h`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/workflows/lund-creation/core/presentation/ProgressReporter.h) | Interactive throttled bar or complete redirected progress lines |
 
 [`RunConfig::createFromCommandLine()`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/workflows/lund-creation/core/config/RunConfig.cpp#L283) is side-effect-free with respect to run output. `LundWriter` begins the output lifecycle. [`LundWriter::finalizeRun()`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/workflows/lund-creation/core/lund/LundWriter.cpp#L161) publishes the completion marker only after all required source-specific output succeeds.
 
@@ -40,7 +40,7 @@ Paths in the following three LUND sections are relative to [`src/workflows/lund-
 | [`apps/uniform_lund_creator_main.cpp`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/workflows/lund-creation/apps/uniform_lund_creator_main.cpp) | CLI entry, configuration construction, final error boundary |
 | [`uniform-lund-creator/UniformConfig.h`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/workflows/lund-creation/uniform-lund-creator/UniformConfig.h) | Typed hot-loop values and named channel/species choices |
 | [`uniform-lund-creator/UniformGenerator.cpp`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/workflows/lund-creation/uniform-lund-creator/UniformGenerator.cpp) | RNG ownership, event construction, writer/monitoring order, completion |
-| `uniform-lund-creator/UniformMonitoring.*` | Histogram definitions, labels, ROOT storage, PDF/PNG rendering |
+| [`uniform-lund-creator/UniformMonitoring.h`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/workflows/lund-creation/uniform-lund-creator/UniformMonitoring.h) and [`.cpp`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/workflows/lund-creation/uniform-lund-creator/UniformMonitoring.cpp) | Histogram definitions, labels, ROOT storage, PDF/PNG rendering |
 
 The uniform LUND creator owns scientific sampling. It creates one vertex per event, writes before monitoring, and publishes the manifest only after monitoring is saved.
 
@@ -49,8 +49,8 @@ The uniform LUND creator owns scientific sampling. It creates one vertex per eve
 | Path | Responsibility |
 | --- | --- |
 | [`apps/event_generator_to_lund_converter_main.cpp`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/workflows/lund-creation/apps/event_generator_to_lund_converter_main.cpp) | Stable physical-conversion CLI and error boundary |
-| `event-generator-to-lund-converter/PhysicalConverter.*` | Explicit adapter dispatch |
-| `event-generator-to-lund-converter/genie-gst/GenieConverterGST.*` | GST schema validation, event/process selection, particle translation, counts, and cutoff |
+| [`event-generator-to-lund-converter/PhysicalConverter.h`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/workflows/lund-creation/event-generator-to-lund-converter/PhysicalConverter.h) and [`.cpp`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/workflows/lund-creation/event-generator-to-lund-converter/PhysicalConverter.cpp) | Explicit adapter dispatch |
+| [`event-generator-to-lund-converter/genie-gst/GenieConverterGST.h`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/workflows/lund-creation/event-generator-to-lund-converter/genie-gst/GenieConverterGST.h) and [`.cpp`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/workflows/lund-creation/event-generator-to-lund-converter/genie-gst/GenieConverterGST.cpp) | GST schema validation, event/process selection, particle translation, counts, and cutoff |
 
 The GENIE adapter reads a `TChain("gst")` with typed `TTreeReader` values and arrays. It validates the current array sizes against `nf` before access and imposes no fixed particle buffer. It calls the common writer and creates no monitoring objects.
 

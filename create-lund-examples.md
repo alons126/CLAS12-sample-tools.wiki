@@ -8,6 +8,8 @@ The [`run.csh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/run
 
 ## Small uniform run on ifarm
 
+This uses the [`uniform-enFD-2070MeV.conf`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/config/samples/uniform-lund-creation/uniform-enFD-2070MeV.conf):
+
 ```tcsh
 source run.csh \
     --workflow create-lund \

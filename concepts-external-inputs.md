@@ -16,7 +16,7 @@ Do not edit these as part of a general cleanup. Treat a change as a reviewed sou
 
 ## Target geometry adapter
 
-The checked-in `targets.h` is kept as an exact source copy from the [RG-M repository](https://github.com/awild7/rgm). That repository also contains RG-M analysis and utility code that may be useful for downstream work, but it is not a runtime dependency of this project. [`TargetGeometry.cpp`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/workflows/lund-creation/core/geometry/TargetGeometry.cpp) is the only project source that includes the header. The adapter:
+The checked-in [`targets.h`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/workflows/lund-creation/external/targets.h) is kept as an exact source copy from the [RG-M repository](https://github.com/awild7/rgm). That repository also contains RG-M analysis and utility code that may be useful for downstream work, but it is not a runtime dependency of this project. [`TargetGeometry.cpp`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/workflows/lund-creation/core/geometry/TargetGeometry.cpp) is the only project source that includes the header. The adapter:
 
 - validates a resolved geometry name;
 - samples one position in centimeters;

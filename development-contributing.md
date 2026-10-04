@@ -47,7 +47,7 @@ Do not add build trees, generated samples, HIPO files, credentials, personal pat
 
 ## Check the Wiki
 
-Build a local generated copy from the repository root:
+Build a local generated copy with [`build_wiki.py`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/dev-tools/wiki/build_wiki.py) from the repository root:
 
 ```bash
 wiki_preview="$(mktemp -d)"

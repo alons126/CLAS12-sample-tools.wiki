@@ -2,7 +2,7 @@
 
 # Publishing the GitHub Wiki
 
-The GitHub Wiki is the long-form reader manual. Repository Markdown is its version-controlled source; it is not a competing documentation set. [`README.md`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/README.md) introduces the project, and [`docs/index.md`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/docs/index.md) becomes the Wiki home page.
+The GitHub Wiki is the long-form reader manual. Repository Markdown is its version-controlled source; it is not a competing documentation set. [`README.md`](Repository-Overview) introduces the project, and [`docs/index.md`](Home) becomes the Wiki home page.
 
 Never edit a generated Wiki page directly. Change the repository source and let publication replace the generated Wiki.
 
@@ -10,15 +10,15 @@ Never edit a generated Wiki page directly. Change the repository source and let 
 
 [`dev-tools/wiki/build_wiki.py`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/dev-tools/wiki/build_wiki.py) collects:
 
-- [`README.md`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/README.md);
+- [`README.md`](Repository-Overview);
 - every non-ignored `docs/**/*.md` page;
-- [`tutorials/README.md`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/tutorials/README.md);
-- [`config/samples/README.md`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/config/samples/README.md); and
-- [`config/run.json.md`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/config/run.json.md).
+- [`tutorials/README.md`](Workflow-Examples);
+- [`config/samples/README.md`](Sample-Profiles); and
+- [`config/run.json.md`](Launcher-Settings).
 
 It maps the nested sources into GitHub Wiki's flat page namespace, builds the sidebar and footer, converts local documentation links to Wiki links, converts code/configuration links to repository URLs, and converts Markdown footnotes to linked numbered references.
 
-Each sidebar section starts with its overview, then follows the local page links in that section's [`index.md`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/docs/development/index.md). Unlisted pages appear afterward in Wiki-name order. Update the section index when changing its reading order; there is no separate sidebar order to maintain.
+Each sidebar section starts with its overview, then follows the local page links in that section's [`index.md`](development-overview). Unlisted pages appear afterward in Wiki-name order. Update the section index when changing its reading order; there is no separate sidebar order to maintain.
 
 Git-ignored local drafts and copies are skipped. Development-only publication notes, bibliography material, and historical comparisons are not Wiki inputs.
 

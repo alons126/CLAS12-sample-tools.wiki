@@ -18,7 +18,7 @@ The file is strict JSON. Unknown keys fail, so explanations live here rather tha
 
 Resolution is built-in launcher defaults, then the selected JSON file, then explicit launcher options.
 
-Use another file only by naming it:
+Use another file by passing it to [`run.csh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/run.csh) with `--run-settings`:
 
 ```tcsh
 source run.csh \

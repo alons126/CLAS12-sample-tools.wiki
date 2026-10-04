@@ -6,6 +6,8 @@ The uniform LUND creator makes controlled acceptance-test events. It samples con
 
 ## Run a reviewed profile
 
+Use [`run.csh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/run.csh) with the [`uniform-1e-5986MeV.conf`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/config/samples/uniform-lund-creation/uniform-1e-5986MeV.conf):
+
 ```tcsh
 source run.csh \
     --workflow create-lund \

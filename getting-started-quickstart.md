@@ -6,7 +6,7 @@ These examples use small event counts. Replace every `/path/to/...` value before
 
 ## Create uniform LUND files on ifarm
 
-From a csh/tcsh login shell in the repository root:
+From a csh/tcsh login shell in the repository root, select the [`uniform-1e-5986MeV.conf`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/config/samples/uniform-lund-creation/uniform-1e-5986MeV.conf):
 
 ```tcsh
 source run.csh \
@@ -32,7 +32,7 @@ build/debug/apps/uniform-lund-creator \
     --output runs/quickstart
 ```
 
-To convert existing physical truth:
+To convert existing physical truth, select the [`genie-gst.conf`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/config/samples/physical-lund-creation/genie-gst.conf):
 
 ```bash
 build/debug/apps/event-generator-to-lund-converter \
