@@ -2,7 +2,7 @@
 
 # Architecture
 
-LUND creation and simulation submission have separate directories because users run them separately:
+LUND creation and simulation submission have separate directories under [`src/workflows/`](https://github.com/alons126/CLAS12-sample-generator/tree/dev/src/workflows) because users run them separately. The shared launcher lives under [`src/launcher/`](https://github.com/alons126/CLAS12-sample-generator/tree/dev/src/launcher):
 
 ```text
 src/
@@ -53,13 +53,13 @@ Creating LUND files never submits jobs automatically. The submission program ask
 | Layer | Main responsibility |
 | --- | --- |
 | [`apps/`](https://github.com/alons126/CLAS12-sample-generator/tree/dev/src/workflows/lund-creation/apps) | Thin CLI entry points and final error presentation |
-| `core/config/` | Parse, merge, resolve, and validate settings; select target metadata |
-| `core/geometry/` | Isolate the external target source and sample one vertex per event |
-| `core/lund/` | Define `Event` and `Particle`; serialize, split, and publish completion |
-| `core/presentation/` | Shared progress reporting for interactive and redirected output |
+| [`core/config/`](https://github.com/alons126/CLAS12-sample-generator/tree/dev/src/workflows/lund-creation/core/config) | Parse, merge, resolve, and validate settings; select target metadata |
+| [`core/geometry/`](https://github.com/alons126/CLAS12-sample-generator/tree/dev/src/workflows/lund-creation/core/geometry) | Isolate the external target source and sample one vertex per event |
+| [`core/lund/`](https://github.com/alons126/CLAS12-sample-generator/tree/dev/src/workflows/lund-creation/core/lund) | Define `Event` and `Particle`; serialize, split, and publish completion |
+| [`core/presentation/`](https://github.com/alons126/CLAS12-sample-generator/tree/dev/src/workflows/lund-creation/core/presentation) | Shared progress reporting for interactive and redirected output |
 | [`uniform-lund-creator/`](https://github.com/alons126/CLAS12-sample-generator/tree/dev/src/workflows/lund-creation/uniform-lund-creator) | Generate random acceptance-test particles and uniform-only monitoring |
 | [`event-generator-to-lund-converter/`](https://github.com/alons126/CLAS12-sample-generator/tree/dev/src/workflows/lund-creation/event-generator-to-lund-converter) | Dispatch physical input to a format-specific adapter |
-| `event-generator-to-lund-converter/genie-gst/` | Validate and translate GENIE GST records |
+| [`event-generator-to-lund-converter/genie-gst/`](https://github.com/alons126/CLAS12-sample-generator/tree/dev/src/workflows/lund-creation/event-generator-to-lund-converter/genie-gst) | Validate and translate GENIE GST records |
 
 `LundCore` compiles the small common layers once. `UniformGeneration` depends on it and adds ROOT histogram/graphics components. `GenieGstConversion` depends on it and adds ROOT tree components. `PhysicalConversion` is the stable dispatcher in front of the format-specific adapter. The installed executables remain separate so a restricted build can omit an unused source and its ROOT components.
 

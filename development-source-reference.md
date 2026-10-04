@@ -52,7 +52,7 @@ The uniform LUND creator chooses random momenta and angles. It samples one verte
 | [`event-generator-to-lund-converter/PhysicalConverter.h`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/workflows/lund-creation/event-generator-to-lund-converter/PhysicalConverter.h) and [`.cpp`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/workflows/lund-creation/event-generator-to-lund-converter/PhysicalConverter.cpp) | Call the adapter selected by `event-generator` |
 | [`event-generator-to-lund-converter/genie-gst/GenieConverterGST.h`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/workflows/lund-creation/event-generator-to-lund-converter/genie-gst/GenieConverterGST.h) and [`.cpp`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/workflows/lund-creation/event-generator-to-lund-converter/genie-gst/GenieConverterGST.cpp) | Check GST fields, select supported events and particles, count entries and output, and decide when to stop |
 
-The GENIE adapter reads a `TChain("gst")` with typed `TTreeReader` values and arrays. It validates the current array sizes against `nf` before access and imposes no fixed particle buffer. It calls the common writer and creates no monitoring objects.
+The GENIE adapter reads a [`TChain("gst")`](https://root.cern.ch/doc/master/classTChain.html) with typed `TTreeReader` values and arrays. It validates the current array sizes against `nf` before access and imposes no fixed particle buffer. It calls the common writer and creates no monitoring objects.
 
 ## Submission
 

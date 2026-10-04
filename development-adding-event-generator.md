@@ -21,7 +21,7 @@ A physical adapter copies available truth. It must not resample particle kinemat
 
 ## 2. Add the adapter directory
 
-Create a format-specific sibling:
+Create a format-specific sibling under [`event-generator-to-lund-converter/`](https://github.com/alons126/CLAS12-sample-generator/tree/dev/src/workflows/lund-creation/event-generator-to-lund-converter):
 
 ```text
 src/workflows/lund-creation/event-generator-to-lund-converter/
