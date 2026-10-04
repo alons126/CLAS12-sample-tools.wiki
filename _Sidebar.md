@@ -1,6 +1,6 @@
 # CLAS12 Sample Generator
 
-- [CLAS12 sample generator documentation](Home)
+- [CLAS12 sample generator Wiki](Home)
 - [CLAS12 sample generator](Repository-Overview)
 
 ## START HERE

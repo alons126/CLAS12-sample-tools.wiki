@@ -1,6 +1,6 @@
 > This page is generated from [docs/index.md](https://github.com/alons126/CLAS12-sample-generator/blob/dev/docs/index.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
 
-# CLAS12 sample generator documentation
+# CLAS12 sample generator Wiki
 
 This code prepares simulation samples for the [e4ν collaboration](https://e4nu.org) using the CLAS12 spectrometer<a name="citation-1"></a>[<sup>1</sup>](#reference-1) simulation chain. It provides separate workflows for preparing truth-level particles and submitting detector simulation and reconstruction.
 
