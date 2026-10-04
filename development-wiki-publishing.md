@@ -11,7 +11,7 @@ Never edit a generated Wiki page directly. Change the repository source and let 
 [`dev-tools/wiki/build_wiki.py`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/dev-tools/wiki/build_wiki.py) collects:
 
 - [`README.md`](Repository-Overview);
-- every non-ignored `docs/**/*.md` page;
+- every non-ignored Markdown page under [`docs/`](https://github.com/alons126/CLAS12-sample-generator/tree/dev/docs), matching `docs/**/*.md`;
 - [`tutorials/README.md`](Workflow-Examples);
 - [`config/samples/README.md`](Sample-Profiles); and
 - [`config/run.json.md`](Launcher-Settings).
