@@ -15,4 +15,6 @@ Read these pages in this order when changing the code:
 
 Then use [adding a physical-input adapter](development-adding-event-generator) for that specific extension, or [Wiki publishing](development-wiki-publishing) when changing documentation and its publication. The [getting-started path](getting-started-overview) remains the operating guide; developer pages explain the implementation behind it.
 
+Use [Preparing a publication PR](development-release-publication) to copy reviewed application files from `dev` onto `release-candidate` and open a PR into `main`.
+
 When changing behavior, update the code, command-line help, profiles, tutorials, and Wiki source together. Readers should not have to guess which description matches the current program.

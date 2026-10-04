@@ -47,6 +47,7 @@
 - [Scientific validation boundaries](development-validation)
 - [Adding a physical-input adapter](development-adding-event-generator)
 - [Publishing the GitHub Wiki](development-wiki-publishing)
+- [Preparing a publication PR](development-release-publication)
 - [Launcher settings](Launcher-Settings)
 
 ## EXAMPLES
