@@ -30,7 +30,7 @@ Run [`run.csh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/run
 
 Submission previews by default. Some production command lists include `--execute`; remove it to inspect settings and actions without replacing simulation output or calling `sbatch`.
 
-The GENIE examples assume:
+The GENIE examples using `tune = auto` assume samples generated with [`eAScatteringGridSubmitter.py`](https://github.com/GENIE-MC/Generator/blob/3a50ba6d0918f62b023194eb2d6b5267b2815868/src/scripts/production/python/eAScatteringGridSubmitter.py) using `--store-comitinfo` and the default production directory name. That GENIE-only option writes `input_options.txt`; it is not an option of this project's launcher or physical LUND converter. Keep the saved metadata beside the event directory:
 
 ```text
 SAMPLE_DIRECTORY/
@@ -39,4 +39,4 @@ SAMPLE_DIRECTORY/
     └── *.root
 ```
 
-With `tune = auto`, the physical LUND converter reads `TUNE` from `input_options.txt`. The shown nested output paths assume the value `GEM21_11a_00_000`.
+With `tune = auto`, the physical LUND converter reads `TUNE` from that file or records `unknown` when lookup fails. The shown nested output paths assume the value `GEM21_11a_00_000`. For samples produced another way or stored in another layout, pass `--tune NAME` explicitly; see [automatic GENIE tune lookup](create-lund-physical#automatic-genie-tune-lookup).
