@@ -8,7 +8,7 @@ This page maps implementation files to responsibilities. The [architecture guide
 
 | Path | Responsibility |
 | --- | --- |
-| [`run.csh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/run.csh) | Operational entry point; early help/argument checks, disposable-checkout refresh, and workflow selection |
+| [`run.csh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/run.csh) | Operational entry point; bare help and limited submission syntax checks, disposable-checkout refresh, and workflow selection |
 | [`src/launcher/workflow.py`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/launcher/workflow.py) | `create-lund` build settings, CMake stages, executable selection, and exact child-argument forwarding |
 | [`src/launcher/checkout/`](https://github.com/alons126/CLAS12-sample-generator/tree/dev/src/launcher/checkout) | Checked cleanup, reset, pull, and submodule synchronization |
 | [`src/launcher/environment/`](https://github.com/alons126/CLAS12-sample-generator/tree/dev/src/launcher/environment) | Checkout and host preparation |
@@ -19,6 +19,8 @@ This page maps implementation files to responsibilities. The [architecture guide
 [`config/run.json`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/config/run.json) controls only launcher build/run behavior. Sample definitions belong under [`config/samples/`](https://github.com/alons126/CLAS12-sample-generator/tree/dev/config/samples); detector resources belong under [`config/detector/`](https://github.com/alons126/CLAS12-sample-generator/tree/dev/config/detector).
 
 ## Shared LUND core
+
+Paths in the following three LUND sections are relative to [`src/workflows/lund-creation/`](https://github.com/alons126/CLAS12-sample-generator/tree/dev/src/workflows/lund-creation). Paths in the submission section are relative to [`src/workflows/`](https://github.com/alons126/CLAS12-sample-generator/tree/dev/src/workflows).
 
 | Path or type | Responsibility |
 | --- | --- |
