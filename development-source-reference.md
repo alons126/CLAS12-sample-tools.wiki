@@ -10,7 +10,7 @@ Use this page to find the file that performs a particular task. CLI means comman
 | --- | --- |
 | [`run.csh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/run.csh) | Check early help and submission syntax, clean and update the ifarm checkout, then start the selected workflow |
 | [`src/launcher/workflow.py`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/launcher/workflow.py) | Read build settings, run CMake, choose the LUND application, and pass its arguments unchanged |
-| [`src/launcher/checkout/`](https://github.com/alons126/CLAS12-sample-generator/tree/dev/src/launcher/checkout) | Check the repository, delete disposable files, discard edits, pull code, and update submodules |
+| [`src/launcher/checkout/`](https://github.com/alons126/CLAS12-sample-generator/tree/dev/src/launcher/checkout) | Check the repository, delete disposable files, discard edits, pull code, and update submodules only when `.gitmodules` exists |
 | [`src/launcher/environment/`](https://github.com/alons126/CLAS12-sample-generator/tree/dev/src/launcher/environment) | Find the checkout and check the host environment before running |
 | [`src/launcher/presentation/`](https://github.com/alons126/CLAS12-sample-generator/tree/dev/src/launcher/presentation) | Shared colors, startup output, and success/stop artwork |
 | [`CMakeLists.txt`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/CMakeLists.txt) | Select build dependencies, applications, and C++ standard; generate source-version information and define installation rules |
