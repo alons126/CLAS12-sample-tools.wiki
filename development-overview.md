@@ -9,7 +9,7 @@ Read these pages in this order when changing the code:
 3. [LUND data contract and provenance](concepts-lund-data-contract)
 4. [Sampling models and random numbers](concepts-sampling-models)
 5. [External geometry and detector inputs](concepts-external-inputs)
-6. [Contributing](development-contributing) and [source documentation conventions](development-documentation-style)
+6. [Contributing](development-contributing)
 7. [Developer build reference](development-building)
 8. [Scientific validation boundaries](development-validation)
 

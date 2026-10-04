@@ -74,6 +74,6 @@ The submission program reads and checks settings for all selected samples before
 - [`config/samples/uniform-lund-creation/`](https://github.com/alons126/CLAS12-sample-generator/tree/dev/config/samples/uniform-lund-creation) contains complete beam/channel profiles.
 - [`config/samples/physical-lund-creation/genie-gst.conf`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/config/samples/physical-lund-creation/genie-gst.conf) is the current physical example.
 - [`config/submission.conf`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/config/submission.conf) is an optional submission example, not an automatic site file.
-- [`config/detector/`](https://github.com/alons126/CLAS12-sample-generator/tree/dev/config/detector) contains protected GCARD and YAML snapshots.
+- [`config/detector/`](https://github.com/alons126/CLAS12-sample-generator/tree/dev/config/detector) contains external GCARD and YAML snapshots.
 
 Look up accepted creation settings in the [LUND configuration reference](create-lund-configuration), and submission settings in the [submission configuration reference](submit-simulation-configuration). Do not repeat option defaults in source-overview descriptions unless readers need the value to understand that component.

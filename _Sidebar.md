@@ -43,7 +43,6 @@
 - [Development guide](development-overview)
 - [Source and API map](development-source-reference)
 - [Contributing](development-contributing)
-- [Source documentation conventions](development-documentation-style)
 - [Developer build reference](development-building)
 - [Scientific validation boundaries](development-validation)
 - [Adding a physical-input adapter](development-adding-event-generator)

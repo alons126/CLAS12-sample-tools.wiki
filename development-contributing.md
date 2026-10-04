@@ -8,7 +8,7 @@ Keep each change focused. Make sure the code, help, profiles, and documentation 
 
 Read the [architecture](concepts-architecture), the user guide for the affected workflow, and the [validation boundaries](development-validation). Discuss a new workflow, scientific convention, file format, or output contract before implementing it; those choices affect collaborators and existing campaign data.
 
-Do not casually edit protected external inputs:
+Do not casually edit external inputs:
 
 - [`src/workflows/lund-creation/external/targets.h`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/workflows/lund-creation/external/targets.h)
 - [`src/workflows/slurm-submission/external/submit_GEMC_sample.sh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/workflows/slurm-submission/external/submit_GEMC_sample.sh)
