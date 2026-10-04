@@ -1,4 +1,4 @@
-> This page is generated from [docs/development/release-publication.md](https://github.com/alons126/CLAS12-sample-generator/blob/dev/docs/development/release-publication.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
+> This page is generated from [docs/development/release-publication.md](https://github.com/alons126/CLAS12-sample-generator/blob/main/docs/development/release-publication.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
 
 # Preparing a publication PR
 
@@ -8,7 +8,7 @@ The action runs only when requested through **Run workflow**. A local commit or 
 
 ## Files included in the PR
 
-The action exports only committed files. It applies [the publication exclusion list](https://github.com/alons126/CLAS12-sample-generator/blob/dev/.github/release-excludes.txt) to that export before building it. The list excludes repository instruction files, historical source directories, historical notes, submodule declarations, and test implementations and fixtures. No submodules are downloaded. A submodule outside the historical source directory stops publication so its dependency can be reviewed explicitly.
+The action exports only committed files. It applies [the publication exclusion list](https://github.com/alons126/CLAS12-sample-generator/blob/main/.github/release-excludes.txt) to that export before building it. The list excludes repository instruction files, historical source directories, historical notes, submodule declarations, and test implementations and fixtures. No submodules are downloaded. A submodule outside the historical source directory stops publication so its dependency can be reviewed explicitly.
 
 Application code, configuration, detector resources, tutorials, and developer documentation remain included. The external geometry header remains included because both LUND applications use it. The wiki builder and its action remain included because they publish the manual. Editor settings also remain included; add a specific exclusion if they should stay only on `dev`.
 
@@ -16,7 +16,7 @@ The exclusion list uses rsync patterns. A leading `/` selects a path at the repo
 
 ## One-time setup
 
-GitHub requires a manually triggered workflow to exist on the default branch before it can be dispatched. Submit a small setup PR containing [the workflow](https://github.com/alons126/CLAS12-sample-generator/blob/dev/.github/workflows/prepare-release.yml) and its exclusion list into `main` first. Keep identical copies on `dev`, which supplies the publication files. The setup PR does not need the application changes. See GitHub's [manual workflow instructions](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow).
+GitHub requires a manually triggered workflow to exist on the default branch before it can be dispatched. Submit a small setup PR containing [the workflow](https://github.com/alons126/CLAS12-sample-generator/blob/main/.github/workflows/prepare-release.yml) and its exclusion list into `main` first. Keep identical copies on `dev`, which supplies the publication files. The setup PR does not need the application changes. See GitHub's [manual workflow instructions](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow).
 
 Under **Settings → Actions → General → Workflow permissions**, enable **Allow GitHub Actions to create and approve pull requests**. The publication job requests repository-content and pull-request write permissions; the validation job has read permission. Repository or organization rules must permit writes to `release-candidate`. See GitHub's [Actions settings reference](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository).
 

@@ -1,4 +1,4 @@
-> This page is generated from [docs/concepts/external-inputs.md](https://github.com/alons126/CLAS12-sample-generator/blob/dev/docs/concepts/external-inputs.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
+> This page is generated from [docs/concepts/external-inputs.md](https://github.com/alons126/CLAS12-sample-generator/blob/main/docs/concepts/external-inputs.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
 
 # External geometry and detector inputs
 
@@ -8,15 +8,15 @@ The target header, detector files, and job script come from external repositorie
 
 | Path | Origin and role | Repository boundary |
 | --- | --- | --- |
-| [`src/workflows/lund-creation/external/targets.h`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/workflows/lund-creation/external/targets.h) | RG-M target geometry and particle masses | Read through `TargetGeometry` |
-| [`src/workflows/slurm-submission/external/submit_GEMC_sample.sh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/workflows/slurm-submission/external/submit_GEMC_sample.sh) | RG-M-derived Slurm worker | Called by the submission coordinator through environment variables |
-| [`config/detector/`](https://github.com/alons126/CLAS12-sample-generator/tree/dev/config/detector) | Campaign GCARD and reconstruction YAML snapshots | Selected and hashed during submission |
+| [`src/workflows/lund-creation/external/targets.h`](https://github.com/alons126/CLAS12-sample-generator/blob/main/src/workflows/lund-creation/external/targets.h) | RG-M target geometry and particle masses | Read through `TargetGeometry` |
+| [`src/workflows/slurm-submission/external/submit_GEMC_sample.sh`](https://github.com/alons126/CLAS12-sample-generator/blob/main/src/workflows/slurm-submission/external/submit_GEMC_sample.sh) | RG-M-derived Slurm worker | Called by the submission coordinator through environment variables |
+| [`config/detector/`](https://github.com/alons126/CLAS12-sample-generator/tree/main/config/detector) | Campaign GCARD and reconstruction YAML snapshots | Selected and hashed during submission |
 
 Do not edit these as part of a general cleanup. Treat a change as a reviewed source replacement with recorded origin and production validation.
 
 ## Target geometry adapter
 
-The checked-in [`targets.h`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/workflows/lund-creation/external/targets.h) is kept as an exact source copy from the [RG-M repository](https://github.com/awild7/rgm). That repository also contains RG-M analysis and utility code that may be useful for downstream work, but it is not a runtime dependency of this code. [`TargetGeometry.cpp`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/workflows/lund-creation/core/geometry/TargetGeometry.cpp) is the only repository source that includes the header. The adapter:
+The checked-in [`targets.h`](https://github.com/alons126/CLAS12-sample-generator/blob/main/src/workflows/lund-creation/external/targets.h) is kept as an exact source copy from the [RG-M repository](https://github.com/awild7/rgm). That repository also contains RG-M analysis and utility code that may be useful for downstream work, but it is not a runtime dependency of this code. [`TargetGeometry.cpp`](https://github.com/alons126/CLAS12-sample-generator/blob/main/src/workflows/lund-creation/core/geometry/TargetGeometry.cpp) is the only repository source that includes the header. The adapter:
 
 - checks the selected geometry name;
 - samples one vertex position in centimeters;
@@ -38,7 +38,7 @@ The target implementations and RG-M variations are described in CLAS12 Note 2026
 
 ## Detector resources
 
-Files under [`config/detector/`](https://github.com/alons126/CLAS12-sample-generator/tree/dev/config/detector) are saved copies of configurations for particular data campaigns. GCARD files define GEMC detector geometry and settings; YAML files define COATJAVA reconstruction settings. The submission log records content hashes of both selected files.
+Files under [`config/detector/`](https://github.com/alons126/CLAS12-sample-generator/tree/main/config/detector) are saved copies of configurations for particular data campaigns. GCARD files define GEMC detector geometry and settings; YAML files define COATJAVA reconstruction settings. The submission log records content hashes of both selected files.
 
 For each beam group (`2GeV`, `4GeV`, or `6GeV`), `GEMC_GCARDs_<beam-group>/<gemc-version>/` holds GCARDs, while `COATJAVA_YAML_configs_<beam-group>/<coatjava-version>/` holds reconstruction YAMLs. The checked-in YAML release is 10.0.7. Submission selects each directory using its corresponding software-version option. Reconstruction configurations are shared across GEMC versions rather than duplicated inside their directories.
 

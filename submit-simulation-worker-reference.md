@@ -1,8 +1,8 @@
-> This page is generated from [docs/submit-simulation/worker-reference.md](https://github.com/alons126/CLAS12-sample-generator/blob/dev/docs/submit-simulation/worker-reference.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
+> This page is generated from [docs/submit-simulation/worker-reference.md](https://github.com/alons126/CLAS12-sample-generator/blob/main/docs/submit-simulation/worker-reference.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
 
 # GEMC and reconstruction worker
 
-For each array task, Slurm runs [`submit_GEMC_sample.sh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/workflows/slurm-submission/external/submit_GEMC_sample.sh) to process one LUND file. We call this script the worker. The Python submission program, or coordinator, checks settings and submits the array; the worker runs GEMC and COATJAVA on the allocated computing node. The worker was adapted from RG-M code. Routine users should use [`source run.csh --workflow submit`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/run.csh), not run the worker directly.
+For each array task, Slurm runs [`submit_GEMC_sample.sh`](https://github.com/alons126/CLAS12-sample-generator/blob/main/src/workflows/slurm-submission/external/submit_GEMC_sample.sh) to process one LUND file. We call this script the worker. The Python submission program, or coordinator, checks settings and submits the array; the worker runs GEMC and COATJAVA on the allocated computing node. The worker was adapted from RG-M code. Routine users should use [`source run.csh --workflow submit`](https://github.com/alons126/CLAS12-sample-generator/blob/main/run.csh), not run the worker directly.
 
 ## Responsibility split
 

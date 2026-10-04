@@ -1,4 +1,4 @@
-> This page is generated from [docs/concepts/sampling-models.md](https://github.com/alons126/CLAS12-sample-generator/blob/dev/docs/concepts/sampling-models.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
+> This page is generated from [docs/concepts/sampling-models.md](https://github.com/alons126/CLAS12-sample-generator/blob/main/docs/concepts/sampling-models.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
 
 # Sampling models and random numbers
 
@@ -37,7 +37,7 @@ The trigger electron has beam momentum and configured $\theta$, normally $25^\ci
 
 ## Vertex positions
 
-The target catalog resolves a geometry key. `TargetGeometry` uses the external [`targets.h`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/workflows/lund-creation/external/targets.h) implementation to draw $V_x$ and $V_y$ from its beam-spot distributions and $V_z$ from the selected target cell or foil positions. Exactly one vertex is drawn for each written event, and every particle in that event receives it.
+The target catalog resolves a geometry key. `TargetGeometry` uses the external [`targets.h`](https://github.com/alons126/CLAS12-sample-generator/blob/main/src/workflows/lund-creation/external/targets.h) implementation to draw $V_x$ and $V_y$ from its beam-spot distributions and $V_z$ from the selected target cell or foil positions. Exactly one vertex is drawn for each written event, and every particle in that event receives it.
 
 In the checked-in target source, $V_x$ and $V_y$ are independent Gaussian draws,
 
@@ -57,7 +57,7 @@ $V_z$ follows the resolved geometry:
 | `1-foil-large` | $V_z=-2.32$ |
 | `Ca` | $V_z=-3.0$ |
 
-These values describe the checked-in [`targets.h`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/workflows/lund-creation/external/targets.h) snapshot. Recheck this table whenever that external source is replaced.
+These values describe the checked-in [`targets.h`](https://github.com/alons126/CLAS12-sample-generator/blob/main/src/workflows/lund-creation/external/targets.h) snapshot. Recheck this table whenever that external source is replaced.
 
 Target identity, geometry, and LUND $A$ / $Z$ metadata are distinct values. An $A$ / $Z$ override does not change the vertex distribution.
 

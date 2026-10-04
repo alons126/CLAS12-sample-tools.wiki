@@ -1,4 +1,4 @@
-> This page is generated from [docs/getting-started/installation.md](https://github.com/alons126/CLAS12-sample-generator/blob/dev/docs/getting-started/installation.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
+> This page is generated from [docs/getting-started/installation.md](https://github.com/alons126/CLAS12-sample-generator/blob/main/docs/getting-started/installation.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
 
 # Dependencies and execution environments
 
@@ -27,7 +27,7 @@ cd CLAS12-sample-generator
 
 ## Choose the right entry point
 
-Use [`run.csh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/run.csh) to run workflows on ifarm from a csh/tcsh shell. Before starting, it discards uncommitted changes and deletes untracked and ignored files, except the `build/` directory. It then updates the code from Git and builds the LUND applications when requested. Keep your development edits in a separate local copy and your generated samples outside the ifarm repository directory. The default build uses Release mode, stores compiled files in `build/release`, and runs four build tasks in parallel.
+Use [`run.csh`](https://github.com/alons126/CLAS12-sample-generator/blob/main/run.csh) to run workflows on ifarm from a csh/tcsh shell. Before starting, it discards uncommitted changes and deletes untracked and ignored files, except the `build/` directory. It then updates the code from Git and builds the LUND applications when requested. Keep your development edits in a separate local copy and your generated samples outside the ifarm repository directory. The default build uses Release mode, stores compiled files in `build/release`, and runs four build tasks in parallel.
 
 For local development, use CMake to build, then run the compiled applications. These commands do not delete files or update the checkout:
 

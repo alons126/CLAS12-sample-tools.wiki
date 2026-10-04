@@ -1,4 +1,4 @@
-> This page is generated from [docs/create-lund/monitoring.md](https://github.com/alons126/CLAS12-sample-generator/blob/dev/docs/create-lund/monitoring.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
+> This page is generated from [docs/create-lund/monitoring.md](https://github.com/alons126/CLAS12-sample-generator/blob/main/docs/create-lund/monitoring.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
 
 # Uniform monitoring
 

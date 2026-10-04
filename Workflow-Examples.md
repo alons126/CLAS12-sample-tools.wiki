@@ -1,4 +1,4 @@
-> This page is generated from [tutorials/README.md](https://github.com/alons126/CLAS12-sample-generator/blob/dev/tutorials/README.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
+> This page is generated from [tutorials/README.md](https://github.com/alons126/CLAS12-sample-generator/blob/main/tutorials/README.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
 
 # Workflow command examples
 
@@ -10,15 +10,15 @@ For the explanation before the commands, follow the [getting-started reading ord
 
 | Work | Create | Submit |
 | --- | --- | --- |
-| Uniform 1e, epFD, and enFD at the three standard beams | [`lund-creation/uniform-lund-creation.txt`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/tutorials/lund-creation/uniform-lund-creation.txt) | [`slurm-submission/uniform-slurm-submission.txt`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/tutorials/slurm-submission/uniform-slurm-submission.txt) |
-| C12 GENIE GST at the three standard beams and the run-15733 exception | [`lund-creation/genie-gst-lund-creation.txt`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/tutorials/lund-creation/genie-gst-lund-creation.txt) | [`slurm-submission/genie-gst-slurm-submission.txt`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/tutorials/slurm-submission/genie-gst-slurm-submission.txt) |
+| Uniform 1e, epFD, and enFD at the three standard beams | [`lund-creation/uniform-lund-creation.txt`](https://github.com/alons126/CLAS12-sample-generator/blob/main/tutorials/lund-creation/uniform-lund-creation.txt) | [`slurm-submission/uniform-slurm-submission.txt`](https://github.com/alons126/CLAS12-sample-generator/blob/main/tutorials/slurm-submission/uniform-slurm-submission.txt) |
+| C12 GENIE GST at the three standard beams and the run-15733 exception | [`lund-creation/genie-gst-lund-creation.txt`](https://github.com/alons126/CLAS12-sample-generator/blob/main/tutorials/lund-creation/genie-gst-lund-creation.txt) | [`slurm-submission/genie-gst-slurm-submission.txt`](https://github.com/alons126/CLAS12-sample-generator/blob/main/tutorials/slurm-submission/genie-gst-slurm-submission.txt) |
 
 ## Complete option demonstrations
 
-- [`launcher-options.txt`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/tutorials/launcher-options.txt) shows every launcher-owned build/run option, workflow selection, help forwarding, and run-settings override.
-- [`lund-creation/uniform-all-options.txt`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/tutorials/lund-creation/uniform-all-options.txt) shows every uniform LUND creator option.
-- [`lund-creation/physical-all-options.txt`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/tutorials/lund-creation/physical-all-options.txt) shows every physical LUND converter option.
-- [`slurm-submission/all-options.txt`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/tutorials/slurm-submission/all-options.txt) shows every public submission option, both manifest-backed and manually described input.
+- [`launcher-options.txt`](https://github.com/alons126/CLAS12-sample-generator/blob/main/tutorials/launcher-options.txt) shows every launcher-owned build/run option, workflow selection, help forwarding, and run-settings override.
+- [`lund-creation/uniform-all-options.txt`](https://github.com/alons126/CLAS12-sample-generator/blob/main/tutorials/lund-creation/uniform-all-options.txt) shows every uniform LUND creator option.
+- [`lund-creation/physical-all-options.txt`](https://github.com/alons126/CLAS12-sample-generator/blob/main/tutorials/lund-creation/physical-all-options.txt) shows every physical LUND converter option.
+- [`slurm-submission/all-options.txt`](https://github.com/alons126/CLAS12-sample-generator/blob/main/tutorials/slurm-submission/all-options.txt) shows every public submission option, both manifest-backed and manually described input.
 
 The all-options files use deliberately arbitrary values to show how to spell and combine options. Do not treat those values as recommended physics settings. Start with the sample profiles included in the repository.
 
@@ -26,7 +26,7 @@ The all-options files use deliberately arbitrary values to show how to spell and
 
 Replace every `/path/to/...` placeholder with a reviewed path. LUND and HIPO data used by Slurm must live on storage visible to the workers. Quote physical-input globs so ROOT receives them unchanged.
 
-Run [`run.csh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/run.csh) from a csh/tcsh login shell on ifarm. Before starting the workflow, it discards uncommitted edits and deletes untracked and ignored files except `build/`. Commit and push development changes from your local copy first. Keep generated samples outside the ifarm repository directory so cleanup cannot delete them. For local development, build with CMake and run the compiled LUND application directly.
+Run [`run.csh`](https://github.com/alons126/CLAS12-sample-generator/blob/main/run.csh) from a csh/tcsh login shell on ifarm. Before starting the workflow, it discards uncommitted edits and deletes untracked and ignored files except `build/`. Commit and push development changes from your local copy first. Keep generated samples outside the ifarm repository directory so cleanup cannot delete them. For local development, build with CMake and run the compiled LUND application directly.
 
 Submission previews by default. Some production command lists include `--execute`; remove it to inspect settings and actions without replacing simulation output or calling `sbatch`.
 

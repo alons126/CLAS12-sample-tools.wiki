@@ -1,8 +1,8 @@
-> This page is generated from [docs/submit-simulation/guide.md](https://github.com/alons126/CLAS12-sample-generator/blob/dev/docs/submit-simulation/guide.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
+> This page is generated from [docs/submit-simulation/guide.md](https://github.com/alons126/CLAS12-sample-generator/blob/main/docs/submit-simulation/guide.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
 
 # Simulation submission guide
 
-After LUND creation writes its final JSON log, run submission with [`run.csh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/run.csh) from a csh/tcsh login shell on ifarm. That log is the completion manifest: it tells submission which files were written and what settings created them.
+After LUND creation writes its final JSON log, run submission with [`run.csh`](https://github.com/alons126/CLAS12-sample-generator/blob/main/run.csh) from a csh/tcsh login shell on ifarm. That log is the completion manifest: it tells submission which files were written and what settings created them.
 
 ## Preview one run
 

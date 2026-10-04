@@ -1,4 +1,4 @@
-> This page is generated from [docs/submit-simulation/configuration.md](https://github.com/alons126/CLAS12-sample-generator/blob/dev/docs/submit-simulation/configuration.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
+> This page is generated from [docs/submit-simulation/configuration.md](https://github.com/alons126/CLAS12-sample-generator/blob/main/docs/submit-simulation/configuration.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
 
 # Submission configuration reference
 
@@ -54,13 +54,13 @@ The following options describe LUND input that has no manifest. With a manifest,
 | `--tune NAME` | Physical tune/model label; default `unknown` |
 | `--q2-cut NAME` | Physical upstream-selection label; default `unknown`, with no cut applied during submission |
 
-Use [`source run.csh --workflow submit --help`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/run.csh) for the live interface. [`config/submission.conf`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/config/submission.conf) is an example, not an automatically loaded site profile.
+Use [`source run.csh --workflow submit --help`](https://github.com/alons126/CLAS12-sample-generator/blob/main/run.csh) for the live interface. [`config/submission.conf`](https://github.com/alons126/CLAS12-sample-generator/blob/main/config/submission.conf) is an example, not an automatically loaded site profile.
 
 ## Detector defaults
 
-GEMC defaults to 5.14 because that release contains the RG-M argon target and corrected one-foil carbon target used by this code<a name="citation-1"></a>[<sup>1</sup>](#reference-1). CLAS12 GEMC detector data and available version directories are maintained in [`gemc/clas12Tags`](https://github.com/gemc/clas12Tags). GCARD defaults are selected from the manifest's target variation, beam energy, and submission-time GEMC version under [`config/detector/`](https://github.com/alons126/CLAS12-sample-generator/tree/dev/config/detector), using the pattern `config/detector/GEMC_GCARDs_<beam-group>/<gemc-version>/`.
+GEMC defaults to 5.14 because that release contains the RG-M argon target and corrected one-foil carbon target used by this code<a name="citation-1"></a>[<sup>1</sup>](#reference-1). CLAS12 GEMC detector data and available version directories are maintained in [`gemc/clas12Tags`](https://github.com/gemc/clas12Tags). GCARD defaults are selected from the manifest's target variation, beam energy, and submission-time GEMC version under [`config/detector/`](https://github.com/alons126/CLAS12-sample-generator/tree/main/config/detector), using the pattern `config/detector/GEMC_GCARDs_<beam-group>/<gemc-version>/`.
 
-COATJAVA defaults to 10.0.7. Its version independently selects the reconstruction software and the YAML directory under [`config/detector/`](https://github.com/alons126/CLAS12-sample-generator/tree/dev/config/detector), using the pattern `config/detector/COATJAVA_YAML_configs_<beam-group>/<coatjava-version>/`. Only 10.0.7 YAML snapshots are currently checked in. Another release needs a reviewed YAML supplied with `--yaml` if its default file is absent. Explicit `--gcard` and `--yaml` paths override resource lookup, not software selection. Check that the selected files are compatible with the requested releases.
+COATJAVA defaults to 10.0.7. Its version independently selects the reconstruction software and the YAML directory under [`config/detector/`](https://github.com/alons126/CLAS12-sample-generator/tree/main/config/detector), using the pattern `config/detector/COATJAVA_YAML_configs_<beam-group>/<coatjava-version>/`. Only 10.0.7 YAML snapshots are currently checked in. Another release needs a reviewed YAML supplied with `--yaml` if its default file is absent. Explicit `--gcard` and `--yaml` paths override resource lookup, not software selection. Check that the selected files are compatible with the requested releases.
 
 For $E_{\mathrm{beam}}=2.07052\,\mathrm{GeV}$, the torus default is $+0.5$. For $E_{\mathrm{beam}}=4.02962\,\mathrm{GeV}$ and $5.98636\,\mathrm{GeV}$, it is $-1.0$. The worker always applies solenoid scale $-1.0$. Beam labels outside the three supported lookup groups require explicit `--gcard`, `--yaml`, and `--torus` values.
 

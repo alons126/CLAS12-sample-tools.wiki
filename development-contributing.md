@@ -1,4 +1,4 @@
-> This page is generated from [docs/development/contributing.md](https://github.com/alons126/CLAS12-sample-generator/blob/dev/docs/development/contributing.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
+> This page is generated from [docs/development/contributing.md](https://github.com/alons126/CLAS12-sample-generator/blob/main/docs/development/contributing.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
 
 # Contributing
 
@@ -10,9 +10,9 @@ Read the [architecture](concepts-architecture), the user guide for the affected 
 
 Do not casually edit external inputs:
 
-- [`src/workflows/lund-creation/external/targets.h`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/workflows/lund-creation/external/targets.h)
-- [`src/workflows/slurm-submission/external/submit_GEMC_sample.sh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/workflows/slurm-submission/external/submit_GEMC_sample.sh)
-- anything under [`config/detector/`](https://github.com/alons126/CLAS12-sample-generator/tree/dev/config/detector)
+- [`src/workflows/lund-creation/external/targets.h`](https://github.com/alons126/CLAS12-sample-generator/blob/main/src/workflows/lund-creation/external/targets.h)
+- [`src/workflows/slurm-submission/external/submit_GEMC_sample.sh`](https://github.com/alons126/CLAS12-sample-generator/blob/main/src/workflows/slurm-submission/external/submit_GEMC_sample.sh)
+- anything under [`config/detector/`](https://github.com/alons126/CLAS12-sample-generator/tree/main/config/detector)
 
 The [external-input guide](concepts-external-inputs) defines their ownership and replacement process.
 
@@ -21,7 +21,7 @@ The [external-input guide](concepts-external-inputs) defines their ownership and
 - Keep LUND configuration in `RunConfig`, source-specific event logic in its producer or adapter, and serialization/completion in `LundWriter`.
 - Keep uniform monitoring with the uniform LUND creator.
 - Keep submission resolution separate from environment loading, output actions, and the external task worker.
-- Add a new user-facing workflow as a peer under [`src/workflows/`](https://github.com/alons126/CLAS12-sample-generator/tree/dev/src/workflows) only when implementation begins.
+- Add a new user-facing workflow as a peer under [`src/workflows/`](https://github.com/alons126/CLAS12-sample-generator/tree/main/src/workflows) only when implementation begins.
 - Move code into shared support only when more than one implemented workflow needs the same real contract.
 
 Use the terms **uniform LUND creator** and **physical LUND converter** when the distinction matters. The latter converts existing truth and does not run an event generator.
@@ -47,7 +47,7 @@ Do not add build trees, generated samples, HIPO files, credentials, personal pat
 
 ## Check the Wiki
 
-Build a local generated copy with [`build_wiki.py`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/dev-tools/wiki/build_wiki.py) from the repository root:
+Build a local generated copy with [`build_wiki.py`](https://github.com/alons126/CLAS12-sample-generator/blob/main/dev-tools/wiki/build_wiki.py) from the repository root:
 
 ```bash
 wiki_preview="$(mktemp -d)"
