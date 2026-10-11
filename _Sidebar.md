@@ -34,7 +34,6 @@
 ## CONCEPTS
 
 - [Concepts and contracts](concepts-overview)
-- [Terminology](concepts-terminology)
 - [Architecture](concepts-architecture)
 - [LUND data contract and provenance](concepts-lund-data-contract)
 - [Sampling models and random numbers](concepts-sampling-models)
