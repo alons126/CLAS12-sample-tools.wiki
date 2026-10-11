@@ -1,14 +1,14 @@
-> This page is generated from [docs/create-lund/examples.md](https://github.com/alons126/CLAS12-sample-generator/blob/main/docs/create-lund/examples.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
+> This page is generated from [docs/create-lund/examples.md](https://github.com/alons126/CLAS12-sample-generator/blob/dev/docs/create-lund/examples.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
 
 # LUND-creation examples
 
 Use these as patterns. Checked-in profiles are the starting point for reviewed settings; command-line values intentionally override a profile for a particular run.
 
-Run these [`run.csh`](https://github.com/alons126/CLAS12-sample-generator/blob/main/run.csh) examples on ifarm. The script discards uncommitted edits and deletes untracked and ignored files except `build/` before starting the workflow. Commit and push development changes from your local copy first, and keep generated samples outside the ifarm repository directory. During local development, run the compiled application directly to avoid cleanup.
+Run these [`run.csh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/run.csh) examples on ifarm. The script discards uncommitted edits and deletes untracked and ignored files except `build/` before starting the workflow. Commit and push development changes from your local copy first, and keep generated samples outside the ifarm repository directory. During local development, run the compiled application directly to avoid cleanup.
 
 ## Small uniform run on ifarm
 
-This uses the profile [`uniform-enFD-2070MeV.conf`](https://github.com/alons126/CLAS12-sample-generator/blob/main/config/samples/uniform-lund-creation/uniform-enFD-2070MeV.conf):
+This uses the profile [`uniform-enFD-2070MeV.conf`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/config/samples/uniform-lund-creation/uniform-enFD-2070MeV.conf):
 
 ```tcsh
 source run.csh \
@@ -64,6 +64,6 @@ source run.csh \
     --run false
 ```
 
-For local debugging, call the built program directly. Relative paths then start from the caller's current directory; [`run.csh`](https://github.com/alons126/CLAS12-sample-generator/blob/main/run.csh) anchors workflow paths to the repository root.
+For local debugging, call the built program directly. Relative paths then start from the caller's current directory; [`run.csh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/run.csh) anchors workflow paths to the repository root.
 
 The [tutorial index](Workflow-Examples) links to command collections for the supported samples and to all-options examples for the launcher, both LUND applications, and submission. The arbitrary values in the all-options examples show syntax, not recommended production settings.

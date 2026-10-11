@@ -1,8 +1,8 @@
-> This page is generated from [docs/submit-simulation/guide.md](https://github.com/alons126/CLAS12-sample-generator/blob/main/docs/submit-simulation/guide.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
+> This page is generated from [docs/submit-simulation/guide.md](https://github.com/alons126/CLAS12-sample-generator/blob/dev/docs/submit-simulation/guide.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
 
 # Simulation submission guide
 
-After LUND creation writes its final JSON log, run submission with [`run.csh`](https://github.com/alons126/CLAS12-sample-generator/blob/main/run.csh) from a csh/tcsh login shell on ifarm. That log is the completion manifest: it tells submission which files were written and what settings created them.
+After LUND creation writes its final JSON log, run submission with [`run.csh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/run.csh) from a csh/tcsh login shell on ifarm. That log is the completion manifest: it tells submission which files were written and what settings created them.
 
 ## Preview one run
 
@@ -12,7 +12,7 @@ source run.csh \
     --lund-dir /path/to/run/lundfiles
 ```
 
-Without `--execute`, submission runs a preview. It reads the sample settings, selects and checks the GEMC and COATJAVA versions, checks the detector files, and prints the exact `sbatch` command it would use. It keeps existing output files, but creates `mchipo/` or `reconhipo/` if either directory is missing. It does not submit jobs or write a submission log.
+Without `--execute`, submission runs a preview. It reads the sample settings, selects and checks the GEMC and COATJAVA versions, checks the detector files, and prints the exact `sbatch` command it would use. It keeps existing output files, but creates `mchipo/` or `reconhipo/` if either directory is missing. It does not submit jobs or write a submission log. The printed `sbatch` command is the exact argument list used with the coordinator’s private software and sample environment; it is not a standalone reproduction command. Use the launcher command below to execute the reviewed submission instead of pasting that `sbatch` line into your login shell.
 
 Add `--execute` only after reviewing that report:
 

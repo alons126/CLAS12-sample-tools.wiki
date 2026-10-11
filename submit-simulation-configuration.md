@@ -1,4 +1,4 @@
-> This page is generated from [docs/submit-simulation/configuration.md](https://github.com/alons126/CLAS12-sample-generator/blob/main/docs/submit-simulation/configuration.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
+> This page is generated from [docs/submit-simulation/configuration.md](https://github.com/alons126/CLAS12-sample-generator/blob/dev/docs/submit-simulation/configuration.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
 
 # Submission configuration reference
 
@@ -19,6 +19,16 @@ Paths forwarded to the external worker may contain only letters, digits, `/`, `_
 The manifest supplies the exact LUND inventory and per-file event counts. The array size defaults to the number of selected files, and the shared `JOB_NEVENTS` limit defaults to the largest event count among them. `--num-jobs N` selects the first N files. `--events-per-job N` replaces the shared event limit; it does not rewrite or recount the files. A limit smaller than a file's event count leaves later events unprocessed; a larger limit does not add events to a shorter file.
 
 If the manifest says the sample used one beam energy or target, an option claiming another is rejected. You can still change the detector setup: GEMC and COATJAVA versions, a compatible target variation, GCARD, YAML, torus scale, custom clas12Tags directory, and Slurm job name. Select both software versions during submission; LUND creation does not select them.
+
+### Target variation and existing vertices
+
+For example, changing a C12 sample from the large-foil variation to the small-foil variation during submission does not move its existing LUND vertices. Creation samples vertex coordinates; submission only chooses the detector inputs used to transport those particles.
+
+The submission resolver checks target labels against the manifest, but it does not enforce compatibility between that target and a replacement variation or inspect the GCARD's target geometry. It can accept an Ar40 manifest with a carbon GCARD when the requested file exists. Explicit GCARD paths also bypass variation-based filename selection. A successful preview is not a geometry-consistency check.
+
+Compare the manifest's `target`, `gemc-target-variation`, and `target-geometry` with the selected GCARD and the [vertex distributions](concepts-sampling-models#vertex-positions). If the intended target volume requires a different vertex distribution, create new LUND input with that geometry in a different output parent. Submission does not resample or relocate vertices. Keep deliberate mismatched-geometry studies separate and record their purpose.
+
+For metadata and path restrictions shared with creation, read [names that can be submitted](create-lund-configuration#names-that-can-be-submitted). Sanitized filenames do not make otherwise invalid manifest labels acceptable.
 
 ## Submission options
 
@@ -54,13 +64,13 @@ The following options describe LUND input that has no manifest. With a manifest,
 | `--tune NAME` | Physical tune/model label; default `unknown` |
 | `--q2-cut NAME` | Physical upstream-selection label; default `unknown`, with no cut applied during submission |
 
-Use [`source run.csh --workflow submit --help`](https://github.com/alons126/CLAS12-sample-generator/blob/main/run.csh) for the live interface. [`config/submission.conf`](https://github.com/alons126/CLAS12-sample-generator/blob/main/config/submission.conf) is an example, not an automatically loaded site profile.
+Use [`source run.csh --workflow submit --help`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/run.csh) for the live interface. [`config/submission.conf`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/config/submission.conf) is an example, not an automatically loaded site profile.
 
 ## Detector defaults
 
-GEMC defaults to 5.14 because that release contains the RG-M argon target and corrected one-foil carbon target used by this code<a name="citation-1"></a>[<sup>1</sup>](#reference-1). CLAS12 GEMC detector data and available version directories are maintained in [`gemc/clas12Tags`](https://github.com/gemc/clas12Tags). GCARD defaults are selected from the manifest's target variation, beam energy, and submission-time GEMC version under [`config/detector/`](https://github.com/alons126/CLAS12-sample-generator/tree/main/config/detector), using the pattern `config/detector/GEMC_GCARDs_<beam-group>/<gemc-version>/`.
+GEMC defaults to 5.14 because that release contains the RG-M argon target and corrected one-foil carbon target used by this code<a name="citation-1"></a>[<sup>1</sup>](#reference-1). CLAS12 GEMC detector data and available version directories are maintained in [`gemc/clas12Tags`](https://github.com/gemc/clas12Tags). GCARD defaults are selected from the manifest's target variation, beam energy, and submission-time GEMC version under [`config/detector/`](https://github.com/alons126/CLAS12-sample-generator/tree/dev/config/detector), using the pattern `config/detector/GEMC_GCARDs_<beam-group>/<gemc-version>/`.
 
-COATJAVA defaults to 10.0.7. Its version independently selects the reconstruction software and the YAML directory under [`config/detector/`](https://github.com/alons126/CLAS12-sample-generator/tree/main/config/detector), using the pattern `config/detector/COATJAVA_YAML_configs_<beam-group>/<coatjava-version>/`. Only 10.0.7 YAML snapshots are currently checked in. Another release needs a reviewed YAML supplied with `--yaml` if its default file is absent. Explicit `--gcard` and `--yaml` paths override resource lookup, not software selection. Check that the selected files are compatible with the requested releases.
+COATJAVA defaults to 10.0.7. Its version independently selects the reconstruction software and the YAML directory under [`config/detector/`](https://github.com/alons126/CLAS12-sample-generator/tree/dev/config/detector), using the pattern `config/detector/COATJAVA_YAML_configs_<beam-group>/<coatjava-version>/`. Only 10.0.7 YAML snapshots are currently checked in. Another release needs a reviewed YAML supplied with `--yaml` if its default file is absent. Explicit `--gcard` and `--yaml` paths override resource lookup, not software selection. Check that the selected files are compatible with the requested releases.
 
 For $E_{\mathrm{beam}}=2.07052\,\mathrm{GeV}$, the torus default is $+0.5$. For $E_{\mathrm{beam}}=4.02962\,\mathrm{GeV}$ and $5.98636\,\mathrm{GeV}$, it is $-1.0$. The worker always applies solenoid scale $-1.0$. Beam labels outside the three supported lookup groups require explicit `--gcard`, `--yaml`, and `--torus` values.
 
@@ -111,6 +121,8 @@ When `--clas12tags-dir` is absent, GEMC uses the shared versioned clas12Tags dir
 Before GEMC, each array task prints the requested software versions, inherited module selections, and paths of `gemc` and `recon-util` to its `.out` file. This reports the job environment without requiring the `module` shell function or querying the binaries' versions. See the [worker reference](submit-simulation-worker-reference#environment-interface).
 
 Module commands in the submission report appear on one line, such as `module show gemc/5.14`, `module show coatjava/10.0.7`, and `module list`. Other copyable commands use multiline shell form.
+
+The displayed `sbatch` arguments depend on the private environment described above. They do not contain every required worker variable. Run the submission through the [launcher procedure](submit-simulation-guide#preview-one-run); copying only those arguments into the interactive shell does not reproduce it.
 
 ## LUND input without a manifest
 

@@ -1,4 +1,4 @@
-> This page is generated from [docs/create-lund/uniform.md](https://github.com/alons126/CLAS12-sample-generator/blob/main/docs/create-lund/uniform.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
+> This page is generated from [docs/create-lund/uniform.md](https://github.com/alons126/CLAS12-sample-generator/blob/dev/docs/create-lund/uniform.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
 
 # Uniform LUND creation
 
@@ -6,7 +6,7 @@ The uniform LUND creator randomly chooses particle momenta and angles within con
 
 ## Run a reviewed profile
 
-Use [`run.csh`](https://github.com/alons126/CLAS12-sample-generator/blob/main/run.csh) with the profile [`uniform-1e-5986MeV.conf`](https://github.com/alons126/CLAS12-sample-generator/blob/main/config/samples/uniform-lund-creation/uniform-1e-5986MeV.conf):
+Use [`run.csh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/run.csh) with the profile [`uniform-1e-5986MeV.conf`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/config/samples/uniform-lund-creation/uniform-1e-5986MeV.conf):
 
 ```tcsh
 source run.csh \
@@ -28,6 +28,8 @@ The profile is a text file containing the sample settings. `--events 100` replac
 | $(e,e'h)$ (`eh`) | One trigger electron followed by one selected hadron | One of the electron-hadron labels defined below |
 
 For `eh`, select `--hadron proton|neutron|pip|pim` and `--hadron-region FD|CD`. In these command-line values, `pip` means a positively charged pion ($\pi^{+}$) and `pim` means a negatively charged pion ($\pi^{-}$). `FD` means the forward-detector sampling region and `CD` means the central-detector sampling region. These names describe the generated angular range; they do not claim that GEMC or reconstruction will detect the particle.
+
+The uniform LUND creator does not generate kaon samples because kaon yields in the physical data are low. The supported hadrons are protons, neutrons, and charged pions.
 
 ### Electron-hadron labels
 
@@ -68,13 +70,15 @@ Every hadron momentum range ends at $P_{\mathrm{beam}}$. Hadron $\theta$ is unif
 
 The electron-tester, 1e, epFD, and enFD modes are the production-tested uniform modes. FD charged-pion modes and all CD modes are implemented and covered by software checks but have not completed detector-level production validation. Their profile headers retain this warning.
 
+For the scope and evidence limits of the production-tested designation, see the [campaign record guidance](development-validation#campaign-record).
+
 ## Targets and repeatability
 
 The reviewed uniform profiles use `target = Ar40`. They resolve to `target-geometry = Ar`, $A=40$, $Z=18$, and `gemc-target-variation = rgm_fall2021_Ar`. For another target, target identity and beam energy select the compatible detector variation and vertex geometry; an explicit `gemc-target-variation` override changes the resolved geometry as well. $A$ / $Z$ are separate LUND-header metadata and do not silently change geometry.
 
 The default `seed = 67890` controls particle kinematics, while `vertex-seed = 12345` controls vertex positions through a separate random stream. Nonzero seeds are repeatable when the software, complete configuration, and draw order match. [`TRandom3(0)`](https://root.cern.ch/doc/master/classTRandom3.html) requests automatic, nonrepeatable seeding, so a manifest containing zero cannot reproduce that sequence from the recorded value alone.
 
-Electron, proton, neutron, and charged-pion masses come from the external [`targets.h`](https://github.com/alons126/CLAS12-sample-generator/blob/main/src/workflows/lund-creation/external/targets.h); photon mass is exactly zero. The [LUND data contract](concepts-lund-data-contract) lists their serialized values and precision.
+Electron, proton, neutron, and charged-pion masses come from the external [`targets.h`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/workflows/lund-creation/external/targets.h); photon mass is exactly zero. The [LUND data contract](concepts-lund-data-contract) lists their serialized values and precision.
 
 ## Results
 

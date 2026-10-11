@@ -1,7 +1,7 @@
 # CLAS12 Sample Generator
 
 - [CLAS12 sample generator Wiki](Home)
-- [CLAS12 sample generator](Repository-Overview)
+- [Repository README](Repository-Overview)
 
 ## START HERE
 
@@ -9,14 +9,15 @@
 - [Dependencies and execution environments](getting-started-installation)
 - [Quickstart](getting-started-quickstart)
 - [Run directories and outputs](getting-started-outputs)
+- [Troubleshooting](getting-started-troubleshooting)
 
 ## CREATE LUND FILES
 
 - [Create LUND files](create-lund-overview)
+- [Uniform monitoring](create-lund-monitoring)
 - [Uniform LUND creation](create-lund-uniform)
 - [Physical LUND conversion](create-lund-physical)
 - [LUND-creation configuration reference](create-lund-configuration)
-- [Uniform monitoring](create-lund-monitoring)
 - [LUND-creation examples](create-lund-examples)
 - [Sample profiles](Sample-Profiles)
 

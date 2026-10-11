@@ -1,4 +1,4 @@
-> This page is generated from [docs/getting-started/outputs.md](https://github.com/alons126/CLAS12-sample-generator/blob/main/docs/getting-started/outputs.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
+> This page is generated from [docs/getting-started/outputs.md](https://github.com/alons126/CLAS12-sample-generator/blob/dev/docs/getting-started/outputs.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
 
 # Run directories and outputs
 
@@ -42,7 +42,7 @@ The generic directory formulas in configuration references use lowercase placeho
 
 Pass the parent `OUTPUT` to creation's `--output`, then pass the resulting `RUN/lundfiles` to submission's `--lund-dir`. To keep separate studies, use different output parents when their run names would match.
 
-Relative paths, such as `runs/example`, need a starting directory. With [`run.csh`](https://github.com/alons126/CLAS12-sample-generator/blob/main/run.csh), that directory is the repository root. When running a compiled application directly, it is the directory your shell is currently in. Paths in a creation profile use that same starting directory; paths in a submission config instead start at the config file's directory.
+Relative paths, such as `runs/example`, need a starting directory. With [`run.csh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/run.csh), that directory is the repository root. When running a compiled application directly, it is the directory your shell is currently in. Paths in a creation profile use that same starting directory; paths in a submission config instead start at the config file's directory.
 
 ## Output lifecycle
 
@@ -54,7 +54,7 @@ The contents appear in stages:
 | Accepted `sbatch` submission | `slurm-submission-log.json` records the accepted job ID, resolved submission, GEMC version, COATJAVA version, and Git information; HIPO output may not exist yet |
 | Completed Slurm tasks | GEMC output appears under `mchipo/`, and COATJAVA reconstruction output appears under `reconhipo/` |
 
-The final manifest name is a completion marker. A failed or interrupted creation may leave partial files and a temporary `.json.tmp` file. Do not submit those files as a completed run: normal submission needs the final manifest, and the resolver rejects input with only a temporary manifest. A separate [manual-input interface](submit-simulation-configuration#lund-input-without-a-manifest) supports independently prepared files without a manifest; it does not establish that an interrupted creation succeeded. The [LUND data contract](concepts-lund-data-contract) defines the text records and manifest fields.
+The final manifest name is a completion marker for the program’s checked stages. Uniform PDF/PNG exports also need [separate inspection](create-lund-monitoring#check-monitoring-output). A failed or interrupted creation may leave partial files and a temporary `.json.tmp` file. Do not submit those files as a completed run: normal submission needs the final manifest, and the resolver rejects input with only a temporary manifest. A separate [manual-input interface](submit-simulation-configuration#lund-input-without-a-manifest) supports independently prepared files without a manifest; it does not establish that an interrupted creation succeeded. The [LUND data contract](concepts-lund-data-contract) defines the text records and manifest fields.
 
 If creation finds the same `RUN/` directory, it warns, deletes that directory and everything inside it, then recreates it. Submission deletes less: preview keeps existing files, while `--execute` deletes and recreates only `mchipo/` and `reconhipo/`. It leaves `lundfiles/` untouched. Read the [submission guide](submit-simulation-guide) before replacing earlier simulation output.
 

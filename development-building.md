@@ -1,8 +1,8 @@
-> This page is generated from [docs/development/building.md](https://github.com/alons126/CLAS12-sample-generator/blob/main/docs/development/building.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
+> This page is generated from [docs/development/building.md](https://github.com/alons126/CLAS12-sample-generator/blob/dev/docs/development/building.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
 
 # Developer build reference
 
-Use direct CMake builds for source development. Normal ifarm operation uses [`run.csh`](https://github.com/alons126/CLAS12-sample-generator/blob/main/run.csh), which reads [`config/run.json`](https://github.com/alons126/CLAS12-sample-generator/blob/main/config/run.json) and builds LUND applications automatically.
+Use direct CMake builds for source development. Normal ifarm operation uses [`run.csh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/run.csh), which reads [`config/run.json`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/config/run.json) and builds LUND applications automatically.
 
 ## Fresh Debug build
 
