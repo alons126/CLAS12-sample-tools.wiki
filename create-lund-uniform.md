@@ -1,4 +1,4 @@
-> This page is generated from [docs/create-lund/uniform.md](https://github.com/alons126/CLAS12-sample-tools/blob/main/docs/create-lund/uniform.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
+> This page is generated from [docs/create-lund/uniform.md](https://github.com/alons126/CLAS12-sample-tools/blob/dev/docs/create-lund/uniform.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
 
 # Uniform LUND creation
 
@@ -6,7 +6,7 @@ The uniform LUND creator randomly chooses particle momenta and angles within con
 
 ## Run a reviewed profile
 
-Use [`run.csh`](https://github.com/alons126/CLAS12-sample-tools/blob/main/run.csh) with the profile [`uniform-1e-5986MeV.conf`](https://github.com/alons126/CLAS12-sample-tools/blob/main/config/samples/uniform-lund-creation/uniform-1e-5986MeV.conf):
+Use [`run.csh`](https://github.com/alons126/CLAS12-sample-tools/blob/dev/run.csh) with the profile [`uniform-1e-5986MeV.conf`](https://github.com/alons126/CLAS12-sample-tools/blob/dev/config/samples/uniform-lund-creation/uniform-1e-5986MeV.conf):
 
 ```tcsh
 source run.csh \
@@ -78,7 +78,7 @@ The reviewed uniform profiles use `target = Ar40`. They resolve to `target-geome
 
 The default `seed = 67890` controls particle kinematics, while `vertex-seed = 12345` controls vertex positions through a separate random stream. Nonzero seeds are repeatable when the software, complete configuration, and draw order match. [`TRandom3(0)`](https://root.cern.ch/doc/master/classTRandom3.html) requests automatic, nonrepeatable seeding, so a LUND creation log containing zero cannot reproduce that sequence from the recorded value alone.
 
-Electron, proton, neutron, and charged-pion masses come from the external [`targets.h`](https://github.com/alons126/CLAS12-sample-tools/blob/main/src/workflows/lund-creation/external/targets.h); photon mass is exactly zero. The [LUND data contract](concepts-lund-data-contract) lists their serialized values and precision.
+Electron, proton, neutron, and charged-pion masses come from the external [`targets.h`](https://github.com/alons126/CLAS12-sample-tools/blob/dev/src/workflows/lund-creation/external/targets.h); photon mass is exactly zero. The [LUND data contract](concepts-lund-data-contract) lists their serialized values and precision.
 
 ## Results
 

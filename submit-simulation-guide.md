@@ -1,8 +1,8 @@
-> This page is generated from [docs/submit-simulation/guide.md](https://github.com/alons126/CLAS12-sample-tools/blob/main/docs/submit-simulation/guide.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
+> This page is generated from [docs/submit-simulation/guide.md](https://github.com/alons126/CLAS12-sample-tools/blob/dev/docs/submit-simulation/guide.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
 
 # Simulation submission guide
 
-After the LUND application writes its final LUND creation log, run submission with [`run.csh`](https://github.com/alons126/CLAS12-sample-tools/blob/main/run.csh) from a csh/tcsh login shell on ifarm. The LUND creation log is the final JSON file that tells submission which files were written and what settings created them.
+After the LUND application writes its final LUND creation log, run submission with [`run.csh`](https://github.com/alons126/CLAS12-sample-tools/blob/dev/run.csh) from a csh/tcsh login shell on ifarm. The LUND creation log is the final JSON file that tells submission which files were written and what settings created them.
 
 ## Preview one run
 

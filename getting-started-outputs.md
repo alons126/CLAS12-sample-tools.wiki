@@ -1,4 +1,4 @@
-> This page is generated from [docs/getting-started/outputs.md](https://github.com/alons126/CLAS12-sample-tools/blob/main/docs/getting-started/outputs.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
+> This page is generated from [docs/getting-started/outputs.md](https://github.com/alons126/CLAS12-sample-tools/blob/dev/docs/getting-started/outputs.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
 
 # Run directories and outputs
 
@@ -44,7 +44,7 @@ The beam label names sample directories and files. The detector lookup group sel
 
 Pass the parent `OUTPUT` to creation's `--output`, then pass the resulting `RUN/lundfiles` to submission's `--lund-dir`. To keep separate studies, use different output parents when their run names would match.
 
-Relative paths, such as `runs/example`, need a starting directory. With [`run.csh`](https://github.com/alons126/CLAS12-sample-tools/blob/main/run.csh), that directory is the repository root. When running a compiled application directly, it is the directory your shell is currently in. Paths in a creation profile use that same starting directory; paths in a submission config instead start at the config file's directory.
+Relative paths, such as `runs/example`, need a starting directory. With [`run.csh`](https://github.com/alons126/CLAS12-sample-tools/blob/dev/run.csh), that directory is the repository root. When running a compiled application directly, it is the directory your shell is currently in. Paths in a creation profile use that same starting directory; paths in a submission config instead start at the config file's directory.
 
 ## Output lifecycle
 

@@ -1,4 +1,4 @@
-> This page is generated from [docs/development/index.md](https://github.com/alons126/CLAS12-sample-tools/blob/main/docs/development/index.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
+> This page is generated from [docs/development/index.md](https://github.com/alons126/CLAS12-sample-tools/blob/dev/docs/development/index.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
 
 # Development guide
 

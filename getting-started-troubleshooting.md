@@ -1,8 +1,8 @@
-> This page is generated from [docs/getting-started/troubleshooting.md](https://github.com/alons126/CLAS12-sample-tools/blob/main/docs/getting-started/troubleshooting.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
+> This page is generated from [docs/getting-started/troubleshooting.md](https://github.com/alons126/CLAS12-sample-tools/blob/dev/docs/getting-started/troubleshooting.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
 
 # Troubleshooting
 
-Start with the last error diagnostic and the phase that printed it. Do not repeatedly source [`run.csh`](https://github.com/alons126/CLAS12-sample-tools/blob/main/run.csh) to diagnose missing software: it can clean the disposable checkout before the selected workflow fails. Use the read-only [prerequisite checks](getting-started-installation#verify-prerequisites) and [ifarm command checks](submit-simulation-ifarm-environment#check-commands-before-launching) first.
+Start with the last error diagnostic and the phase that printed it. Do not repeatedly source [`run.csh`](https://github.com/alons126/CLAS12-sample-tools/blob/dev/run.csh) to diagnose missing software: it can clean the disposable checkout before the selected workflow fails. Use the read-only [prerequisite checks](getting-started-installation#verify-prerequisites) and [ifarm command checks](submit-simulation-ifarm-environment#check-commands-before-launching) first.
 
 Messages that mention a "manifest" refer to the [LUND creation log](concepts-lund-data-contract#lund-creation-log), `lund-creation-log.json`.
 

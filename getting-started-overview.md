@@ -1,4 +1,4 @@
-> This page is generated from [docs/getting-started/index.md](https://github.com/alons126/CLAS12-sample-tools/blob/main/docs/getting-started/index.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
+> This page is generated from [docs/getting-started/index.md](https://github.com/alons126/CLAS12-sample-tools/blob/dev/docs/getting-started/index.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
 
 # Getting started
 

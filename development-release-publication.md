@@ -1,4 +1,4 @@
-> This page is generated from [docs/development/release-publication.md](https://github.com/alons126/CLAS12-sample-tools/blob/main/docs/development/release-publication.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
+> This page is generated from [docs/development/release-publication.md](https://github.com/alons126/CLAS12-sample-tools/blob/dev/docs/development/release-publication.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
 
 # Preparing a publication PR
 
@@ -6,11 +6,11 @@ For example, run **Prepare release candidate** after a change reaches `dev`. The
 
 The action runs only when requested through **Run workflow**. A local commit or a push to `dev` does not start it automatically.
 
-For example, `project(CLAS12SampleTools VERSION 1.0.1 LANGUAGES CXX)` in the top-level [`CMakeLists.txt`](https://github.com/alons126/CLAS12-sample-tools/blob/main/CMakeLists.txt) produces the PR title **Publish release candidate v1.0.1**. The description records code version `1.0.1` and the source commit. The action reads the version that CMake evaluated when configuring the validated publication snapshot; creating or updating the PR uses that same value. It does not create a version tag or GitHub release. Change the CMake version before committing the next version to `dev`. If CMake does not provide a numeric version, validation fails before publication.
+For example, `project(CLAS12SampleTools VERSION 1.0.1 LANGUAGES CXX)` in the top-level [`CMakeLists.txt`](https://github.com/alons126/CLAS12-sample-tools/blob/dev/CMakeLists.txt) produces the PR title **Publish release candidate v1.0.1**. The description records code version `1.0.1` and the source commit. The action reads the version that CMake evaluated when configuring the validated publication snapshot; creating or updating the PR uses that same value. It does not create a version tag or GitHub release. Change the CMake version before committing the next version to `dev`. If CMake does not provide a numeric version, validation fails before publication.
 
 ## Files included in the PR
 
-The action exports only committed files. It applies [the publication exclusion list](https://github.com/alons126/CLAS12-sample-tools/blob/main/.github/release-excludes.txt) to that export before building it. The list excludes repository instruction files, historical source directories, historical notes, submodule declarations, and test implementations and fixtures. No submodules are downloaded. A submodule outside the historical source directory stops publication so its dependency can be reviewed explicitly.
+The action exports only committed files. It applies [the publication exclusion list](https://github.com/alons126/CLAS12-sample-tools/blob/dev/.github/release-excludes.txt) to that export before building it. The list excludes repository instruction files, historical source directories, historical notes, submodule declarations, and test implementations and fixtures. No submodules are downloaded. A submodule outside the historical source directory stops publication so its dependency can be reviewed explicitly.
 
 Application code, configuration, detector resources, tutorials, and developer documentation remain included. The external geometry header remains included because both LUND applications use it. The wiki builder and its action remain included because they publish the manual. Editor settings also remain included; add a specific exclusion if they should stay only on `dev`.
 
@@ -18,11 +18,11 @@ The exclusion list uses rsync patterns. A leading `/` selects a path at the repo
 
 ## One-time setup
 
-GitHub requires a manually triggered workflow to exist on the default branch before it can be dispatched. Submit a small setup PR containing [the workflow](https://github.com/alons126/CLAS12-sample-tools/blob/main/.github/workflows/prepare-release.yml) and its exclusion list into `main` first. Keep identical copies on `dev`, which supplies the publication files. The setup PR does not need the application changes. See GitHub's [manual workflow instructions](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow).
+GitHub requires a manually triggered workflow to exist on the default branch before it can be dispatched. Submit a small setup PR containing [the workflow](https://github.com/alons126/CLAS12-sample-tools/blob/dev/.github/workflows/prepare-release.yml) and its exclusion list into `main` first. Keep identical copies on `dev`, which supplies the publication files. The setup PR does not need the application changes. See GitHub's [manual workflow instructions](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow).
 
 Under **Settings → Actions → General → Workflow permissions**, enable **Allow GitHub Actions to create and approve pull requests**. The publication job requests repository-content and pull-request write permissions; the validation job has read permission. Repository or organization rules must permit writes to `release-candidate`. See GitHub's [Actions settings reference](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository).
 
-Reserve `release-candidate` for this action. The action refuses to replace an existing branch unless its last commit has the action's `Release candidate from ` subject prefix. Do not add manual commits there. Change `dev` and run the action again instead.
+Reserve `release-candidate` for this action. The action refuses to replace an existing branch unless its last commit uses `v<version> from <commit>`, with a numeric CMake version and the full source commit hash. It also accepts the earlier `Release candidate from ` subject prefix so existing candidates can still be updated. Do not add manual commits there. Change `dev` and run the action again instead.
 
 ## Run and review
 
@@ -35,6 +35,8 @@ Reserve `release-candidate` for this action. The action refuses to replace an ex
 The publication commit is based on `main`, rather than on the development commits. Git history on `main` therefore receives the filtered snapshot without adding the development branch's history. Files removed from a new snapshot may still exist in older history already on `main`; this action does not rewrite that history.
 
 ## Repeated runs and failures
+
+The candidate commit message is `v<version> from <commit>`, for example `v1.0.1 from db30d2e5871bcde67a0399d6c245f801d423c5ff`. The version and full commit hash come from the validated `dev` snapshot. GitHub’s squash-merge message can still be edited separately when merging the PR.
 
 The action creates one publication commit on the current `main` and replaces the remote `release-candidate` branch using `--force-with-lease`. This Git option permits replacement only if the remote branch still has the commit observed by the action. If another writer changes it, the push fails rather than discarding that change. Replacing the candidate removes earlier candidate commits from that branch; their source commits remain on `dev`.
 
