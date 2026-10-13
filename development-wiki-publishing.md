@@ -1,4 +1,4 @@
-> This page is generated from [docs/development/wiki-publishing.md](https://github.com/alons126/CLAS12-sample-tools/blob/dev/docs/development/wiki-publishing.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
+> This page is generated from [docs/development/wiki-publishing.md](https://github.com/alons126/CLAS12-sample-tools/blob/main/docs/development/wiki-publishing.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
 
 # Publishing the GitHub Wiki
 
@@ -8,10 +8,10 @@ Never edit a generated Wiki page directly. Change the repository source and let 
 
 ## What is published
 
-[`dev-tools/wiki/build_wiki.py`](https://github.com/alons126/CLAS12-sample-tools/blob/dev/dev-tools/wiki/build_wiki.py) collects:
+[`dev-tools/wiki/build_wiki.py`](https://github.com/alons126/CLAS12-sample-tools/blob/main/dev-tools/wiki/build_wiki.py) collects:
 
 - [`README.md`](Repository-Overview);
-- every non-ignored Markdown page under [`docs/`](https://github.com/alons126/CLAS12-sample-tools/tree/dev/docs), matching `docs/**/*.md`;
+- every non-ignored Markdown page under [`docs/`](https://github.com/alons126/CLAS12-sample-tools/tree/main/docs), matching `docs/**/*.md`;
 - [`tutorials/README.md`](Workflow-Examples);
 - [`config/samples/README.md`](Sample-Profiles); and
 - [`config/run.json.md`](Launcher-Settings).
@@ -38,11 +38,11 @@ The builder checks local link targets, mapped Wiki pages, page-name collisions, 
 
 ## GitHub publication
 
-The [`Publish documentation wiki` action](https://github.com/alons126/CLAS12-sample-tools/blob/dev/.github/workflows/publish-wiki.yml) checks documentation-related pull requests. When files covered by the action's filters reach `dev` or `main`, it builds the Wiki from that repository and branch, copies the generated pages into GitHub's separate `<repository>.wiki.git` repository, and pushes them if they changed. Links use the repository running the action, so a fork does not need to replace a hard-coded repository URL.
+The [`Publish documentation wiki` action](https://github.com/alons126/CLAS12-sample-tools/blob/main/.github/workflows/publish-wiki.yml) checks documentation-related pull requests. When files covered by the action's filters reach `dev` or `main`, it builds the Wiki from that repository and branch, copies the generated pages into GitHub's separate `<repository>.wiki.git` repository, and pushes them if they changed. Links use the repository running the action, so a fork does not need to replace a hard-coded repository URL.
 
 Publication synchronizes the entire Wiki checkout to the generated tree, preserving only `.git`. Unlike the local builder's Markdown-only cleanup, this synchronization also removes unrelated files and directories. Do not store hand-edited pages or assets only in the Wiki checkout.
 
-The footer reports the local checkout commit, its commit date, whether local changes were present, and the branch selected for source links. The link branch does not select or check out the files being rendered. A local preview with edits explicitly says it differs from its recorded commit; an exported tree without a commit reports unavailable identity. The commit date is not a publication timestamp. Open the [publication workflow](https://github.com/alons126/CLAS12-sample-tools/blob/dev/.github/workflows/publish-wiki.yml) in GitHub Actions to inspect publication run times.
+The footer reports the local checkout commit, its commit date, whether local changes were present, and the branch selected for source links. The link branch does not select or check out the files being rendered. A local preview with edits explicitly says it differs from its recorded commit; an exported tree without a commit reports unavailable identity. The commit date is not a publication timestamp. Open the [publication workflow](https://github.com/alons126/CLAS12-sample-tools/blob/main/.github/workflows/publish-wiki.yml) in GitHub Actions to inspect publication run times.
 
 There is one Wiki per repository, not one per branch. Publications from `dev` and `main` replace the same pages; the last successful publication determines which branch's documentation and source links readers see. A code-only push does not trigger this workflow. If source changes move automatically linked function definitions without changing documentation, run the action manually to refresh their line links.
 

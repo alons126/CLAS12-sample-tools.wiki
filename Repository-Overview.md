@@ -1,4 +1,4 @@
-> This page is generated from [README.md](https://github.com/alons126/CLAS12-sample-tools/blob/dev/README.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
+> This page is generated from [README.md](https://github.com/alons126/CLAS12-sample-tools/blob/main/README.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
 
 # CLAS12 sample tools
 
@@ -17,7 +17,7 @@ The submitted jobs produce reconstructed [HIPO](https://github.com/gavalian/hipo
 
 The [code Wiki](Home) is the user and developer manual. Its [home page](Home) gives separate reading paths for running the software and extending it.
 
-For a small uniform run on ifarm, use the profile [`uniform-1e-5986MeV.conf`](https://github.com/alons126/CLAS12-sample-tools/blob/dev/config/samples/uniform-lund-creation/uniform-1e-5986MeV.conf). A profile is a text file containing the sample settings:
+For a small uniform run on ifarm, use the profile [`uniform-1e-5986MeV.conf`](https://github.com/alons126/CLAS12-sample-tools/blob/main/config/samples/uniform-lund-creation/uniform-1e-5986MeV.conf). A profile is a text file containing the sample settings:
 
 ```tcsh
 source run.csh \
@@ -28,7 +28,7 @@ source run.csh \
     --output /path/to/quickstart-output
 ```
 
-Use [`run.csh`](https://github.com/alons126/CLAS12-sample-tools/blob/dev/run.csh) in an ifarm clone of the repository used for running code, not editing it. Edit the code locally, then update the ifarm checkout through Git. Before running the selected workflow, the script discards uncommitted edits to files tracked by Git and deletes files Git does not track, including ignored files. It preserves the `build/` directory, then updates the code from Git and builds when needed. It checks the full sample settings only afterward, so an invalid command can still clean the checkout before failing.
+Use [`run.csh`](https://github.com/alons126/CLAS12-sample-tools/blob/main/run.csh) in an ifarm clone of the repository used for running code, not editing it. Edit the code locally, then update the ifarm checkout through Git. Before running the selected workflow, the script discards uncommitted edits to files tracked by Git and deletes files Git does not track, including ignored files. It preserves the `build/` directory, then updates the code from Git and builds when needed. It checks the full sample settings only afterward, so an invalid command can still clean the checkout before failing.
 
 Commit and push development changes from your local clone first. Store generated samples outside the ifarm repository directory so the next cleanup cannot delete them. For local development, build with CMake and run the compiled applications directly; those commands do not clean or update the checkout.
 
@@ -48,9 +48,9 @@ Useful entry points:
 - [Create LUND files](create-lund-overview)
 - [Submit simulation](submit-simulation-overview)
 - [Architecture](concepts-architecture)
-- [Contributing](https://github.com/alons126/CLAS12-sample-tools/blob/dev/CONTRIBUTING.md)
+- [Contributing](https://github.com/alons126/CLAS12-sample-tools/blob/main/CONTRIBUTING.md)
 
-The longer command collections under [`tutorials/`](https://github.com/alons126/CLAS12-sample-tools/tree/dev/tutorials) demonstrate every public option. Historical implementations are preserved in the `legacy-code-archive` tag and are not part of the current manual.
+The longer command collections under [`tutorials/`](https://github.com/alons126/CLAS12-sample-tools/tree/main/tutorials) demonstrate every public option. Historical implementations are preserved in the `legacy-code-archive` tag and are not part of the current manual.
 
 ## References
 

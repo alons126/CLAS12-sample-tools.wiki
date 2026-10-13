@@ -1,4 +1,4 @@
-> This page is generated from [docs/submit-simulation/verification.md](https://github.com/alons126/CLAS12-sample-tools/blob/dev/docs/submit-simulation/verification.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
+> This page is generated from [docs/submit-simulation/verification.md](https://github.com/alons126/CLAS12-sample-tools/blob/main/docs/submit-simulation/verification.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
 
 # Follow jobs and verify output
 
@@ -36,7 +36,7 @@ After tasks finish, possible failure indicators are:
 - Missing expected files in `RUN/mchipo/` or `RUN/reconhipo/`, or both.
 - A failure state or nonzero exit code for a finished task in Slurm accounting, where available.
 
-Inspect the affected task's `.out` and `.err` files and any available dashboard diagnostics to find what went wrong. The default farm-output location, `/u/scifarm/farm_out/<username>`, is indicated in [`submit_GEMC_sample.sh`](https://github.com/alons126/CLAS12-sample-tools/blob/dev/src/workflows/slurm-submission/external/submit_GEMC_sample.sh) as `/farm_out/<username>`; both paths refer to the same directory. Explicitly, the script sets the destinations for the `.out` and `.err` files with:
+Inspect the affected task's `.out` and `.err` files and any available dashboard diagnostics to find what went wrong. The default farm-output location, `/u/scifarm/farm_out/<username>`, is indicated in [`submit_GEMC_sample.sh`](https://github.com/alons126/CLAS12-sample-tools/blob/main/src/workflows/slurm-submission/external/submit_GEMC_sample.sh) as `/farm_out/<username>`; both paths refer to the same directory. Explicitly, the script sets the destinations for the `.out` and `.err` files with:
 
 ```shell
 #SBATCH --output=/farm_out/%u/%x-%j-%N.out
