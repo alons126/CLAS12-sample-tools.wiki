@@ -1,4 +1,4 @@
-> This page is generated from [docs/create-lund/physical.md](https://github.com/alons126/CLAS12-sample-generator/blob/dev/docs/create-lund/physical.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
+> This page is generated from [docs/create-lund/physical.md](https://github.com/alons126/CLAS12-sample-tools/blob/dev/docs/create-lund/physical.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
 
 # Physical LUND conversion
 
@@ -6,7 +6,7 @@ The physical LUND converter copies supported particles from existing event-gener
 
 ## Convert GENIE GST input
 
-Use [`run.csh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/run.csh) with the profile [`genie-gst.conf`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/config/samples/physical-lund-creation/genie-gst.conf):
+Use [`run.csh`](https://github.com/alons126/CLAS12-sample-tools/blob/dev/run.csh) with the profile [`genie-gst.conf`](https://github.com/alons126/CLAS12-sample-tools/blob/dev/config/samples/physical-lund-creation/genie-gst.conf):
 
 ```tcsh
 source run.csh \

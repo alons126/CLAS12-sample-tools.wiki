@@ -1,6 +1,6 @@
-> This page is generated from [README.md](https://github.com/alons126/CLAS12-sample-generator/blob/dev/README.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
+> This page is generated from [README.md](https://github.com/alons126/CLAS12-sample-tools/blob/dev/README.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
 
-# CLAS12 sample generator
+# CLAS12 sample tools
 
 This code prepares CLAS12<a name="citation-1"></a>[<sup>1</sup>](#reference-1) simulation samples for the [e4ν collaboration](https://e4nu.org). First, it writes particles' momenta and vertex coordinates (the event's position in the target) to [LUND text files](https://gemc.jlab.org/gemc/html/documentation/generator/lund.html). These are truth-level particles: the particles before detector simulation. In a separate step, it submits jobs that run GEMC<a name="citation-2"></a>[<sup>2</sup>](#reference-2) detector simulation and COATJAVA<a name="citation-3"></a>[<sup>3</sup>](#reference-3) reconstruction. GEMC simulates the detector response; reconstruction uses that response to determine the measured particles.
 
@@ -17,7 +17,7 @@ The submitted jobs produce reconstructed [HIPO](https://github.com/gavalian/hipo
 
 The [code Wiki](Home) is the user and developer manual. Its [home page](Home) gives separate reading paths for running the software and extending it.
 
-For a small uniform run on ifarm, use the profile [`uniform-1e-5986MeV.conf`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/config/samples/uniform-lund-creation/uniform-1e-5986MeV.conf). A profile is a text file containing the sample settings:
+For a small uniform run on ifarm, use the profile [`uniform-1e-5986MeV.conf`](https://github.com/alons126/CLAS12-sample-tools/blob/dev/config/samples/uniform-lund-creation/uniform-1e-5986MeV.conf). A profile is a text file containing the sample settings:
 
 ```tcsh
 source run.csh \
@@ -28,7 +28,7 @@ source run.csh \
     --output /path/to/quickstart-output
 ```
 
-Use [`run.csh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/run.csh) in an ifarm clone of the repository used for running code, not editing it. Edit the code locally, then update the ifarm checkout through Git. Before running the selected workflow, the script discards uncommitted edits to files tracked by Git and deletes files Git does not track, including ignored files. It preserves the `build/` directory, then updates the code from Git and builds when needed. It checks the full sample settings only afterward, so an invalid command can still clean the checkout before failing.
+Use [`run.csh`](https://github.com/alons126/CLAS12-sample-tools/blob/dev/run.csh) in an ifarm clone of the repository used for running code, not editing it. Edit the code locally, then update the ifarm checkout through Git. Before running the selected workflow, the script discards uncommitted edits to files tracked by Git and deletes files Git does not track, including ignored files. It preserves the `build/` directory, then updates the code from Git and builds when needed. It checks the full sample settings only afterward, so an invalid command can still clean the checkout before failing.
 
 Commit and push development changes from your local clone first. Store generated samples outside the ifarm repository directory so the next cleanup cannot delete them. For local development, build with CMake and run the compiled applications directly; those commands do not clean or update the checkout.
 
@@ -48,9 +48,9 @@ Useful entry points:
 - [Create LUND files](create-lund-overview)
 - [Submit simulation](submit-simulation-overview)
 - [Architecture](concepts-architecture)
-- [Contributing](https://github.com/alons126/CLAS12-sample-generator/blob/dev/CONTRIBUTING.md)
+- [Contributing](https://github.com/alons126/CLAS12-sample-tools/blob/dev/CONTRIBUTING.md)
 
-The longer command collections under [`tutorials/`](https://github.com/alons126/CLAS12-sample-generator/tree/dev/tutorials) demonstrate every public option. Historical implementations are preserved in the `legacy-code-archive` tag and are not part of the current manual.
+The longer command collections under [`tutorials/`](https://github.com/alons126/CLAS12-sample-tools/tree/dev/tutorials) demonstrate every public option. Historical implementations are preserved in the `legacy-code-archive` tag and are not part of the current manual.
 
 ## References
 

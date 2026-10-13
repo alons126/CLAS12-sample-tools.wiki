@@ -1,4 +1,4 @@
-> This page is generated from [docs/submit-simulation/ifarm-environment.md](https://github.com/alons126/CLAS12-sample-generator/blob/dev/docs/submit-simulation/ifarm-environment.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
+> This page is generated from [docs/submit-simulation/ifarm-environment.md](https://github.com/alons126/CLAS12-sample-tools/blob/dev/docs/submit-simulation/ifarm-environment.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
 
 # Ifarm environment and checkout model
 
@@ -50,7 +50,7 @@ Use the [version checks](getting-started-installation#verify-prerequisites) for 
 
 ### Scheduler resources
 
-The [worker script](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/workflows/slurm-submission/external/submit_GEMC_sample.sh) supplies these Slurm directives for every task:
+The [worker script](https://github.com/alons126/CLAS12-sample-tools/blob/dev/src/workflows/slurm-submission/external/submit_GEMC_sample.sh) supplies these Slurm directives for every task:
 
 | Resource | Worker setting |
 | --- | --- |
@@ -67,13 +67,13 @@ If Slurm rejects the account or partition, contact site support or the collabora
 
 ## Disposable checkout
 
-Use the ifarm repository copy to run code, not to keep development edits. Before a normal workflow starts, [`run.csh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/run.csh) checks the repository location, deletes untracked and ignored files except `build/`, discards uncommitted edits to tracked files, and pulls the configured Git branch. It updates external repositories, called submodules, only when `.gitmodules` declares them. The published application files do not require that file or any submodule checkout.
+Use the ifarm repository copy to run code, not to keep development edits. Before a normal workflow starts, [`run.csh`](https://github.com/alons126/CLAS12-sample-tools/blob/dev/run.csh) checks the repository location, deletes untracked and ignored files except `build/`, discards uncommitted edits to tracked files, and pulls the configured Git branch. It updates external repositories, called submodules, only when `.gitmodules` declares them. The published application files do not require that file or any submodule checkout.
 
 For example, an untracked profile you saved inside the ifarm checkout can be deleted before the workflow tries to read it. A custom build directory is also deleted unless it is inside `build/`. Keep the only copy of valuable code, configuration, and output elsewhere.
 
-Place LUND and HIPO data on shared storage outside the checkout. Commit and push valuable repository changes before invoking [`run.csh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/run.csh).
+Place LUND and HIPO data on shared storage outside the checkout. Commit and push valuable repository changes before invoking [`run.csh`](https://github.com/alons126/CLAS12-sample-tools/blob/dev/run.csh).
 
-The cleanup can happen even when the requested workflow later fails its checks. Only a few checks run first: bare [`source run.csh --help`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/run.csh) returns without cleanup or updating, and submission help and argument-syntax checks run early when `--workflow submit` (or `--workflow=submit`) is the first option. Full input and sample-setting checks run after cleanup and updating. Forwarded LUND help (`-- --help`) also runs afterward. In a development checkout, use the compiled application's `--help` directly.
+The cleanup can happen even when the requested workflow later fails its checks. Only a few checks run first: bare [`source run.csh --help`](https://github.com/alons126/CLAS12-sample-tools/blob/dev/run.csh) returns without cleanup or updating, and submission help and argument-syntax checks run early when `--workflow submit` (or `--workflow=submit`) is the first option. Full input and sample-setting checks run after cleanup and updating. Forwarded LUND help (`-- --help`) also runs afterward. In a development checkout, use the compiled application's `--help` directly.
 
 Use a csh/tcsh login shell:
 
@@ -83,7 +83,7 @@ source run.csh \
     --lund-dir /path/to/run/lundfiles
 ```
 
-Bash users must first ensure the required environment variables and command paths are present in the child tcsh environment. They may execute [`./run.csh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/run.csh) when tcsh is installed, but must not source csh syntax into Bash.
+Bash users must first ensure the required environment variables and command paths are present in the child tcsh environment. They may execute [`./run.csh`](https://github.com/alons126/CLAS12-sample-tools/blob/dev/run.csh) when tcsh is installed, but must not source csh syntax into Bash.
 
 ## Run from another directory
 
@@ -92,7 +92,7 @@ When the shell is not in the repository root, point the launcher to the checkout
 ```tcsh
 unset CLAS12_SAMPLES_DIR
 unsetenv CLAS12_SAMPLES_DIR
-setenv CLAS12_SAMPLES_DIR /path/to/CLAS12-sample-generator
+setenv CLAS12_SAMPLES_DIR /path/to/CLAS12-sample-tools
 source "$CLAS12_SAMPLES_DIR/run.csh" \
     --workflow submit \
     --lund-dir /path/to/run/lundfiles

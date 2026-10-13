@@ -1,4 +1,4 @@
-> This page is generated from [docs/submit-simulation/index.md](https://github.com/alons126/CLAS12-sample-generator/blob/dev/docs/submit-simulation/index.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
+> This page is generated from [docs/submit-simulation/index.md](https://github.com/alons126/CLAS12-sample-tools/blob/dev/docs/submit-simulation/index.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
 
 # Submit GEMC and reconstruction jobs
 

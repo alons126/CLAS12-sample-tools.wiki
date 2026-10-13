@@ -1,4 +1,4 @@
-> This page is generated from [docs/getting-started/quickstart.md](https://github.com/alons126/CLAS12-sample-generator/blob/dev/docs/getting-started/quickstart.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
+> This page is generated from [docs/getting-started/quickstart.md](https://github.com/alons126/CLAS12-sample-tools/blob/dev/docs/getting-started/quickstart.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
 
 # Quickstart
 
@@ -6,7 +6,7 @@ Start with the [environment setup and prerequisite checks](getting-started-insta
 
 ## Create uniform LUND files on ifarm
 
-From a csh/tcsh login shell in the repository root, select the profile [`uniform-1e-5986MeV.conf`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/config/samples/uniform-lund-creation/uniform-1e-5986MeV.conf):
+From a csh/tcsh login shell in the repository root, select the profile [`uniform-1e-5986MeV.conf`](https://github.com/alons126/CLAS12-sample-tools/blob/dev/config/samples/uniform-lund-creation/uniform-1e-5986MeV.conf):
 
 ```tcsh
 source run.csh \
@@ -19,7 +19,7 @@ source run.csh \
 
 The final run directory is `/path/to/quickstart-output/Uniform__1e__5986MeV`. The uniform LUND creator prints that resolved path before replacing or writing it.
 
-Before running the workflow, [`run.csh`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/run.csh) discards uncommitted edits to tracked files and deletes untracked and ignored files, except `build/`. It then pulls the configured Git branch. If `.gitmodules` exists, it also updates the external repositories declared there, called submodules. A checkout without that file skips this step and uses its own application files. Commit and push development changes from your local copy first. Keep generated samples outside the ifarm repository directory so cleanup cannot delete them.
+Before running the workflow, [`run.csh`](https://github.com/alons126/CLAS12-sample-tools/blob/dev/run.csh) discards uncommitted edits to tracked files and deletes untracked and ignored files, except `build/`. It then pulls the configured Git branch. If `.gitmodules` exists, it also updates the external repositories declared there, called submodules. A checkout without that file skips this step and uses its own application files. Commit and push development changes from your local copy first. Keep generated samples outside the ifarm repository directory so cleanup cannot delete them.
 
 ## Run locally during development
 
@@ -34,7 +34,7 @@ build/debug/apps/uniform-lund-creator \
 
 For physical input, use electron-scattering GST with upstream neutral-pion decays, as described in the [physical-input contract](create-lund-physical#selection-and-translation). The command below describes $\mathrm{Ar}^{40}$ at 5.98636 GeV with an upstream minimum $Q^2$ of 0.40 GeV². Use it only for input matching those values, or change all three to match your dataset. The physical LUND converter does not verify those assertions against GST truth. Changing only the beam energy does not change an explicit profile `q2-cut`.
 
-To copy those particles, select the profile [`genie-gst.conf`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/config/samples/physical-lund-creation/genie-gst.conf):
+To copy those particles, select the profile [`genie-gst.conf`](https://github.com/alons126/CLAS12-sample-tools/blob/dev/config/samples/physical-lund-creation/genie-gst.conf):
 
 ```bash
 build/debug/apps/event-generator-to-lund-converter \

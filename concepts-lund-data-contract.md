@@ -1,4 +1,4 @@
-> This page is generated from [docs/concepts/lund-data-contract.md](https://github.com/alons126/CLAS12-sample-generator/blob/dev/docs/concepts/lund-data-contract.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
+> This page is generated from [docs/concepts/lund-data-contract.md](https://github.com/alons126/CLAS12-sample-tools/blob/dev/docs/concepts/lund-data-contract.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
 
 # LUND data contract and provenance
 
@@ -12,7 +12,7 @@ Provenance is information about how output was produced, stored in the LUND crea
 
 Uniform events contain one electron or an electron followed by one hadron. Physical GENIE events contain the scattered electron followed by supported GST particles in input order. Every particle in one event has the same vertex.
 
-Electron, proton, neutron, and charged-pion masses come through `TargetGeometry` from external [`targets.h`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/workflows/lund-creation/external/targets.h); photon mass is exactly zero. The writer calculates energy as $E=\sqrt{P^2+m^2}$, using natural units ($c=1$) for the numerical calculation.
+Electron, proton, neutron, and charged-pion masses come through `TargetGeometry` from external [`targets.h`](https://github.com/alons126/CLAS12-sample-tools/blob/dev/src/workflows/lund-creation/external/targets.h); photon mass is exactly zero. The writer calculates energy as $E=\sqrt{P^2+m^2}$, using natural units ($c=1$) for the numerical calculation.
 
 ## Ten-field event header
 
@@ -84,7 +84,7 @@ The serialized masses are:
 | $\pi^{+}$ / $\pi^{-}$ | 0.13957 |
 | $\gamma$ | 0.00000 |
 
-These are the masses after formatting with five decimal places for LUND. Energy is calculated before that rounding, using the values in [`targets.h`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/workflows/lund-creation/external/targets.h) (for example, electron 0.000511 and proton 0.938272). Photon mass is exactly zero.
+These are the masses after formatting with five decimal places for LUND. Energy is calculated before that rounding, using the values in [`targets.h`](https://github.com/alons126/CLAS12-sample-tools/blob/dev/src/workflows/lund-creation/external/targets.h) (for example, electron 0.000511 and proton 0.938272). Photon mass is exactly zero.
 
 ## Splitting and file names
 

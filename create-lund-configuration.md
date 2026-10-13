@@ -1,4 +1,4 @@
-> This page is generated from [docs/create-lund/configuration.md](https://github.com/alons126/CLAS12-sample-generator/blob/dev/docs/create-lund/configuration.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
+> This page is generated from [docs/create-lund/configuration.md](https://github.com/alons126/CLAS12-sample-tools/blob/dev/docs/create-lund/configuration.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
 
 # LUND-creation configuration reference
 
@@ -16,7 +16,7 @@ flowchart LR
     AUTO --> VALIDATE["Validate resolved settings"]
 ```
 
-For example, changing only `--beam-energy 4.02962` while using the [5.98636 GeV 1e profile](https://github.com/alons126/CLAS12-sample-generator/blob/dev/config/samples/uniform-lund-creation/uniform-1e-5986MeV.conf) leaves its explicit `electron-p-max = 5.98636` unchanged. Overrides replace individual settings; they do not recompute explicit momentum bounds, angular bounds, or trigger offsets. Choose the matching beam/channel/region profile, or review and override each affected setting. Automatic resolution applies only to values set to `auto`.
+For example, changing only `--beam-energy 4.02962` while using the [5.98636 GeV 1e profile](https://github.com/alons126/CLAS12-sample-tools/blob/dev/config/samples/uniform-lund-creation/uniform-1e-5986MeV.conf) leaves its explicit `electron-p-max = 5.98636` unchanged. Overrides replace individual settings; they do not recompute explicit momentum bounds, angular bounds, or trigger offsets. Choose the matching beam/channel/region profile, or review and override each affected setting. Automatic resolution applies only to values set to `auto`.
 
 The launcher does not choose a sample profile. Name one explicitly, or supply every required value. Launcher build settings belong to [`config/run.json`](Launcher-Settings), not to a sample profile.
 
@@ -62,7 +62,7 @@ Creation accepts some broader values: physical directory components replace unsa
 | `Sn120` | 120 | 50 | `rgm_fall2021_Sn_L` | `1-foil-large` |
 | `Sn-nat` | 119 | 50 | `rgm_fall2021_Snx4` | `4-foil` |
 
-$\mathrm{C}^{12}$ at another beam energy requires an explicit compatible variation. Run 15733 is the documented $4.02962\,\mathrm{GeV}$ exception and uses `rgm_fall2021_C_S`<a name="citation-1"></a>[<sup>1</sup>](#reference-1). `Sn-nat` represents natural tin using the code's header value $A=119$, not a pure $\mathrm{Sn}^{119}$ isotope. The geometry rules come from the external [`targets.h`](https://github.com/alons126/CLAS12-sample-generator/blob/dev/src/workflows/lund-creation/external/targets.h); see [external inputs](concepts-external-inputs). A supported LUND target does not guarantee that a matching GCARD is included for every beam and software release; check detector resources separately before submission.
+$\mathrm{C}^{12}$ at another beam energy requires an explicit compatible variation. Run 15733 is the documented $4.02962\,\mathrm{GeV}$ exception and uses `rgm_fall2021_C_S`<a name="citation-1"></a>[<sup>1</sup>](#reference-1). `Sn-nat` represents natural tin using the code's header value $A=119$, not a pure $\mathrm{Sn}^{119}$ isotope. The geometry rules come from the external [`targets.h`](https://github.com/alons126/CLAS12-sample-tools/blob/dev/src/workflows/lund-creation/external/targets.h); see [external inputs](concepts-external-inputs). A supported LUND target does not guarantee that a matching GCARD is included for every beam and software release; check detector resources separately before submission.
 
 ## Uniform settings
 
