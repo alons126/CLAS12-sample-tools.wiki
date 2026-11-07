@@ -1,8 +1,8 @@
-> This page is generated from [docs/development/building.md](https://github.com/alons126/CLAS12-sample-tools/blob/dev/docs/development/building.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
+> This page is generated from [docs/development/building.md](https://github.com/alons126/CLAS12-sample-tools/blob/main/docs/development/building.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
 
 # Developer build reference
 
-Use direct CMake builds for source development. Normal ifarm operation uses [`run.csh`](https://github.com/alons126/CLAS12-sample-tools/blob/dev/run.csh), which reads [`config/run.json`](https://github.com/alons126/CLAS12-sample-tools/blob/dev/config/run.json) and builds LUND applications automatically.
+Use direct CMake builds for source development. Normal ifarm operation uses [`run.csh`](https://github.com/alons126/CLAS12-sample-tools/blob/main/run.csh), which reads [`config/run.json`](https://github.com/alons126/CLAS12-sample-tools/blob/main/config/run.json) and builds LUND applications automatically.
 
 ## Fresh Debug build
 
@@ -25,7 +25,7 @@ The code adopts the C++ standard published by ROOT and requires at least C++17. 
 
 For example, renaming a checkout from `CLAS12-sample-generator` to `CLAS12-sample-tools` leaves the old absolute paths in its CMake cache. The cache is the saved build configuration. CMake then reports that its cache directory or source directory does not match, and the application never starts.
 
-When building, the [LUND build launcher](https://github.com/alons126/CLAS12-sample-tools/blob/dev/src/launcher/workflow.py) compares the source and build paths recorded in the cache with the current paths. If either differs, it prints the old and current paths, deletes only `<build-dir>/CMakeCache.txt` and `<build-dir>/CMakeFiles/` with its contents, and configures again. Here, `<build-dir>` is the selected build directory. Other files in that directory remain. The launcher checks both deletion targets before changing either one and rejects symbolic links or unexpected file types. A read or deletion failure stops the workflow before configuration or LUND creation.
+When building, the [LUND build launcher](https://github.com/alons126/CLAS12-sample-tools/blob/main/src/launcher/workflow.py) compares the source and build paths recorded in the cache with the current paths. If either differs, it prints the old and current paths, deletes only `<build-dir>/CMakeCache.txt` and `<build-dir>/CMakeFiles/` with its contents, and configures again. Here, `<build-dir>` is the selected build directory. Other files in that directory remain. The launcher checks both deletion targets before changing either one and rejects symbolic links or unexpected file types. A read or deletion failure stops the workflow before configuration or LUND creation.
 
 This removes custom options saved only in the cache. The new configuration uses the launcher settings and current environment. Matching caches remain in place. `--build false` skips the check and deletion. The check does not detect a compiler or ROOT change at the same paths; select a fresh build directory for those changes.
 

@@ -1,3 +1,3 @@
-Generated from the [alons126/CLAS12-sample-tools documentation](https://github.com/alons126/CLAS12-sample-tools/tree/dev/docs).
+Generated from the [alons126/CLAS12-sample-tools documentation](https://github.com/alons126/CLAS12-sample-tools/tree/main/docs).
 
-Source links use branch `dev`. Source checkout: [d5987f01550d](https://github.com/alons126/CLAS12-sample-tools/commit/d5987f01550dd29e838ff5a1d8201051032f216a); commit date: 2026-10-13T14:52:09+03:00. Source checkout was clean when generated.
+Source links use branch `main`. Source checkout: [df853e1e8efc](https://github.com/alons126/CLAS12-sample-tools/commit/df853e1e8efc8c18aa07ec2cd00e4e598172e15f); commit date: 2026-11-07T16:35:09+02:00. Source checkout was clean when generated.

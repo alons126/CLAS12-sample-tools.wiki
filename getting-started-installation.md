@@ -1,4 +1,4 @@
-> This page is generated from [docs/getting-started/installation.md](https://github.com/alons126/CLAS12-sample-tools/blob/dev/docs/getting-started/installation.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
+> This page is generated from [docs/getting-started/installation.md](https://github.com/alons126/CLAS12-sample-tools/blob/main/docs/getting-started/installation.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
 
 # Dependencies and execution environments
 
@@ -32,7 +32,7 @@ cd CLAS12-sample-tools
 
 ## Prepare a local build environment
 
-The [publication workflow](https://github.com/alons126/CLAS12-sample-tools/blob/dev/.github/workflows/prepare-release.yml) defines an Ubuntu 24.04 build environment using conda-forge ROOT 6.34, a C++ compiler, CMake, and Ninja. The following Bash recipe follows those dependency choices; it is not a claim that every operating system has completed detector validation. Install [Miniforge](https://github.com/conda-forge/miniforge#install) first and open a shell where `conda` is available. ROOT also documents [Conda installation](https://root.cern/install/#conda).
+The [publication workflow](https://github.com/alons126/CLAS12-sample-tools/blob/main/.github/workflows/prepare-release.yml) defines an Ubuntu 24.04 build environment using conda-forge ROOT 6.34, a C++ compiler, CMake, and Ninja. The following Bash recipe follows those dependency choices; it is not a claim that every operating system has completed detector validation. Install [Miniforge](https://github.com/conda-forge/miniforge#install) first and open a shell where `conda` is available. ROOT also documents [Conda installation](https://root.cern/install/#conda).
 
 ```bash
 conda \
@@ -70,7 +70,7 @@ For ifarm, complete the [login setup and command checks](submit-simulation-ifarm
 
 ## Choose the right entry point
 
-Use [`run.csh`](https://github.com/alons126/CLAS12-sample-tools/blob/dev/run.csh) to run workflows on ifarm from a csh/tcsh shell. Before starting, it discards uncommitted changes and deletes untracked and ignored files, except the `build/` directory. It then updates the code from Git and builds the LUND applications when requested. Keep your development edits in a separate local copy and your generated samples outside the ifarm repository directory. The default build uses Release mode, stores compiled files in `build/release`, and runs four build tasks in parallel.
+Use [`run.csh`](https://github.com/alons126/CLAS12-sample-tools/blob/main/run.csh) to run workflows on ifarm from a csh/tcsh shell. Before starting, it discards uncommitted changes and deletes untracked and ignored files, except the `build/` directory. It then updates the code from Git and builds the LUND applications when requested. Keep your development edits in a separate local copy and your generated samples outside the ifarm repository directory. The default build uses Release mode, stores compiled files in `build/release`, and runs four build tasks in parallel.
 
 For local development, use CMake to build, then run the compiled applications. These commands do not delete files or update the checkout:
 

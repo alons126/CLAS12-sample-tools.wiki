@@ -1,10 +1,10 @@
-> This page is generated from [config/samples/README.md](https://github.com/alons126/CLAS12-sample-tools/blob/dev/config/samples/README.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
+> This page is generated from [config/samples/README.md](https://github.com/alons126/CLAS12-sample-tools/blob/main/config/samples/README.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
 
 # Sample profiles
 
-A profile is a text file of `key = value` settings for a LUND sample. The files under [`config/samples/`](https://github.com/alons126/CLAS12-sample-tools/tree/dev/config/samples) specify particles, beam energy, target, and sampling or conversion settings. They do not choose a workflow, control the build, or submit detector jobs.
+A profile is a text file of `key = value` settings for a LUND sample. The files under [`config/samples/`](https://github.com/alons126/CLAS12-sample-tools/tree/main/config/samples) specify particles, beam energy, target, and sampling or conversion settings. They do not choose a workflow, control the build, or submit detector jobs.
 
-These examples use [`run.csh`](https://github.com/alons126/CLAS12-sample-tools/blob/dev/run.csh) on ifarm. Before running, it discards uncommitted edits and deletes untracked and ignored files except `build/`. Commit and push development changes from your local copy first, and keep generated samples outside the ifarm repository directory. During local development, run the compiled application directly to avoid cleanup. Select a profile with `--config`:
+These examples use [`run.csh`](https://github.com/alons126/CLAS12-sample-tools/blob/main/run.csh) on ifarm. Before running, it discards uncommitted edits and deletes untracked and ignored files except `build/`. Commit and push development changes from your local copy first, and keep generated samples outside the ifarm repository directory. During local development, run the compiled application directly to avoid cleanup. Select a profile with `--config`:
 
 ```tcsh
 source run.csh \
@@ -14,13 +14,13 @@ source run.csh \
     --output /path/to/output
 ```
 
-The example selects [`uniform-1e-5986MeV.conf`](https://github.com/alons126/CLAS12-sample-tools/blob/dev/config/samples/uniform-lund-creation/uniform-1e-5986MeV.conf). The application applies built-in defaults, reads the profile, then applies command-line overrides. Profiles use plain `key = value` lines with blank lines and full-line comments. Unknown or repeated keys fail.
+The example selects [`uniform-1e-5986MeV.conf`](https://github.com/alons126/CLAS12-sample-tools/blob/main/config/samples/uniform-lund-creation/uniform-1e-5986MeV.conf). The application applies built-in defaults, reads the profile, then applies command-line overrides. Profiles use plain `key = value` lines with blank lines and full-line comments. Unknown or repeated keys fail.
 
 Supply `--output` when running the command so profiles do not need paths specific to your machine. After creation succeeds, the application writes the LUND creation log, a JSON file recording every final setting, including defaults and command-line overrides.
 
 ## Uniform profiles
 
-Each supported uniform mode has a complete $\mathrm{Ar}^{40}$ profile for the three RG-M beam energies in [`uniform-lund-creation/`](https://github.com/alons126/CLAS12-sample-tools/tree/dev/config/samples/uniform-lund-creation):
+Each supported uniform mode has a complete $\mathrm{Ar}^{40}$ profile for the three RG-M beam energies in [`uniform-lund-creation/`](https://github.com/alons126/CLAS12-sample-tools/tree/main/config/samples/uniform-lund-creation):
 
 | Mode | Profile pattern |
 | --- | --- |
@@ -39,7 +39,7 @@ The electron-tester, 1e, epFD, and enFD profiles are the production-tested modes
 
 ## Physical profile
 
-[`physical-lund-creation/genie-gst.conf`](https://github.com/alons126/CLAS12-sample-tools/blob/dev/config/samples/physical-lund-creation/genie-gst.conf) is the current GENIE GST example. Supply `--input` and `--output` at runtime. Its `tune = auto` setting expects GENIE samples generated with [`eAScatteringGridSubmitter.py`](https://github.com/GENIE-MC/Generator/blob/3a50ba6d0918f62b023194eb2d6b5267b2815868/src/scripts/production/python/eAScatteringGridSubmitter.py) using `--store-comitinfo`, which saves `TUNE` in `input_options.txt`. The [physical LUND converter guide](create-lund-physical#automatic-genie-tune-lookup) gives the exact directory layout. If lookup fails, conversion records `unknown`. For samples generated another way or stored elsewhere, provide `--tune NAME` explicitly.
+[`physical-lund-creation/genie-gst.conf`](https://github.com/alons126/CLAS12-sample-tools/blob/main/config/samples/physical-lund-creation/genie-gst.conf) is the current GENIE GST example. Supply `--input` and `--output` at runtime. Its `tune = auto` setting expects GENIE samples generated with [`eAScatteringGridSubmitter.py`](https://github.com/GENIE-MC/Generator/blob/3a50ba6d0918f62b023194eb2d6b5267b2815868/src/scripts/production/python/eAScatteringGridSubmitter.py) using `--store-comitinfo`, which saves `TUNE` in `input_options.txt`. The [physical LUND converter guide](create-lund-physical#automatic-genie-tune-lookup) gives the exact directory layout. If lookup fails, conversion records `unknown`. For samples generated another way or stored elsewhere, provide `--tune NAME` explicitly.
 
 The profile does not run GENIE. It configures conversion of existing GST truth.
 

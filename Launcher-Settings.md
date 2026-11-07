@@ -1,8 +1,8 @@
-> This page is generated from [config/run.json.md](https://github.com/alons126/CLAS12-sample-tools/blob/dev/config/run.json.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
+> This page is generated from [config/run.json.md](https://github.com/alons126/CLAS12-sample-tools/blob/main/config/run.json.md). Do not edit it directly; change the repository source and let automation publish the Wiki.
 
 # Launcher settings
 
-[`config/run.json`](https://github.com/alons126/CLAS12-sample-tools/blob/dev/config/run.json) contains stable build and execution defaults for [`src/launcher/workflow.py`](https://github.com/alons126/CLAS12-sample-tools/blob/dev/src/launcher/workflow.py). It does not select a workflow, LUND source, sample profile, physical input, or output path; those choices remain visible on the command line.
+[`config/run.json`](https://github.com/alons126/CLAS12-sample-tools/blob/main/config/run.json) contains stable build and execution defaults for [`src/launcher/workflow.py`](https://github.com/alons126/CLAS12-sample-tools/blob/main/src/launcher/workflow.py). It does not select a workflow, LUND source, sample profile, physical input, or output path; those choices remain visible on the command line.
 
 The file is strict JSON. Unknown keys fail, so explanations live here rather than in invented comment fields.
 
@@ -20,7 +20,7 @@ The launcher starts with built-in defaults, replaces them with values from the s
 
 Before building, it checks whether the CMake cache records a different source or build path. If so, it reports and deletes only `<build-dir>/CMakeCache.txt` and `<build-dir>/CMakeFiles/` with its contents, then configures again. Here, `<build-dir>` is the resolved `build_dir` setting. Custom options saved only in the cache are lost. Other files remain. `--build false` skips this check. See [path recovery](development-building#after-moving-or-renaming-a-checkout) for failure behavior and use of a fresh build directory.
 
-Use another file by passing it to [`run.csh`](https://github.com/alons126/CLAS12-sample-tools/blob/dev/run.csh) with `--run-settings`:
+Use another file by passing it to [`run.csh`](https://github.com/alons126/CLAS12-sample-tools/blob/main/run.csh) with `--run-settings`:
 
 ```tcsh
 source run.csh \
@@ -48,7 +48,7 @@ source run.csh \
     --help
 ```
 
-Submission bypasses [`workflow.py`](https://github.com/alons126/CLAS12-sample-tools/blob/dev/src/launcher/workflow.py) and does not read this JSON. Its settings come from the LUND creation log, an optional submission config, CLI overrides, and submission defaults.
+Submission bypasses [`workflow.py`](https://github.com/alons126/CLAS12-sample-tools/blob/main/src/launcher/workflow.py) and does not read this JSON. Its settings come from the LUND creation log, an optional submission config, CLI overrides, and submission defaults.
 
 Even a command forwarding `--help` to a LUND application first cleans and updates the ifarm checkout. Only bare launcher help and limited early submission checks can return before cleanup; see the [checkout model](submit-simulation-ifarm-environment#disposable-checkout). During local development, run the compiled application's `--help` directly.
 
